@@ -2,12 +2,30 @@
 import { colour, MOTIF } from './kilim.js';
 import { SPRITE, sprite, tram } from './sprites.js';
 import { write, width } from './font.js';
+import { portrait } from './games/perechi.js';
 
 export function parked(R, x, y, c) {
   R(x, y, 20, 11, c); R(x + 4, y + 1, 4, 9, 'k'); R(x + 14, y + 1, 3, 9, 'k'); R(x, y + 1, 1, 2, 'y'); R(x, y + 8, 1, 2, 'y'); R(x + 19, y + 1, 1, 2, 'r'); R(x + 19, y + 8, 1, 2, 'r'); R(x + 3, y - 1, 4, 1, 'k'); R(x + 13, y - 1, 4, 1, 'k'); R(x + 3, y + 11, 4, 1, 'k'); R(x + 13, y + 11, 4, 1, 'k'); R(x + 8, y + 2, 6, 7, c);
 }
 
 const POSTER = {
+  gropi(g, R, put) {
+    R(0, 0, 96, 72, 's'); [['y', 0, 30], ['p', 25, 38], ['l', 50, 28], ['r', 75, 36]].forEach(([c, x, h], i) => { R(x, 44 - h, 24, h, c); R(x - 1, 42 - h, 26, 3, 'u'); for (const k of [4, 14]) for (let y = 6; y < h - 12; y += 11) { R(x + k, 44 - h + y, 6, 7, 'o'); R(x + k + 1, 45 - h + y, 4, 5, (i + k + y) % 3 ? 'n' : 'w'); } });
+    R(0, 40, 96, 7, 't'); R(0, 46, 96, 26, '#59638f'); for (let x = 4; x < 96; x += 24) R(x, 66, 12, 2, 'o'); for (const [x, w] of [[42, 18], [78, 14]]) { R(x - 1, 54, w + 2, 6, 'k'); R(x + 1, 53, w - 2, 8, 'k'); R(x + 1, 56, w - 2, 4, 'b'); R(x + 4, 57, 5, 1, 's'); }
+    put(SPRITE.dev.a, 38, 26); R(10, 26, 21, 11, 'k'); R(11, 27, 19, 9, 'y'); write(g, 'GATA', 13, 29, colour('k')); R(19, 37, 2, 10, 'k');
+  },
+  bugs(g, R, put) {
+    R(0, 0, 96, 72, 'n'); for (let y = 0; y < 72; y += 8) for (let x = ((y >> 3) % 2) * 8; x < 96; x += 16) R(x, y, 8, 8, '#181f55');
+    for (let i = 0; i < 6; i++) { const x = 16 + (i % 3) * 32, y = 25 + (i > 2 ? 33 : 0), b = i === 1 || i === 3 || i === 5; if (b) { const c = i === 5 ? 'y' : 'r'; R(x - 8, y - 14, 16, 14, c); R(x - 6, y - 15, 12, 1, c); R(x - 1, y - 9, 2, 9, 'k'); for (const k of [-6, 2]) { R(x + k, y - 12, 4, 3, 'o'); R(x + k + 2, y - 11, 2, 2, 'k'); } R(x - 5, y - 18, 1, 3, 'a'); R(x + 4, y - 18, 1, 3, 'a'); } if (i === 4) put(SPRITE.catSit, x - 5, y - SPRITE.catSit.length); R(x - 14, y, 28, 11, 'k'); R(x - 13, y + 1, 26, 9, 'a'); R(x - 11, y + 3, 12, 2, 'k'); R(x - 11, y + 6, 12, 2, 'k'); R(x + 4, y + 3, 3, 3, b ? 'r' : 'g'); R(x + 9, y + 3, 3, 3, 'l'); }
+  },
+  cobilita(g, R, put) {
+    R(0, 0, 96, 72, 's'); for (let i = 0; i < 96; i++) { const h = 24 + Math.sin(i / 14) * 6; R(i, 60 - h, 1, h, 'g'); } R(0, 0, 96, 8, 'f'); for (let i = 0; i < 96; i += 8) R(i, 8, 8, 2 + (i * 7) % 7, 'f'); R(0, 60, 96, 12, 'u'); R(0, 60, 96, 2, 'l');
+    put(SPRITE.leek, 20, 18); put(SPRITE.leek, 70, 26); R(47, 20, 9, 5, 'y'); R(48, 19, 7, 7, 'y'); R(52, 16, 3, 2, 'g'); put(SPRITE.worker, 43, 44); R(22, 49, 53, 2, 'u'); R(34, 48, 29, 1, '#8a5238'); for (const b of [27, 69]) { R(b - 6, 51, 1, 3, 'k'); R(b + 6, 51, 1, 3, 'k'); R(b - 6, 52, 13, 3, b < 40 ? 'l' : 'y'); R(b - 8, 54, 17, 7, '#c99a5b'); R(b - 8, 54, 17, 1, 'w'); for (let i = -6; i < 8; i += 3) R(b + i, 56, 1, 4, 'u'); }
+  },
+  perechi(g, R, put) {
+    R(0, 0, 96, 72, 'v'); for (let y = 0; y < 72; y += 8) for (let x = ((y >> 3) % 2) * 8; x < 96; x += 16) R(x, y, 8, 8, '#642f78');
+    [['leek', 'f'], 0, ['catSit', 'd'], 0, ['leek', 'f'], ['robert', 'i']].forEach((f, i) => { const x = 5 + (i % 3) * 30, y = 6 + (i > 2 ? 32 : 0); R(x, y, 26, 28, 'k'); R(x + 1, y + 1, 24, 26, f ? f[1] : 'm'); if (f) { portrait(g, f[0], x, y + 1, 26); if (f[0] === 'leek') { R(x + 1, y + 1, 24, 1, 'y'); R(x + 1, y + 26, 24, 1, 'y'); R(x + 1, y + 1, 1, 26, 'y'); R(x + 24, y + 1, 1, 26, 'y'); } } else { R(x + 3, y + 3, 20, 1, 'y'); R(x + 3, y + 24, 20, 1, 'y'); for (let d = 0; d < 6; d++) { R(x + 13 - d, y + 8 + d, d * 2 + 1, 1, 'y'); R(x + 13 - d, y + 19 - d, d * 2 + 1, 1, 'y'); } R(x + 11, y + 12, 5, 4, 'i'); } });
+  },
   prazul(g, R, put) {
     R(0, 0, 96, 72, 'f'); for (let y = 0; y < 72; y += 8) for (let x = (y / 8 % 2) * 8; x < 96; x += 16) R(x, y, 8, 8, '#1a4f3c');
     const path = [[8, 52], [16, 52], [24, 52], [32, 52], [32, 44], [32, 36], [40, 36], [48, 36], [56, 36], [56, 28], [56, 20], [64, 20]];

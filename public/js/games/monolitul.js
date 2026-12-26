@@ -8,7 +8,7 @@ export function make(m) {
   let wall, balls, px, wide, lives, level, drops, dust, held;
   const build = () => { wall = []; for (let j = 0; j < Math.min(8, 4 + level); j++) for (let i = 0; i < cols; i++) wall.push({ x: left + i * 17, y: 16 + j * 9, s: PARTS[Math.random() * PARTS.length | 0], c: ROW[j % 8], hard: j === 0 ? 2 : 1 }); };
   const serve = () => { balls = [{ x: px, y: floor - 4, vx: .5 * (Math.random() < .5 ? -1 : 1), vy: -1 }]; held = 50; };
-  const speed = () => 1.35 + level * .12 + Math.min(.7, m.score * .0016);
+  const speed = () => 1.75 + Math.min(.6, level * .12) + Math.min(.7, m.score * .0016);
   return {
     drag: true,
     start() { px = m.w / 2; wide = 0; lives = 3; level = 0; drops = []; dust = []; build(); serve(); },
@@ -29,14 +29,14 @@ export function make(m) {
             if (ox <= hit.x - 1 || ox >= hit.x + 17) b.vx *= -1; else b.vy *= -1; b.x = ox; b.y = oy;
             if (--hit.hard <= 0) {
               wall.splice(wall.indexOf(hit), 1); m.add(); m.beep(400 + (100 - hit.y) * 5, .05); for (let q = 0; q < 6; q++) dust.push({ x: hit.x + 8, y: hit.y + 4, vx: (Math.random() - .5) * 2, vy: -Math.random(), t: 26, c: hit.c });
-              if (Math.random() < .11) drops.push({ x: hit.x + 8, y: hit.y, k: Math.random() < .5 ? 'SPLIT' : 'SCALE' });
+              if (Math.random() < .16) drops.push({ x: hit.x + 8, y: hit.y, k: Math.random() < .5 ? 'SPLIT' : 'SCALE' });
             } else m.beep(220, .05);
           }
         }
         if (b.vy > 0 && b.y > floor - 3 && b.y < floor + 3 && Math.abs(b.x - px) < w / 2 + 2) { const f = (b.x - px) / (w / 2); b.vx = f * 1.15; b.vy = -Math.sqrt(Math.max(.25, 1.3 - b.vx * b.vx)); b.y = floor - 3; m.beep(300, .04); }
       }
       balls = balls.filter((b) => b.y < m.h + 4);
-      for (const d of drops) { d.y += .6; if (d.y > floor - 5 && d.y < floor + 6 && Math.abs(d.x - px) < w / 2 + 9) { d.got = true; m.beep([500, 700, 900]); if (d.k === 'SCALE') wide = 700; else balls.push(...balls.slice(0, 3).map((b) => ({ ...b, vx: -b.vx + .2 }))); } }
+      for (const d of drops) { d.y += .6; if (d.y > floor - 5 && d.y < floor + 6 && Math.abs(d.x - px) < w / 2 + 9) { d.got = true; m.beep([500, 700, 900]); if (d.k === 'SCALE') wide = 700; else balls.push(...balls.slice(0, Math.min(3, 9 - balls.length)).map((b) => ({ ...b, vx: -b.vx + .2 }))); } }
       drops = drops.filter((d) => !d.got && d.y < m.h);
       if (!wall.length) { level++; m.add(10); m.beep([440, 550, 660, 880]); build(); serve(); drops = []; }
       if (!balls.length) { lives--; m.beep([200, 140]); wide = 0; if (!lives) m.over(L(`${wall.length} modules still standing. It'll outlive us all.`, `Mai stau în picioare ${wall.length} module. O să ne îngroape pe toți.`)); else serve(); }

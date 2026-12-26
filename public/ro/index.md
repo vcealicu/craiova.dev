@@ -23,6 +23,10 @@ Cine face software în Craiova, unde înveți și unde te întâlnești cu alți
 
 ## Jocuri
 
+- [Gropi](https://www.craiova.dev/ro/games/gropi): Strada fu reparată săptămâna trecută. Fugi pe ea și sari ce uitară.
+- [Bug-uri în producție](https://www.craiova.dev/ro/games/bugs): Ies din servere și le atingi până nu ajung la client. De pisică nu te lega.
+- [Cobilița](https://www.craiova.dev/ro/games/cobilita): Două coșuri la cobiliță și toată grădina pică deodată. Praji, gutui, ardei, prinde ce poți.
+- [Perechi](https://www.craiova.dev/ro/games/perechi): Găsește-le pe cele două la fel. Nu e cu timp, deci ia-o încet și uită-te bine la început.
 - [Prazul](https://www.craiova.dev/ro/games/prazul): Ești un praz în piață și mănânci bug-uri. Cu fiecare crești, iar la fiecare al cincilea mai apare o ladă.
 - [Deploy de vineri](https://www.craiova.dev/ro/games/podul): Du serverele peste podul suspendat din Parcul Romanescu. E vineri, bate vântul și turnul crește.
 - [Eliberați linia](https://www.craiova.dev/ro/games/tramvaiul): Conduci tramvaiul. Nu poți ocoli o mașină parcată pe șine, dar ai clopoțel.

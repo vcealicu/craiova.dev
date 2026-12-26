@@ -4,13 +4,13 @@ const C = 8;
 export const size = (tall) => (tall ? [17 * C, 22 * C] : [26 * C, 17 * C]);
 export function make(m) {
   const cols = m.w / C, rows = m.h / C;
-  let body, dir, turns, grow, bug, gold, crates, eaten, clock, bump;
+  let body, dir, turns, grow, bug, gold, crates, eaten, clock, bump, late;
   const at = (list, x, y) => list.some((p) => p[0] === x && p[1] === y);
-  const free = () => { for (let i = 0; i < 400; i++) { const x = 1 + (Math.random() * (cols - 2) | 0), y = 1 + (Math.random() * (rows - 2) | 0), [hx, hy] = body[0]; if (!at(body, x, y) && !at(crates, x, y) && Math.abs(x - hx) + Math.abs(y - hy) > 3 && !(bug && bug[0] === x && bug[1] === y)) return [x, y]; } return null; };
+  const free = () => { for (let i = 0; i < 400; i++) { const x = 1 + (Math.random() * (cols - 2) | 0), y = 1 + (Math.random() * (rows - 2) | 0), [hx, hy] = body[0]; if (!at(body, x, y) && !at(crates, x, y) && Math.abs(x - hx) + Math.abs(y - hy) > 3 && !(bug && bug[0] === x && bug[1] === y) && !(gold && gold[0] === x && gold[1] === y)) return [x, y]; } return null; };
   const beetle = (x, y, c) => { m.rect(x + 1, y + 1, 6, 6, c); m.rect(x + 3, y, 2, 8, 'k'); m.rect(x, y + 2 + ((m.t >> 3) % 2), 8, 1, 'k'); m.rect(x + 2, y + 2, 1, 1, 'o'); m.rect(x + 5, y + 5, 1, 1, 'o'); };
   return {
-    start() { const y = rows >> 1; body = []; for (let i = 0; i < 6; i++) body.push([7 - i, y]); dir = [1, 0]; turns = []; grow = 0; crates = []; bug = null; bug = free(); gold = null; eaten = 0; clock = 0; bump = 0; },
-    press(k) { const d = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[k]; if (!d || turns.length > 2) return; const p = turns.at(-1) || dir; if (d[0] !== -p[0] || d[1] !== -p[1]) if (d[0] !== p[0] || d[1] !== p[1]) turns.push(d); },
+    start() { const y = rows >> 1; body = []; for (let i = 0; i < 6; i++) body.push([7 - i, y]); dir = [1, 0]; turns = []; grow = 0; crates = []; bug = gold = null; bug = free(); late = false; eaten = 0; clock = 0; bump = 0; },
+    press(k) { const d = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[k]; if (!d || turns.length > 2) return; const [a, b] = body, last = turns.at(-1), way = last || [a[0] - b[0], a[1] - b[1]], now = last || dir; if ((d[0] !== -way[0] || d[1] !== -way[1]) && (d[0] !== now[0] || d[1] !== now[1])) turns.push(d); },
     auto() { // straight for the bug, unless that's a wall
       if (turns.length) return; const [hx, hy] = body[0], ok = ([x, y]) => x >= 0 && y >= 0 && x < cols && y < rows && !at(crates, x, y) && !at(body, x, y);
       const best = [['left', -1, 0], ['right', 1, 0], ['up', 0, -1], ['down', 0, 1]].filter(([, x, y]) => ok([hx + x, hy + y])).map(([k, x, y]) => [k, (bug ? Math.abs(hx + x - bug[0]) + Math.abs(hy + y - bug[1]) : 0) + 8 * (3 - [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([a, b]) => ok([hx + x + a, hy + y + b])).length > 2)]).sort((a, b) => a[1] - b[1])[0];
@@ -20,11 +20,14 @@ export function make(m) {
       if (bump) bump--;
       if (gold && --gold[2] <= 0) gold = null;
       if (m.ended) return;
-      clock += Math.min(1, .13 + eaten * .0022); if (clock < 1) return; clock = 0;
+      clock += .1 + .1 * (1 - Math.exp(-eaten / 32)); if (clock < 1) return; clock = 0;
       dir = turns.shift() || dir; const [x, y] = [body[0][0] + dir[0], body[0][1] + dir[1]];
-      if (x < 0 || y < 0 || x >= cols || y >= rows) return m.over(L('You left the market.', 'Ieșiși din piață.'));
+      const wall = x < 0 || y < 0 || x >= cols || y >= rows, knot = at(body.slice(0, grow ? undefined : -1), x, y);
+      if ((wall || knot || at(crates, x, y)) && !late) { late = true; return; } // one more beat to turn in, because thumbs are late
+      late = false;
+      if (wall) return m.over(L('You left the market.', 'Ieșiși din piață.'));
       if (at(crates, x, y)) return m.over(L('That was a crate.', 'Aia era o ladă.'));
-      if (at(body.slice(0, grow ? undefined : -1), x, y)) return m.over(L('You tied yourself in a knot.', 'Te făcuși nod.'));
+      if (knot) return m.over(L('You tied yourself in a knot.', 'Te făcuși nod.'));
       body.unshift([x, y]); grow ? grow-- : body.pop();
       if (bug && x === bug[0] && y === bug[1]) {
         eaten++; grow += 2; m.add(); m.beep([520, 700]); bump = 8; bug = free();

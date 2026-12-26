@@ -1,5 +1,9 @@
 # Sala de net
 
+- [Potholes](https://www.craiova.dev/games/gropi): The road was fixed last week. Run down it and jump whatever wasn't.
+- [Bugs in Production](https://www.craiova.dev/games/bugs): They climb out of the servers and you tap them before they reach the client. Leave the cat alone.
+- [The Cobiliță](https://www.craiova.dev/games/cobilita): Two baskets on a wooden yoke, and the whole garden is falling. Leeks, quinces, peppers, catch what you can.
+- [Pairs](https://www.craiova.dev/games/perechi): Find the two that match. There's no clock, so take your time and look well at the start.
 - [The Leek](https://www.craiova.dev/games/prazul): You're a leek in the market and you eat bugs. Every bug makes you longer, and every fifth one brings a crate.
 - [Friday Deploy](https://www.craiova.dev/games/podul): Carry the servers over the suspension bridge in Romanescu Park. It's Friday, it's windy, and the stack gets taller.
 - [Clear the Line](https://www.craiova.dev/games/tramvaiul): Drive the tram. A tram can't go round a car parked on the tracks, but it does have a bell.

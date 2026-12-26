@@ -7,18 +7,19 @@ export function make(m) {
   const lanes = 4, top = 30, gap = Math.floor((m.h - top - 4) / lanes), bar = m.w - 26, Y = (i) => top + i * gap;
   let l, y, folk, cups, next, lives, notes, pour;
   return {
-    start() { l = 1; y = Y(1); folk = []; cups = []; next = 20; lives = 3; notes = []; pour = 0; },
+    start() { l = 1; y = Y(1); folk = []; cups = []; next = 20; lives = 5; notes = []; pour = 0; },
     press(k) {
       if (m.ended) return; if (k === 'up') l = (l + lanes - 1) % lanes; if (k === 'down') l = (l + 1) % lanes; if (k === 'up' || k === 'down') m.beep(280, .03);
       if ((k === 'fire' || k === 'left') && pour <= 0) { pour = 16; cups.push({ i: l, x: bar - 6 }); m.beep([500, 620], .04); }
     },
+    tap(x, y) { if (m.ended) return; if (y > top - 8) l = Math.max(0, Math.min(lanes - 1, Math.floor((y - top + 5) / gap))); this.press('fire'); }, // pour where the finger is
     auto() {
       if (m.t % 8 || pour > 0) return; const need = [0, 1, 2, 3].map((i) => { const q = folk.filter((f) => f.i === i && !f.out), c = cups.filter((x) => x.i === i).length; return q.reduce((a, f) => a + f.want, 0) > c ? Math.max(...q.map((f) => f.x)) : -99; }), best = need.indexOf(Math.max(...need));
       if (need[best] > -20) this.press(best === l ? 'fire' : (best > l) === (Math.abs(best - l) <= 2) ? 'down' : 'up');
     },
     step() {
       notes = notes.filter((n) => --n[3] > 0); if (m.ended) return; if (pour > 0) pour--; y += (Y(l) - y) * .35;
-      const pace = .16 + Math.min(.3, m.score * .0028);
+      const pace = (.16 + Math.min(.3, m.score * .0028)) * (bar < 150 ? .72 : 1); // a phone's bar is shorter
       if (--next <= 0) { const i = Math.random() * lanes | 0; if (!folk.some((f) => f.i === i && f.x < 6)) folk.push({ i, x: -12, who: WHO[Math.random() * WHO.length | 0], want: Math.random() < Math.min(.4, m.score * .006) ? 2 : 1, v: .8 + Math.random() * .5, push: 0 }); next = Math.max(48, 150 - m.score * 1.6) * (.7 + Math.random() * .6); }
       for (const f of folk) {
         if (f.out) f.x -= 1.3; else if (f.push > 0) { f.push--; f.x -= .7; } else f.x += pace * f.v;
@@ -34,7 +35,7 @@ export function make(m) {
     },
     draw() {
       m.rect(0, 0, m.w, m.h, '#8a5238'); for (let x = 0; x < m.w; x += 12) m.rect(x, 0, 1, m.h, '#7a4630');
-      m.rect(0, 0, m.w, 17, 'i'); m.text('HARVEST COFFEE', 5, 6, 'w'); for (let i = 0; i < 3; i++) { const X = m.w - 12 - i * 10; m.rect(X, 5, 6, 6, i < lives ? 'o' : 'n'); m.rect(X + 6, 6, 2, 3, i < lives ? 'o' : 'n'); if (i < lives) m.rect(X + 1, 6, 4, 1, 'u'); }
+      m.rect(0, 0, m.w, 17, 'i'); m.text('HARVEST COFFEE', 5, 6, 'w'); for (let i = 0; i < 5; i++) { const X = m.w - 12 - i * 10; m.rect(X, 5, 6, 6, i < lives ? 'o' : 'n'); m.rect(X + 6, 6, 2, 3, i < lives ? 'o' : 'n'); if (i < lives) m.rect(X + 1, 6, 4, 1, 'u'); }
       for (let x = 0; x < m.w; x += 8) m.rect(x, 17, 4, 3, 'o');
       for (let i = 0; i < lanes; i++) {
         const q = Y(i); m.rect(0, q + 14, bar + 2, 7, 'u'); m.rect(0, q + 13, bar + 2, 2, 'y'); for (let x = 4; x < bar; x += 14) m.rect(x, q + 16, 8, 3, '#5a2f25');
