@@ -325,8 +325,12 @@ func TestSubmitAndReview(t *testing.T) {
 		t.Errorf("%v %.80s", err, md)
 	}
 	after, _ := os.ReadFile(filepath.Join(repo, "directory", "directory.json"))
-	if !json.Valid(after) || !strings.Contains(string(after), "Cerc de robotică") || len(after) < len(b) {
-		t.Error("the entry didn't make it into directory.json")
+	var dir struct{ Entries, History []struct{ Name string } }
+	if err := json.Unmarshal(after, &dir); err != nil || len(after) < len(b) {
+		t.Fatalf("directory.json is broken: %v", err)
+	}
+	if last := dir.Entries[len(dir.Entries)-1].Name; !strings.Contains(last, "Cerc de robotică") {
+		t.Errorf("the last entry is %q, not the one that was accepted", last)
 	}
 	if _, st := call(t, ts, "GET", "/api/submit/"+id, "", nil); st["status"] != "accepted" {
 		t.Errorf("status is %v", st)

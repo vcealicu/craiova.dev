@@ -5,7 +5,7 @@ description: Use when building or reviewing a small web service or API in Go. St
 
 # Go service, standard library only
 
-Build the smallest service that does the job and still stands up on its own. This is how the servers behind craiova.dev, layer8report.com and the Anchor lab are put together.
+Build the smallest service that does the job and still stands up on its own. The server behind craiova.dev is put together this way.
 
 ## Shape
 

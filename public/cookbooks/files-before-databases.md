@@ -5,7 +5,7 @@ needs: Go 1.22 or later
 updated: 2026-12-26
 ---
 
-I use Postgres and Redis for most things with real data in them. A guestbook, a leaderboard or a form with 40 entries a day doesn't need either. One process that appends JSON lines to a file and keeps the totals in memory is less to run, and the backup is `cp`. [Layer 8 Report](https://github.com/vcealicu/layer8report) works this way, and so does the leaderboard for the games here.
+Postgres and Redis are good at what they do. A guestbook, a leaderboard or a form with 40 entries a day doesn't need either. One process that appends JSON lines to a file and keeps the totals in memory is less to run, and the backup is `cp`. The leaderboard for the games here works this way, and so do the registered nicks in the chat.
 
 ## The rules
 
@@ -96,7 +96,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	if err := l.Append(Entry{Name: "VLD", Score: 42}); err != nil {
+	if err := l.Append(Entry{Name: "ANA", Score: 42}); err != nil {
 		log.Fatal(err)
 	}
 	fmt.Println("before this one:", total)
@@ -105,13 +105,13 @@ func main() {
 
 ## When startup gets slow
 
-Replaying 100,000 filings took Layer 8 Report 663 ms. Writing the totals to a checkpoint file every few minutes, with the position in the log they cover, brought it to 12 ms. Write the checkpoint to a temporary name, sync it and rename it over the old one. If it's missing or damaged, replay everything. I'd wait until startup annoys you before adding it.
+On [one site that does this](https://github.com/vcealicu/layer8report), replaying 100,000 entries took 663 ms. Writing the totals to a checkpoint file every few minutes, with the position in the log they cover, brought it to 12 ms. Write the checkpoint to a temporary name, sync it and rename it over the old one. If it's missing or damaged, replay everything. Wait until startup annoys you before adding it.
 
 ## Questions you can answer without a query planner
 
 ```sh
 wc -l scores.jsonl
-grep '"VLD"' scores.jsonl | tail
+grep '"ANA"' scores.jsonl | tail
 jq -s 'group_by(.name) | map({name: .[0].name, best: (map(.score) | max)})' scores.jsonl
 ```
 

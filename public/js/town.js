@@ -220,7 +220,7 @@ const colourOfSky = (clock) => ({ night: '#1b2360', dusk: 'dusk', dawn: 'rose', 
 export class Town {
   constructor(canvas, { clock = craiovaClock(), still = false } = {}) {
     this.c = canvas; this.g = canvas.getContext('2d'); this.clock = clock; this.still = still;
-    this.x = 868; this.dir = 1; this.vx = 0; this.target = null; this.cam = null; this.t = 0; this.tram = 700; this.tramDir = 1; this.wait = 0; this.step = 0;
+    this.x = 868; this.dir = 1; this.vx = 0; this.target = null; this.cam = null; this.t = 0; this.tram = 700; this.tramDir = 1; this.wait = 0; this.step = 0; this.rush = 0;
     this.flakes = Array.from({ length: 70 }, () => [Math.random(), Math.random(), .2 + Math.random() * .4]);
     this.found = new Set(); this.woven = still ? 1 : 0;
   }
@@ -235,12 +235,16 @@ export class Town {
   near() { return PLACES.reduce((a, p) => (Math.abs(p.at - this.x) < Math.abs(a.at - this.x) ? p : a)); }
   door() { const p = this.near(); return Math.abs(p.at - this.x) < 26 ? p : null; }
   person() { return FOLK.find((f) => f.en && Math.abs(f.x - this.x) < 20) || null; }
+  // a dash is 12 frames long, and it takes 14 more to get your breath back
+  dash() { if (this.rush > -14 && this.rush !== 0) return false; this.rush = 12; return true; }
   update(keys) {
     this.t++;
     let want = keys;
     if (want) this.target = null;
     else if (this.target !== null) { const d = this.target - this.x; if (Math.abs(d) < 2) this.target = null; else want = Math.sign(d); }
-    this.vx += ((want || 0) * 1.7 - this.vx) * .3; if (Math.abs(this.vx) < .05) this.vx = 0;
+    if (this.rush > 0) this.vx = (want || this.dir) * 5.5; else this.vx += ((want || 0) * 1.7 - this.vx) * .3;
+    if (this.rush !== 0 && --this.rush < -14) this.rush = 0;
+    if (Math.abs(this.vx) < .05) this.vx = 0;
     this.x = Math.max(22, Math.min(WORLD - 24, this.x + this.vx)); if (want) this.dir = want; this.step += Math.abs(this.vx);
     this.follow(false);
     if (this.wait > 0) this.wait--;
@@ -267,6 +271,11 @@ export class Town {
     for (let i = 0; i < 3; i++) put(SPRITE.pigeon, 804 + i * 13 + ((t >> 5) + i * 3) % 4, G + 8 - (((t >> 4) + i) % 7 === 0 ? 1 : 0), i % 2);
     LEEKS.forEach((lx, i) => { if (!this.found.has(i)) put(SPRITE.leek, lx - 3, G + FOOT - 13 - this.lift(lx) - Math.round(Math.abs(Math.sin(t / 18 + i)) * 2)); });
     const moving = Math.abs(this.vx) > .2, frame = moving ? (['a', 'b'][Math.floor(this.step / 7) % 2]) : 'idle';
+    if (Math.abs(this.vx) > 2.2) { // threads pulled loose behind you, and some snow or dust
+      const back = -Math.sign(this.vx), y = G + FOOT - 15 - this.lift(this.x), n = Math.round(Math.abs(this.vx) * 4);
+      ['mustard', 'red', 'sky', 'leek'].forEach((c, i) => { const long = n - (i * 5 + t * 3) % 9, x = Math.round(this.x + back * 6) - cam; g.fillStyle = colour(c); g.fillRect(back > 0 ? x : x - long, y + 3 + i * 3, long, 1); });
+      g.fillStyle = colour('ash'); for (let i = 0; i < 5; i++) g.fillRect(Math.round(this.x + back * (5 + i * 5)) - cam, y + 14 - ((t + i * 2) % 4), 2, 1);
+    }
     put(SPRITE.dev[frame], this.x - 6, G + FOOT - 15 - this.lift(this.x) - (moving && frame === 'b' ? 1 : 0), this.dir < 0);
     if (this.clock.winter) { g.fillStyle = colour('wool'); for (const f of this.flakes) { const y = (f[1] * this.h + t * f[2]) % this.h, x = (((f[0] * this.w + Math.sin(t / 60 + f[1] * 9) * 6 - this.cam * .7) % this.w) + this.w) % this.w; g.fillRect(x | 0, y | 0, 1, 1); } }
     if (this.woven < 1) this.weaving();

@@ -102,7 +102,7 @@ That page goes out unencrypted, so keep it to things nobody would paste into a s
 
 ## Give every page a twin
 
-Negotiation is easy to miss, so I'd ship plain URLs too. `/skills` has `/skills.md`, both from the same source, and `/llms.txt` links to the Markdown ones. If you only do one of the two, do the plain URLs. An agent can guess a `.md`, and it can't guess a header.
+Negotiation is easy to miss, so ship plain URLs too. `/skills` has `/skills.md`, both from the same source, and `/llms.txt` links to the Markdown ones. If you only do one of the two, do the plain URLs. An agent can guess a `.md`, and it can't guess a header.
 
 ## Check it
 

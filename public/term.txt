@@ -14,7 +14,12 @@
   [38;2;238;156;169m[48;2;20;26;74m▀▀[48;2;238;156;169m▀[38;2;20;26;74m▀[48;2;20;26;74m▀▀▀▀[48;2;238;156;169m▀▀[48;2;20;26;74m▀▀▀▀[48;2;238;156;169m▀▀[48;2;20;26;74m▀▀▀▀[48;2;238;156;169m▀▀[48;2;20;26;74m▀▀▀▀[48;2;238;156;169m▀▀[48;2;20;26;74m▀▀▀▀[48;2;238;156;169m▀▀[48;2;20;26;74m▀▀▀▀▀▀▀[48;2;238;156;169m▀▀[48;2;20;26;74m▀▀▀▀[48;2;238;156;169m▀▀[48;2;20;26;74m▀▀▀▀[48;2;238;156;169m▀▀[48;2;20;26;74m▀▀▀▀[48;2;238;156;169m▀▀[48;2;20;26;74m▀▀▀▀[48;2;238;156;169m▀▀[48;2;20;26;74m▀▀▀▀[38;2;238;156;169m[48;2;238;156;169m▀▀[48;2;20;26;74m▀[0m
   [38;2;20;26;74m[48;2;238;156;169m▀[38;2;238;156;169m▀▀▀▀[38;2;20;26;74m▀▀[38;2;238;156;169m▀▀▀▀[38;2;20;26;74m▀▀[38;2;238;156;169m▀▀▀▀[38;2;20;26;74m▀▀[38;2;238;156;169m▀▀▀▀[38;2;20;26;74m▀▀[38;2;238;156;169m▀▀▀▀[38;2;20;26;74m▀▀[38;2;238;156;169m▀▀▀▀[38;2;20;26;74m▀▀[38;2;238;156;169m▀[38;2;20;26;74m▀▀[38;2;238;156;169m▀▀▀▀[38;2;20;26;74m▀▀[38;2;238;156;169m▀▀▀▀[38;2;20;26;74m▀▀[38;2;238;156;169m▀▀▀▀[38;2;20;26;74m▀▀[38;2;238;156;169m▀▀▀▀[38;2;20;26;74m▀▀[38;2;238;156;169m▀▀▀▀[38;2;20;26;74m▀▀[38;2;238;156;169m▀▀▀▀[0m
 
-  [1;33mcraiova.dev[0m  skills, cookbooks, games and who builds software in Craiova
+  [1;33mcraiova.dev[0m  who builds software in Craiova, and what they know
+
+  [1;37mDirectory[0m, 27 entries
+    [2mcurl https://www.craiova.dev/directory.md[0m
+
+  [1;37mBest place to code[0m is Harvest Coffee, Str. Câmpia Islaz 29
 
   [1;37mSkills[0m
     [32magent-ready-site        [0m making a website readable by AI agents as well as people
@@ -33,11 +38,6 @@
     [32mmcp-server-stdlib-go    [0m An MCP server in standard library Go
     [32msandbox-model-code      [0m Run code a model wrote
     [2mcurl https://www.craiova.dev/cookbooks/NAME.md[0m
-
-  [1;37mDirectory[0m, 21 entries
-    [2mcurl https://www.craiova.dev/directory.md[0m
-
-  [1;37mBest place to code[0m is Harvest Coffee, Str. Câmpia Islaz 29
 
   [1;37mGames[0m and the chat need a browser, but this doesn't
     [2mcurl 'https://www.craiova.dev/api/oltean?t=am+reparat+bug-ul'[0m

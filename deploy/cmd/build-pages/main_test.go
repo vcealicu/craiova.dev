@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"io/fs"
 	"os"
 	"os/exec"
@@ -54,6 +55,25 @@ func TestPagesAreCurrent(t *testing.T) {
 	})
 	if stale > 0 {
 		t.Errorf("%d pages are out of date, run: cd deploy && go run ./cmd/build-pages", stale)
+	}
+}
+
+// The town's history goes in order, in both languages, with a source for each line.
+func TestHistory(t *testing.T) {
+	b, err := os.ReadFile(filepath.Join(root, "directory", "directory.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var d directory
+	if err := json.Unmarshal(b, &d); err != nil {
+		t.Fatal(err)
+	}
+	last := 0
+	for _, e := range d.History {
+		if e.Year <= last || e.EN == "" || e.RO == "" || !strings.HasPrefix(e.Source, "http") {
+			t.Errorf("%d is out of order or missing something", e.Year)
+		}
+		last = e.Year
 	}
 }
 

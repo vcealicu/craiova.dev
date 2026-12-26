@@ -6,7 +6,7 @@
     {"id": "work", "en": "Companies", "ro": "Firme"},
     {"id": "place", "en": "Places", "ro": "Locuri"},
     {"id": "compute", "en": "Compute", "ro": "Calcul"},
-    {"id": "made", "en": "Made by people from here", "ro": "Făcute de oameni de aici"}
+    {"id": "made", "en": "Made here", "ro": "Făcute aici"}
   ],
   "entries": [
     {
@@ -19,13 +19,58 @@
       "source": "https://www.ace.ucv.ro/media/det.php?id=2072", "checked": "2026-12-26"
     },
     {
+      "id": "inf", "kind": "learn",
+      "name": "Department of Computer Science", "name_ro": "Departamentul de Informatică",
+      "url": "http://inf.ucv.ro/",
+      "where": "University, central building", "where_ro": "Universitate, clădirea centrală",
+      "en": "The other place at the university where you can study computing, in the Faculty of Sciences and separate from ACE. It runs the Open4Tech summer school.",
+      "ro": "Celălalt loc din universitate unde se studiază informatica, la Facultatea de Științe, separat de ACE. Tot ei țin școala de vară Open4Tech.",
+      "source": "http://stud.inf.ucv.ro/2026/06/open4tech-summer-school-2026/", "checked": "2026-12-26"
+    },
+    {
+      "id": "open4tech", "kind": "learn",
+      "name": "Open4Tech Summer School",
+      "url": "http://inf.ucv.ro/~summer-school/",
+      "where": "University, central building", "where_ro": "Universitate, clădirea centrală",
+      "en": "Two free weeks of workshops for students and school pupils. In 2026 there were 13 of them, from deploying AI agents to NixOS and security, taught with Caphyon, Chenist, NetRom and Syncro Soft.",
+      "ro": "Două săptămâni de workshopuri gratuite pentru studenți și elevi. În 2026 au fost 13, de la agenți AI la NixOS și securitate, ținute împreună cu Caphyon, Chenist, NetRom și Syncro Soft.",
+      "source": "http://stud.inf.ucv.ro/2026/06/open4tech-summer-school-2026/", "checked": "2026-12-26"
+    },
+    {
       "id": "hella-practice", "kind": "learn",
       "name": "Summer practice at FORVIA HELLA", "name_ro": "Practică de vară la FORVIA HELLA",
       "url": "https://www.ace.ucv.ro/media/det.php?id=2072",
       "where": "Calea București 78A",
-      "en": "Practice projects for students at the technical centre. The 2026 round ran from 1 July to 30 September, and I haven't seen dates for 2027.",
-      "ro": "Proiecte de practică pentru studenți la centrul tehnic. În 2026 au fost între 1 iulie și 30 septembrie, iar pentru 2027 n-am văzut încă date.",
+      "en": "Practice projects for students at the technical centre. The 2026 round ran from 1 July to 30 September. There were no dates for 2027 in December 2026.",
+      "ro": "Proiecte de practică pentru studenți la centrul tehnic. În 2026 au fost între 1 iulie și 30 septembrie. Pentru 2027 nu erau încă date în decembrie 2026.",
       "source": "https://www.ace.ucv.ro/media/det.php?id=2072", "checked": "2026-12-26"
+    },
+    {
+      "id": "soft-hoarders", "kind": "learn",
+      "name": "Soft Hoarders",
+      "url": "https://www.radiooltenia.ro/soft-hoarders-performanta-de-exceptie-in-sua-echipa-de-robotica-a-colegiului-fratii-buzesti-a-adus-un-nou-premiu-international-la-craiova/",
+      "where": "Colegiul Național Frații Buzești",
+      "en": "The high school robotics team that turned ten in 2026. At the Chicago Robotics Invitational that July they won first place for innovation and finished 7th out of 38.",
+      "ro": "Echipa de robotică de la Frații Buzești, care a făcut zece ani în 2026. În iulie au luat premiul I pentru inovație la Chicago Robotics Invitational și au terminat pe locul 7 din 38.",
+      "source": "https://olteniastiri.ro/performanta-pentru-craiova-soft-hoarders-echipa-de-robotica-de-la-fratii-buzesti-merge-la-competitia-internationala-din-chicago/", "checked": "2026-12-26"
+    },
+    {
+      "id": "corex", "kind": "learn",
+      "name": "COREX",
+      "url": "https://cvlpress.ro/21.12.2026/robotica-de-la-colegiul-national-carol-i-pe-podium-in-primul-an-de-activitate/",
+      "where": "Colegiul Național Carol I",
+      "en": "A robotics team started in 2026. In December they came third out of 16 at a league meet in Râmnicu Vâlcea.",
+      "ro": "Echipă de robotică pornită în 2026. În decembrie au ieșit pe locul trei din 16 la o etapă de la Râmnicu Vâlcea.",
+      "source": "https://cvlpress.ro/21.12.2026/robotica-de-la-colegiul-national-carol-i-pe-podium-in-primul-an-de-activitate/", "checked": "2026-12-26"
+    },
+    {
+      "id": "rasky", "kind": "learn",
+      "name": "Rasky and RoboticsTrav", "name_ro": "Rasky și RoboticsTrav",
+      "url": "https://www.gds.ro/Local/2026-02-28/craiova-gazduieste-first-tech-challenge-concursul-regional-sud-vest-dedicat-roboticii-si-inovatiei/",
+      "where": "Colegiul Național Elena Cuza, Liceul Traian Vuia",
+      "en": "Two more school robotics teams from Craiova, both in the 2026 regional.",
+      "ro": "Încă două echipe de robotică din licee craiovene, amândouă la regionala din 2026.",
+      "source": "https://www.gds.ro/Local/2026-02-28/craiova-gazduieste-first-tech-challenge-concursul-regional-sud-vest-dedicat-roboticii-si-inovatiei/", "checked": "2026-12-26"
     },
     {
       "id": "hackathon", "kind": "meet",
@@ -35,6 +80,15 @@
       "en": "A 48-hour hackathon run by SmartWave Hub. The first one, in November 2025, had 140 people taking part. The second was at the airport from 30 October to 1 November 2026, on security, defence and airport services.",
       "ro": "Hackathon de 48 de ore organizat de SmartWave Hub. La prima ediție, în noiembrie 2025, au fost 140 de participanți. A doua a fost la aeroport, între 30 octombrie și 1 noiembrie 2026, pe securitate, apărare și servicii aeroportuare.",
       "source": "https://jurnalulolteniei.ro/craiova-hackathon-revine-cu-trei-zile-de-inovatie-la-aeroport/", "checked": "2026-12-26"
+    },
+    {
+      "id": "ftc", "kind": "meet",
+      "name": "FIRST Tech Challenge, south-west regional", "name_ro": "FIRST Tech Challenge, regionala Sud-Vest",
+      "url": "https://www.gds.ro/Local/2026-02-28/craiova-gazduieste-first-tech-challenge-concursul-regional-sud-vest-dedicat-roboticii-si-inovatiei/",
+      "where": "Centrul Multifuncțional in 2026", "where_ro": "Centrul Multifuncțional în 2026",
+      "en": "School robotics from five counties, held in Craiova from 28 February to 1 March 2026. More than 30 teams and about 400 pupils.",
+      "ro": "Robotică pentru licee din cinci județe, la Craiova, între 28 februarie și 1 martie 2026. Peste 30 de echipe și vreo 400 de elevi.",
+      "source": "https://www.gds.ro/Local/2026-02-28/craiova-gazduieste-first-tech-challenge-concursul-regional-sud-vest-dedicat-roboticii-si-inovatiei/", "checked": "2026-12-26"
     },
     {
       "id": "zfm", "kind": "meet",
@@ -79,6 +133,14 @@
       "en": "Car electronics. Control units and the software in them, developed here since 2007. If you like C and hardware you can touch, start here.",
       "ro": "Electronică auto. Unități de control și softul din ele, dezvoltate aici din 2007. Dacă îți plac C-ul și hardware-ul pe care poți pune mâna, începe de aici.",
       "source": "https://www.hella.com/press/en/Company-10-03-2021-19405.html", "checked": "2026-12-26"
+    },
+    {
+      "id": "softronic", "kind": "work",
+      "name": "Softronic",
+      "url": "https://startupcafe.ro/startup-vitezometre-singur-producator-locomotive-electrice-romania-fabrica-trenuri-hyperion-locomotive-cercul-polar-91688",
+      "en": "Builds electric locomotives and trains, and makes over 90% of the parts itself, electronics included. It started out making speedometers for locomotives.",
+      "ro": "Fac locomotive și trenuri electrice, cu peste 90% din piese făcute la ei, inclusiv electronica. Au început cu vitezometre pentru locomotive.",
+      "source": "https://startupcafe.ro/startup-vitezometre-singur-producator-locomotive-electrice-romania-fabrica-trenuri-hyperion-locomotive-cercul-polar-91688", "checked": "2026-12-26"
     },
     {
       "id": "ubisoft", "kind": "work",
@@ -128,8 +190,8 @@
       "name": "ElectroPutere Parc",
       "url": "https://www.bursa.ro/endava-deschide-un-nou-birou-in-craiova-si-consolideaza-electroputere-parc-drept-cel-mai-mare-hub-it-din-oltenia-07942945",
       "where": "Calea București 80",
-      "en": "The office park with most of the big names, next to the mall. The Electroputere works used to build locomotives and trams around here. The link is a 2023 article, since I couldn't find a site of its own.",
-      "ro": "Parcul de birouri cu cele mai multe nume mari, lângă mall. Pe aici uzina Electroputere făcea locomotive și tramvaie. Linkul e un articol din 2023, că site propriu n-am găsit.",
+      "en": "The office park with most of the big names, next to the mall. The Electroputere works used to build locomotives and trams around here. The link is a 2023 article, since it doesn't seem to have a site of its own.",
+      "ro": "Parcul de birouri cu cele mai multe nume mari, lângă mall. Pe aici uzina Electroputere făcea locomotive și tramvaie. Linkul e un articol din 2023, că parcul nu pare să aibă site propriu.",
       "source": "https://www.bursa.ro/endava-deschide-un-nou-birou-in-craiova-si-consolideaza-electroputere-parc-drept-cel-mai-mare-hub-it-din-oltenia-07942945", "checked": "2026-12-26"
     },
     {
@@ -167,29 +229,35 @@
       "source": "https://www.thewoman.ro/castigatorii-primei-editii-hackstage-ai-2026-proiecte-entertainment-bucuresti/", "checked": "2026-12-26"
     },
     {
-      "id": "localghost", "kind": "made", "mine": true,
-      "name": "LocalGhost",
-      "url": "https://www.localghost.ai/",
-      "en": "A private AI that runs on a box in your house, with no cloud behind it. Go, open source, MIT.",
-      "ro": "Un AI privat care rulează pe o cutie din casa ta, fără cloud în spate. Go, open source, MIT.",
-      "source": "https://github.com/LocalGhostDao/localghost", "checked": "2026-12-26"
+      "id": "upright", "kind": "made",
+      "name": "UpRight",
+      "url": "https://start-up.ro/10-proiecte-dezvoltate-de-elevi-cu-ai-robotica-si-imprimare-3d-intra-in-finala-3dutech-2026",
+      "en": "By Soft Hoarders - Visionaries from Frații Buzești. One of ten finalists at 3DUTECH 2026, a national contest for school projects with AI, robotics and 3D printing.",
+      "ro": "De la Soft Hoarders - Visionaries, de la Frații Buzești. Printre cei zece finaliști la 3DUTECH 2026, concurs național pentru proiecte de liceu cu AI, robotică și printare 3D.",
+      "source": "https://www.comunicatedepresa.ro/ecdl-romania/finalistii-3dutech-2026-au-fost-anuntat-10-proiecte-dezvoltate-de-elevi-cu-ajutorul-ai-intra-in-marea-finala-din-29-mai", "checked": "2026-12-26"
     },
     {
-      "id": "anchor", "kind": "made", "mine": true,
-      "name": "Anchor Terminal",
-      "url": "https://www.anchorterminal.com/",
-      "en": "Reviews and benchmarks of the tools AI agents use. The lab that does the testing is open source.",
-      "ro": "Recenzii și teste pentru uneltele folosite de agenții AI. Laboratorul care le testează e open source.",
-      "source": "https://github.com/Anchor-Terminal/anchorlab", "checked": "2026-12-26"
-    },
-    {
-      "id": "layer8", "kind": "made", "mine": true,
-      "name": "Layer 8 Report",
-      "url": "https://www.layer8report.com/",
-      "en": "Ask your agent to review you. It signs what it thinks and files it.",
-      "ro": "Cere-i agentului tău să te evalueze. Semnează ce crede despre tine și depune raportul.",
-      "source": "https://github.com/vcealicu/layer8report", "checked": "2026-12-26"
+      "id": "hyperion", "kind": "made",
+      "name": "Hyperion",
+      "url": "https://startupcafe.ro/startup-vitezometre-singur-producator-locomotive-electrice-romania-fabrica-trenuri-hyperion-locomotive-cercul-polar-91688",
+      "en": "An electric train built by Softronic. It runs from Craiova to Bucharest, Brașov and Constanța, so you can leave town in something made in it.",
+      "ro": "Un tren electric făcut de Softronic. Merge din Craiova la București, Brașov și Constanța, deci poți pleca din oraș cu ceva făcut în el.",
+      "source": "https://startupcafe.ro/startup-vitezometre-singur-producator-locomotive-electrice-romania-fabrica-trenuri-hyperion-locomotive-cercul-polar-91688", "checked": "2026-12-26"
     }
+  ],
+  "history": [
+    {"year": 1949, "en": "Electroputere opens on 1 September to build heavy electrical equipment.", "ro": "Pe 1 septembrie se deschide Electroputere, pentru utilaj electrotehnic greu.", "source": "https://newsweek.ro/actualitate/electroputere-craiova-una-dintre-cele-mai-mari-fabrici-din-romania-la-fier-vechi-dupa-70-de-ani"},
+    {"year": 1955, "en": "Trams made in Craiova start running in Bucharest.", "ro": "Tramvaiele făcute la Craiova încep să circule prin București.", "source": "https://en.wikipedia.org/wiki/Electroputere"},
+    {"year": 1966, "en": "The university starts teaching automation. Its first graduates finish in 1971.", "ro": "Universitatea începe să predea automatică. Primii absolvenți ies în 1971.", "source": "https://ace.ucv.ro/pdf/stiri/2016/20161003_ACE_volum_omagial_automatica50_calculatoare40.pdf"},
+    {"year": 1976, "en": "Computers get a course of their own, and three years later a research lab for microcomputers.", "ro": "Calculatoarele au specializarea lor, iar peste trei ani și un laborator de cercetare pentru microcalculatoare.", "source": "https://ace.ucv.ro/pdf/stiri/2016/20161003_ACE_volum_omagial_automatica50_calculatoare40.pdf"},
+    {"year": 1985, "en": "The IAR 99 jet trainer makes its first flight in Craiova, in December.", "ro": "Avionul de școală IAR 99 zboară prima dată, la Craiova, în decembrie.", "source": "https://www.incas.ro/?p=3375"},
+    {"year": 1998, "en": "Syncro Soft starts here. It makes Oxygen XML Editor.", "ro": "Pornește aici Syncro Soft, care face Oxygen XML Editor.", "source": "https://www.oxygenxml.com/rss.xml"},
+    {"year": 1999, "en": "Softronic starts up. In 2008 it launches the first electric locomotive made in Romania after 1990.", "ro": "Pornește Softronic. În 2008 lansează prima locomotivă electrică făcută în România după 1990.", "source": "https://www.railwaypro.com/wp/?p=6318"},
+    {"year": 2002, "en": "ACE graduates start Caphyon, which makes Advanced Installer.", "ro": "Absolvenți de ACE pornesc Caphyon, care face Advanced Installer.", "source": "https://caphyon.ro/"},
+    {"year": 2008, "en": "Ubisoft opens a studio.", "ro": "Ubisoft deschide un studio.", "source": "https://www.dcbusiness.ro/ubisoft-se-destrama-bucata-cu-bucata-ce-se-intampla-cu-studioul-din-romania_698148.html"},
+    {"year": 2022, "en": "ClusterPower switches on its data centre in Mischii.", "ro": "ClusterPower pornește centrul de date de la Mischii.", "source": "https://lew.am/top-10-data-center-investments-romania/"},
+    {"year": 2025, "en": "140 people stay up for the first Craiova Hackathon.", "ro": "La primul Craiova Hackathon stau treji 140 de oameni.", "source": "https://jurnalulolteniei.ro/craiova-hackathon-revine-cu-trei-zile-de-inovatie-la-aeroport/"},
+    {"year": 2026, "en": "400 school pupils bring their robots to town for the regional.", "ro": "400 de elevi vin în oraș cu roboții, la regională.", "source": "https://www.gds.ro/Local/2026-02-28/craiova-gazduieste-first-tech-challenge-concursul-regional-sud-vest-dedicat-roboticii-si-inovatiei/"}
   ],
   "gaps": [
     {
@@ -197,16 +265,16 @@
       "ro": "Un meetup care se ține regulat. Vechiul grup de pe meetup.com dă acum „group not found”."
     },
     {
-      "en": "A chat for local developers, on Discord, Matrix or anything with a link that works.",
-      "ro": "Un chat pentru programatorii de aici, pe Discord, Matrix sau orice are un link care merge."
+      "en": "Any other chat for local developers, on Discord, Matrix or anything with a link that works. #craiova is here, but it's new.",
+      "ro": "Alt chat pentru programatorii de aici, pe Discord, Matrix sau orice are un link care merge. #craiova e aici, dar e nou."
     },
     {
-      "en": "Teachers and school clubs doing informatics or robotics.",
-      "ro": "Profesori și cluburi din licee care fac informatică sau robotică."
+      "en": "School informatics clubs, and the teachers who run them.",
+      "ro": "Cercuri de informatică din școli și profesorii care le țin."
     },
     {
-      "en": "Your side project.",
-      "ro": "Proiectul tău de weekend."
+      "en": "Your side project. Make a showcase, send the link and it goes in.",
+      "ro": "Proiectul tău de weekend. Fă-ți un showcase, trimite linkul și intră."
     }
   ]
 }

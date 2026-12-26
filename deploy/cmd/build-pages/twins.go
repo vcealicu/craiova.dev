@@ -13,14 +13,18 @@ import (
 func twinHome(p page) string {
 	var b strings.Builder
 	b.WriteString("# craiova.dev\n\n" + p.L(
-		"Skills for AI agents, cookbooks, games and a directory of who builds software in Craiova, Romania. Kept by Vlad Cealicu, MIT, on GitHub at "+repoURL+".",
-		"Skill-uri pentru agenți AI, rețete, jocuri și un director cu cine face software în Craiova. Ținut de Vlad Cealicu, MIT, pe GitHub la "+repoURL+".") + "\n\n")
+		"Who builds software in Craiova, Romania, where to learn and where to meet, plus games, skills for AI agents and cookbooks. Open source, MIT, at "+repoURL+".",
+		"Cine face software în Craiova, unde înveți și unde te întâlnești cu alții, plus jocuri, skill-uri pentru agenți AI și rețete. Open source, MIT, la "+repoURL+".") + "\n\n")
+	b.WriteString("## " + p.L("Directory", "Director") + "\n\n" + fmt.Sprintf(p.L("%d places, companies, teams and events. ", "%d locuri, firme, echipe și evenimente. "), len(p.Dir.Entries)) +
+		siteURL + p.U("/directory") + ".md, " + p.L("or as JSON at ", "sau JSON la ") + siteURL + "/directory.json\n\n")
+	b.WriteString("## " + p.L("How Craiova got here", "Cum ajunse Craiova aici") + "\n\n")
+	for _, e := range p.Dir.History {
+		fmt.Fprintf(&b, "- %d. %s [%s](%s)\n", e.Year, p.L(e.EN, e.RO), p.L("source", "sursa"), e.Source)
+	}
+	b.WriteString("\n## " + p.L("Games", "Jocuri") + "\n\n" + gameList(p) + "\n")
 	b.WriteString(section(p, 2, p.L("Skills", "Skill-uri"), "skills", p.Skills))
 	b.WriteString(section(p, 2, p.L("Cookbooks", "Rețete"), "cookbooks", p.Cookbooks))
-	b.WriteString("## " + p.L("Directory", "Director") + "\n\n" + fmt.Sprintf(p.L("%d places, companies and events. ", "%d locuri, firme și evenimente. "), len(p.Dir.Entries)) +
-		siteURL + p.U("/directory") + ".md, " + p.L("or as JSON at ", "sau JSON la ") + siteURL + "/directory.json\n\n")
-	b.WriteString("## " + p.L("Games", "Jocuri") + "\n\n" + gameList(p))
-	return b.String()
+	return strings.TrimRight(b.String(), "\n") + "\n"
 }
 
 func section(p page, level int, title, kind string, docs []doc) string {
@@ -57,9 +61,6 @@ func twinDirectory(p page) string {
 				b.WriteString(", " + w)
 			}
 			b.WriteString(". " + p.L(e.EN, e.RO))
-			if e.Mine {
-				b.WriteString(p.L(" (Built by the person who runs this directory.)", " (Făcut de cel care ține directorul.)"))
-			}
 			fmt.Fprintf(&b, " [%s, %s](%s)\n", p.L("source", "sursa"), e.Checked, e.Source)
 		}
 		b.WriteString("\n")
@@ -102,6 +103,10 @@ POST ` + siteURL + `/api/submit with JSON. Add "dry_run": true to check it witho
 
 A refusal lists everything to fix. An accepted one answers with an id, and GET ` + siteURL + `/api/submit/ID says whether it's pending, accepted or declined. Six a day from one address.
 
+## Your own projects
+
+Make a showcase at https://www.anchorterminal.com/showcase/, which is free, and publish it. Then send its link as an entry with kind made, using the same link for url and source. Any other public page about the project works too. Anchor Terminal is made by the person who keeps this site.
+
 ## With a pull request
 
 ` + repoURL + `. AGENTS.md there says where things go and which tests have to pass.
@@ -122,19 +127,19 @@ func llms(s *site) string {
 	p := page{site: s, Lang: "en"}
 	return `# craiova.dev
 
-> Skills for AI agents, cookbooks, browser games and a directory of who builds software in Craiova, Romania. Kept by Vlad Cealicu. Free, MIT, no sign-in.
+> The developer and AI directory for Craiova, Romania: who builds software here, where to learn and where to meet. Also games, a chat, and skills and cookbooks anyone can add to. Free, MIT, no sign-in.
 
 Every page has a Markdown twin at the same address with .md on the end, and answers with it when asked for text/markdown.
 
-` + section(p, 2, "Skills", "skills", s.Skills) + section(p, 2, "Cookbooks", "cookbooks", s.Cookbooks) + `## Data
+## Craiova
 
-- [Directory](` + siteURL + `/directory.md): companies, faculties, events, desks and compute in Craiova, with a source and a checked date each
+- [Directory](` + siteURL + `/directory.md): companies, courses, robotics teams, events, desks and compute in Craiova, with a source and a checked date each
 - [Directory as JSON](` + siteURL + `/directory.json): the same, for programs
 - [MCP server](` + siteURL + `/mcp): Streamable HTTP, no sign-in. Search the directory, read a skill or cookbook, submit work, turn a commit message into Oltenian
 - [Contribute](` + siteURL + `/contribute.md): send in a skill, a cookbook or a directory entry, over the API or MCP. A person reviews it
 - [Commit converter](` + siteURL + `/api/oltean?t=am%20reparat%20bug-ul): GET with the text in t, JSON back
 
-## For people
+` + section(p, 2, "Skills", "skills", s.Skills) + section(p, 2, "Cookbooks", "cookbooks", s.Cookbooks) + `## For people
 
 - [Games](` + siteURL + `/games): eight of them
 - [Chat](` + siteURL + `/chat): one public channel, #craiova
@@ -182,7 +187,7 @@ func terminal(s *site, root string) string {
 	const y, g, w, d, r = "\x1b[1;33m", "\x1b[32m", "\x1b[1;37m", "\x1b[2m", "\x1b[0m"
 	var b strings.Builder
 	b.Write(art)
-	b.WriteString("\n  " + y + "craiova.dev" + r + "  skills, cookbooks, games and who builds software in Craiova\n")
+	b.WriteString("\n  " + y + "craiova.dev" + r + "  who builds software in Craiova, and what they know\n")
 	list := func(title, kind string, docs []doc) {
 		b.WriteString("\n  " + w + title + r + "\n")
 		for _, d := range docs {
@@ -190,12 +195,12 @@ func terminal(s *site, root string) string {
 		}
 		b.WriteString("    " + d + "curl " + siteURL + "/" + kind + "/NAME.md" + r + "\n")
 	}
-	list("Skills", "skills", s.Skills)
-	list("Cookbooks", "cookbooks", s.Cookbooks)
 	fmt.Fprintf(&b, "\n  %sDirectory%s, %d entries\n    %scurl %s/directory.md%s\n", w, r, len(s.Dir.Entries), d, siteURL, r)
 	if e := (page{site: s}).Pick(); e != nil {
 		fmt.Fprintf(&b, "\n  %sBest place to code%s is %s, %s\n", w, r, e.Name, e.Where)
 	}
+	list("Skills", "skills", s.Skills)
+	list("Cookbooks", "cookbooks", s.Cookbooks)
 	fmt.Fprintf(&b, "\n  %sGames%s and the chat need a browser, but this doesn't\n    %scurl '%s/api/oltean?t=am+reparat+bug-ul'%s\n\n", w, r, d, siteURL, r)
 	return b.String()
 }

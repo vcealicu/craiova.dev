@@ -5,7 +5,7 @@ needs: Linux with systemd 252 or later, root once to install the unit
 updated: 2026-12-26
 ---
 
-If an agent writes a program and you run it, you're running a stranger's program. The [Anchor lab](https://github.com/Anchor-Terminal/anchorlab) does this all day, so each program gets a cell. A cell is a systemd unit started for one job, as a user made for that job, with no network, and gone afterwards.
+If an agent writes a program and you run it, you're running a stranger's program. So each program gets a cell, which is a systemd unit started for one job, as a user made for that job, with no network, and gone afterwards.
 
 ## Try it by hand first
 
@@ -139,4 +139,4 @@ The second one scores the unit and lists what's still open. If the program dies 
 
 ## What this doesn't do
 
-It's a Linux process on your kernel. A kernel bug gets out of it, and a VM would be harder to leave. I'm comfortable with it on a box that has nothing else on it and can't reach the rest of the network. I wouldn't put it on the machine with the family photos.
+It's a Linux process on your kernel. A kernel bug gets out of it, and a VM would be harder to leave. It's fine on a box that has nothing else on it and can't reach the rest of the network. Don't put it on the machine with the family photos.

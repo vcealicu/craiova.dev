@@ -52,8 +52,7 @@ type entry struct {
 	RO      string `json:"ro"`
 	Source  string `json:"source"`
 	Checked string `json:"checked"`
-	Mine    bool   `json:"mine,omitempty"`
-	Pick    bool   `json:"pick,omitempty"` // the one place I\'d send you first
+	Pick    bool   `json:"pick,omitempty"` // the one place to go first
 }
 
 type gap struct {
@@ -61,10 +60,19 @@ type gap struct {
 	RO string `json:"ro"`
 }
 
+// event is a line in the town's history.
+type event struct {
+	Year   int    `json:"year"`
+	EN     string `json:"en"`
+	RO     string `json:"ro"`
+	Source string `json:"source"`
+}
+
 type directory struct {
 	Updated string  `json:"updated"`
 	Kinds   []kind  `json:"kinds"`
 	Entries []entry `json:"entries"`
+	History []event `json:"history"`
 	Gaps    []gap   `json:"gaps"`
 }
 
@@ -248,15 +256,14 @@ func (p page) WhereIs(e entry) string {
 
 // LD is the page as a search engine wants it: the thing itself, where it sits and whose it is.
 func (p page) LD() (template.JS, error) {
-	person := map[string]any{"@type": "Person", "@id": siteURL + "/#vlad", "name": "Vlad Cealicu", "url": "https://github.com/vcealicu",
-		"sameAs": []string{"https://github.com/vcealicu", "https://www.linkedin.com/in/vcealicu/"}}
+	org := map[string]any{"@type": "Organization", "@id": siteURL + "/#org", "name": "craiova.dev", "url": siteURL + "/", "logo": siteURL + "/img/icon-512.png", "sameAs": []string{repoURL}}
 	web := map[string]any{"@type": "WebSite", "@id": siteURL + "/#site", "name": "craiova.dev", "url": siteURL + "/", "inLanguage": []string{"en", "ro"},
-		"description": "The developer and AI directory for Craiova, Romania.", "publisher": map[string]any{"@id": siteURL + "/#vlad"}, "image": siteURL + "/img/icon-512.png",
+		"description": "The developer and AI directory for Craiova, Romania.", "publisher": map[string]any{"@id": siteURL + "/#org"}, "image": siteURL + "/img/icon-512.png",
 		"about": map[string]any{"@type": "City", "name": "Craiova", "sameAs": "https://en.wikipedia.org/wiki/Craiova"}}
-	graph := []any{web, person}
+	graph := []any{web, org}
 	if p.Path != "/" && !p.NoIndex {
 		thing := map[string]any{"name": p.Title, "description": p.Description, "url": p.Self(), "image": p.OG(), "inLanguage": p.Lang,
-			"isPartOf": map[string]any{"@id": siteURL + "/#site"}, "author": map[string]any{"@id": siteURL + "/#vlad"}}
+			"isPartOf": map[string]any{"@id": siteURL + "/#site"}, "author": map[string]any{"@id": siteURL + "/#org"}}
 		for k, v := range p.JSONLD {
 			thing[k] = v
 		}
@@ -478,7 +485,7 @@ func build(root, out string) (int, error) {
 
 	home := page{site: s, Path: "/", BodyClass: "home", Script: "home",
 		Title:       "craiova.dev, the developer and AI directory for Craiova || craiova.dev, directorul de programatori și AI din Craiova",
-		Description: "Software companies, events, coworking and the best coffee in Craiova, Romania, plus open source skills for AI agents, cookbooks and eight games. || Firme de software, evenimente, coworking și cea mai bună cafea din Craiova, plus skill-uri open source pentru agenți AI, rețete și opt jocuri."}
+		Description: "Who builds software in Craiova, Romania, where to learn, meet and sit with a laptop, a bit of history, a chat, eight games and skills for your AI agent. || Cine face software în Craiova, unde înveți, unde te întâlnești cu alții și unde stai cu laptopul. Plus istorie, chat, opt jocuri și skill-uri pentru agentul tău."}
 	if err := w.page("home", home, twinHome); err != nil {
 		return 0, err
 	}
@@ -522,7 +529,7 @@ func build(root, out string) (int, error) {
 	}
 
 	dir := page{site: s, Path: "/directory", Title: "Who builds software in Craiova || Cine face software în Craiova",
-		Description: "IT companies, the computing faculty, hackathons, coworking and cafés for laptops in Craiova, each with a source and the date it was checked. || Firme IT, facultatea de calculatoare, hackathoane, coworking și cafenele cu laptop în Craiova, fiecare cu sursă și data verificării.", Script: "directory"}
+		Description: "IT companies, computing courses, robotics teams, hackathons, coworking and cafés for laptops in Craiova, each with a source and the date it was checked. || Firme IT, facultăți, echipe de robotică, hackathoane, coworking și cafenele cu laptop în Craiova, fiecare cu sursă și data verificării.", Script: "directory"}
 	var items []any
 	for i, e := range s.Dir.Entries {
 		thing := map[string]any{"@type": map[string]string{"learn": "EducationalOrganization", "work": "Organization", "place": "LocalBusiness", "compute": "Organization", "made": "CreativeWork"}[e.Kind], "name": e.Name, "url": e.URL, "description": e.EN}

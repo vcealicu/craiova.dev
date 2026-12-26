@@ -380,11 +380,15 @@ func (s *submission) addEntry(path string) error {
 	entry := fmt.Sprintf(",\n    {\n      \"id\": %s, \"kind\": %s,\n      \"name\": %s,\n      \"url\": %s,%s\n      \"en\": %s,\n      \"ro\": %s,\n      \"source\": %s, \"checked\": %s\n    }",
 		q(id), q(s.Kind), q(s.Name), q(s.URL), where, q(en), q(ro), q(s.Source), q(time.Now().Format(time.DateOnly)))
 	text := string(b)
-	i := strings.Index(text, "\n  ],\n  \"gaps\"")
+	start := strings.Index(text, "\n  \"entries\": [")
+	i := -1
+	if start >= 0 { // the end of that list, whatever comes after it
+		i = strings.Index(text[start:], "\n  ]")
+	}
 	if i < 0 {
 		return errors.New("directory.json doesn't look as expected, add this by hand:" + entry)
 	}
-	text = text[:i] + entry + text[i:]
+	text = text[:start+i] + entry + text[start+i:]
 	if !json.Valid([]byte(text)) {
 		return errors.New("that would break directory.json, add this by hand:" + entry)
 	}
