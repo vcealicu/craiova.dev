@@ -2,6 +2,7 @@
 // A game exports size(tall), and make(machine) with start(), step(), draw(g) and press(what).
 import { L, store } from './site.js';
 import { machine } from './machine.js';
+import { paint } from './kilim.js';
 
 const cab = document.querySelector('.cabinet'), id = cab.dataset.game, stage = cab.querySelector('.stage'), canvas = stage.querySelector('canvas');
 const panel = stage.querySelector('.panel'), out = cab.querySelector('.score output'), board = cab.querySelector('.board'), g = canvas.getContext('2d');
@@ -81,7 +82,13 @@ async function finish() {
     });
     panel.append(form, note);
   }
-  const b = again(L('Play again', 'Încă o dată')); panel.append(b); // whoever is still tapping or mashing Space shouldn't restart by accident, and a phone shouldn't throw its keyboard up
+  const b = again(L('Play again', 'Încă o dată')), row = el('div', { className: 'after' }, b);
+  if (play.keepsake && score > 0) { // some games leave you with something to take home
+    const cloth = play.keepsake(), keep = el('button', { type: 'button', className: 'btn quiet', textContent: L('Keep the carpet', 'Ia scoarța acasă') });
+    keep.addEventListener('click', () => paint(document.createElement('canvas'), cloth, 14).toBlob((f) => { const a = el('a', { href: URL.createObjectURL(f), download: `scoarta-${score}.png` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }));
+    row.append(keep);
+  }
+  panel.append(row); // whoever is still tapping or mashing Space shouldn't restart by accident, and a phone shouldn't throw its keyboard up
   panel.classList.add('settling'); setTimeout(() => { panel.classList.remove('settling'); if (result) (!touch && panel.querySelector('input') || b).focus({ preventScroll: true }); }, 450);
 }
 // Leaving the tab, a call or Esc stops the clock until you say so.

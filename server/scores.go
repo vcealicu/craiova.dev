@@ -22,7 +22,7 @@ import (
 const keepScores = 50
 
 // The most a person could plausibly get. Past it the score is refused, politely.
-var maxScore = map[string]int{"gropi": 1000, "bugs": 1500, "cobilita": 1500, "perechi": 2000, "prazul": 370, "podul": 5000, "tramvaiul": 3000, "facui": 1000, "monolitul": 20000, "harvest": 2000, "blocul": 500, "pisica": 500}
+var maxScore = map[string]int{"suveica": 30000, "gropi": 1000, "bugs": 1500, "cobilita": 1500, "perechi": 2000, "prazul": 370, "podul": 5000, "tramvaiul": 3000, "facui": 1000, "monolitul": 20000, "harvest": 2000, "blocul": 500, "pisica": 500}
 
 type score struct {
 	Game  string `json:"game"`
