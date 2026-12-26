@@ -62,7 +62,7 @@ function frame(now) {
     if (got !== null) { store.set('leeks', [...town.found]); leeksText(); }
   }
   if (drew) { town.draw(); place(); }
-  if (calm && !held.size && town.target === null && !town.vx) { running = false; return; } // nothing moves unless asked
+  if (calm && !held.size && town.target === null && !town.vx && !town.rush) { running = false; return; } // nothing moves unless asked
   requestAnimationFrame(frame);
 }
 function wake() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
@@ -70,6 +70,8 @@ function wake() { if (!running) { running = true; last = performance.now(); requ
 const typing = (e) => /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName) || e.target.closest('dialog');
 addEventListener('keydown', (e) => {
   if (!seen || typing(e) || e.ctrlKey || e.metaKey || e.altKey) return;
+  // Space is for dashing while the town is on screen. Further down the page it scrolls like it always does.
+  if (e.key === ' ') { if (box.getBoundingClientRect().bottom > box.offsetHeight / 2) { e.preventDefault(); if (!e.repeat && town.dash()) wake(); } return; }
   const k = { ArrowLeft: 'l', ArrowRight: 'r', a: 'l', d: 'r' }[e.key];
   if (k) { held.add(k); wake(); e.preventDefault(); } else if ((e.key === 'Enter' || e.key === 'e') && e.target.tagName !== 'A') { const p = town.door(); if (p) location.href = game(p.href); }
 });
