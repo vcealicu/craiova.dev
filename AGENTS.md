@@ -28,7 +28,7 @@ and commit the generated files in `public/` with the change.
 - Anything a stranger can grow (a map, a file, a queue) has a limit and a test for it.
 - The text a nick's key signs is written twice, `signedText` in `server/nicks.go` and `prove` in `public/js/nick.js`. A test runs the JavaScript against the Go.
 - The content security policy allows nothing inline. No `style=""`, no `<script>` with code in it.
-- A game is one file in `public/js/games/` that exports `size(tall)` and `make(machine)`. It needs an `auto()` so it can play itself in the café, an entry in `games` in `deploy/cmd/build-pages/main.go`, a poster in `public/js/posters.js` and a highest plausible score in `server/scores.go`.
+- A game is one file in `public/js/games/` that exports `size(tall)` and `make(machine)`. One finger has to be enough, so add `tap(x, y)` when it matters where you touch. It needs an `auto()` so it can play itself in the café, an entry in `games` in `deploy/cmd/build-pages/main.go`, a poster in `public/js/posters.js` and a highest plausible score in `server/scores.go`. Then run `node tools/play.mjs NAME`, which plays it a few hundred times.
 
 ## Never
 

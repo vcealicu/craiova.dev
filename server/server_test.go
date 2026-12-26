@@ -108,6 +108,26 @@ func abs(t *testing.T, p string) string {
 	return a
 }
 
+// Every game on the site has a highest score, or nobody could save one.
+func TestEveryGameHasALimit(t *testing.T) {
+	b, err := os.ReadFile("../public/index.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var index struct{ Games []struct{ ID string } }
+	if err := json.Unmarshal(b, &index); err != nil || len(index.Games) == 0 {
+		t.Fatalf("%d games, %v", len(index.Games), err)
+	}
+	for _, g := range index.Games {
+		if maxScore[g.ID] == 0 {
+			t.Errorf("%s isn't in maxScore", g.ID)
+		}
+	}
+	if len(maxScore) != len(index.Games) {
+		t.Errorf("%d limits for %d games", len(maxScore), len(index.Games))
+	}
+}
+
 func TestScores(t *testing.T) {
 	s, ts := testServer(t)
 	for _, c := range []struct {

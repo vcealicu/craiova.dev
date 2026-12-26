@@ -81,7 +81,7 @@ func run(addr, data, public, static string, proxied bool) error {
 	if err != nil {
 		return err
 	}
-	s := &server{chat: room, joins: newLimiter(12, 1000, 10*time.Minute), regs: newLimiter(5, 200, 24*time.Hour), data: data, sends: newLimiter(6, 100, 24*time.Hour), quit: make(chan struct{}), board: b, content: c, build: buildID(), proxied: proxied, limit: newLimiter(20, 2000, time.Hour)}
+	s := &server{chat: room, joins: newLimiter(12, 1000, 10*time.Minute), regs: newLimiter(5, 200, 24*time.Hour), data: data, sends: newLimiter(6, 100, 24*time.Hour), quit: make(chan struct{}), board: b, content: c, build: buildID(), proxied: proxied, limit: newLimiter(60, 3000, time.Hour)}
 	srv := &http.Server{
 		Addr:              addr,
 		Handler:           s.routes(static),

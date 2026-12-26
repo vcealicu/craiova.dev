@@ -18,10 +18,11 @@ export function make(m) {
       const metres = Math.floor(x / PER_M); m.set(Math.max(0, metres - 3)); x += .42 + Math.min(.34, metres / 900);
       const want = 3 + Math.floor(m.score / 60); if (want > n && n < 10) { n = want; bump = 90; m.beep([440, 550, 660]); } if (bump) bump--;
       if (--next <= 0) { gust = { d: Math.random() < .5 ? -1 : 1, t: 0, s: GUSTS[Math.random() * GUSTS.length | 0] }; next = Math.max(130, 330 - m.score * .5) + Math.random() * 140; m.beep(180, .2, 'sawtooth'); }
+      const calm = Math.min(1, .3 + metres / 70); // the first steps are the easy ones
       let wind = Math.sin(m.t / 71) * .0002 + Math.sin(m.t / 29) * .00016;
       if (gust) { gust.t++; if (gust.t > 45) wind += gust.d * .0004; if (gust.t > 45 && gust.t % 5 === 0) papers.push([gust.d > 0 ? -12 : m.w + 12, 14 + Math.random() * (deck - 50), gust.d * (2.4 + Math.random()), Math.random() * 6]); if (gust.t > 95) gust = null; }
       const push = (m.keys.has('right') ? 1 : 0) - (m.keys.has('left') ? 1 : 0);
-      v += Math.sin(a) * (.0003 + n * .000035) + wind + push * .0009; v *= .985; a += v;
+      v += (Math.sin(a) * (.0003 + n * .000035) + wind) * calm + push * .0009; v *= .985; a += v;
       if (Math.abs(a) > .98) {
         fall = stack().map((b) => ({ ...b, vx: Math.sin(a) * (1 + Math.random()), vy: -1 - Math.random() * 1.6, r: a, vr: v * 2 + (Math.random() - .5) * .2 }));
         m.over(n > 5 ? L(`${n} servers in the lake. The swan is looking at you.`, `${n} servere în lac. Lebăda se uită la tine.`) : L('The servers are in the lake. Roll back.', 'Serverele-s în lac. Dă rollback.'));

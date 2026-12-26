@@ -89,6 +89,31 @@ type game struct {
 }
 
 var games = []game{
+	// the first four are the easy ones, and the site says so
+	{"gropi", "Potholes", "Gropi",
+		"The road was fixed last week. Run down it and jump whatever wasn't.",
+		"Strada fu reparată săptămâna trecută. Fugi pe ea și sari ce uitară.",
+		"One tap, one jump. Space works too. You have three pairs of shoes.",
+		"O atingere, o săritură. Merge și cu Space. Ai trei perechi de pantofi.",
+		"potholes", "gropi"},
+	{"bugs", "Bugs in Production", "Bug-uri în producție",
+		"They climb out of the servers and you tap them before they reach the client. Leave the cat alone.",
+		"Ies din servere și le atingi până nu ajung la client. De pisică nu te lega.",
+		"Tap or click the bugs, or use the arrows and Space. The gold one is worth three. The cat costs you a life.",
+		"Atinge bug-urile sau dă click, ori folosește săgețile și Space. Cel auriu face cât trei. Pisica te costă o viață.",
+		"bugs", "bug-uri"},
+	{"cobilita", "The Cobiliță", "Cobilița",
+		"Two baskets on a wooden yoke, and the whole garden is falling. Leeks, quinces, peppers, catch what you can.",
+		"Două coșuri la cobiliță și toată grădina pică deodată. Praji, gutui, ardei, prinde ce poți.",
+		"Move with your finger, the mouse or left and right. A golden leek is worth five and gives you a life back.",
+		"Mută-te cu degetul, cu mouse-ul sau cu stânga și dreapta. Prazul de aur face cât cinci și îți dă o viață înapoi.",
+		"in the basket", "în coș"},
+	{"perechi", "Pairs", "Perechi",
+		"Find the two that match. There's no clock, so take your time and look well at the start.",
+		"Găsește-le pe cele două la fel. Nu e cu timp, deci ia-o încet și uită-te bine la început.",
+		"Tap two cards, or use the arrows and Space. Turning over a new one is free. You only lose a life for one you'd already seen.",
+		"Atinge două cărți sau folosește săgețile și Space. Una nouă întorci pe gratis. Pierzi o viață doar dacă o văzuseși deja.",
+		"pairs", "perechi"},
 	{"prazul", "The Leek", "Prazul",
 		"You're a leek in the market and you eat bugs. Every bug makes you longer, and every fifth one brings a crate.",
 		"Ești un praz în piață și mănânci bug-uri. Cu fiecare crești, iar la fiecare al cincilea mai apare o ladă.",
@@ -116,8 +141,8 @@ var games = []game{
 	{"harvest", "Rush Hour at Harvest", "Coadă la Harvest",
 		"Four counters, a lot of developers and one barista. Slide everyone a coffee before they reach the end of the bar.",
 		"Patru tejghele, mulți programatori și un singur barista. Dă-i fiecăruia o cafea până nu ajunge la capătul barului.",
-		"Up and down to change counter, Space to pour, or swipe and tap. X2 wants two. A cup nobody catches is a cup on the floor.",
-		"Sus și jos ca să schimbi tejgheaua, Space ca să torni, sau glisează și atinge. X2 vrea două. Cana pe care n-o prinde nimeni ajunge pe jos.",
+		"Tap a counter to slide a coffee down it, or use up, down and Space. X2 wants two. A cup nobody catches is a cup on the floor.",
+		"Atinge o tejghea ca să trimiți cafeaua pe ea, sau folosește sus, jos și Space. X2 vrea două. Cana pe care n-o prinde nimeni ajunge pe jos.",
 		"coffees", "cafele"},
 	{"monolitul", "Break the Monolith", "Spărsei monolitul",
 		"Somebody wrote it in 2009 and everybody's afraid of it. Take it apart one module at a time.",
@@ -128,14 +153,14 @@ var games = []game{
 	{"blocul", "Block of Flats", "Blocul",
 		"Drop each floor on the one below. Whatever sticks out gets cut off, and the next floor has to fit on what's left.",
 		"Lasă fiecare etaj peste cel de dedesubt. Ce iese în afară se taie, iar următorul trebuie să încapă pe ce rămâne.",
-		"Space, click or tap to drop. Land it level and you lose nothing.",
-		"Space, click sau atinge ca să lași etajul. Dacă pică la nivelă, nu pierzi nimic.",
+		"Space, click or tap to drop. Land it level and you lose nothing. Three level ones in a row and the block gets wider.",
+		"Space, click sau atinge ca să lași etajul. Dacă pică la nivelă, nu pierzi nimic. La trei la rând blocul se lățește.",
 		"floors", "etaje"},
 	{"pisica", "Calea București", "Calea București",
 		"You're a cat and dinner is across the road. When you get there, dinner is on the other side.",
 		"Ești o pisică și mâncarea e peste drum. Când ajungi, mâncarea e pe partea cealaltă.",
-		"Arrow keys or swipe, one hop at a time. Tap to go straight ahead. The tram doesn't stop.",
-		"Săgeți sau glisează, câte un salt. Atinge ca să mergi înainte. Tramvaiul nu oprește.",
+		"Arrow keys or swipe, one hop at a time. Tap to go straight ahead. The grass is safe. The tram doesn't stop.",
+		"Săgeți sau glisează, câte un salt. Atinge ca să mergi înainte. Pe iarbă ești în siguranță. Tramvaiul nu oprește.",
 		"crossings", "traversări"},
 }
 
@@ -485,7 +510,7 @@ func build(root, out string) (int, error) {
 
 	home := page{site: s, Path: "/", BodyClass: "home", Script: "home",
 		Title:       "craiova.dev, the developer and AI directory for Craiova || craiova.dev, directorul de programatori și AI din Craiova",
-		Description: "Who builds software in Craiova, Romania, where to learn, meet and sit with a laptop, a bit of history, a chat, eight games and skills for your AI agent. || Cine face software în Craiova, unde înveți, unde te întâlnești cu alții și unde stai cu laptopul. Plus istorie, chat, opt jocuri și skill-uri pentru agentul tău."}
+		Description: "Who builds software in Craiova, Romania, where to learn, meet and sit with a laptop, a bit of history, a chat, twelve games and skills for your AI agent. || Cine face software în Craiova, unde înveți, unde te întâlnești cu alții și unde stai cu laptopul. Plus istorie, chat, 12 jocuri și skill-uri pentru agentul tău."}
 	if err := w.page("home", home, twinHome); err != nil {
 		return 0, err
 	}
@@ -551,8 +576,8 @@ func build(root, out string) (int, error) {
 		return 0, err
 	}
 
-	hall := page{site: s, Path: "/games", Title: "Sala de net, eight browser games and a chat || Sala de net, opt jocuri în browser și un chat",
-		Description: "An internet café from Craiova in 1999, with eight arcade games, leaderboards and the #craiova chat channel. Free, no account. || O sală de net din Craiova anului 1999, cu opt jocuri arcade, clasamente și canalul #craiova. Gratis și fără cont.", Script: "games", BodyClass: "arcade"}
+	hall := page{site: s, Path: "/games", Title: "Sala de net, twelve browser games and a chat || Sala de net, 12 jocuri în browser și un chat",
+		Description: "An internet café from Craiova in 1999, with twelve arcade games, leaderboards and the #craiova chat channel. Free, no account. || O sală de net din Craiova anului 1999, cu 12 jocuri arcade, clasamente și canalul #craiova. Gratis și fără cont.", Script: "games", BodyClass: "arcade"}
 	hall.JSONLD = ld("CollectionPage")
 	if err := w.page("games", hall, twinGames); err != nil {
 		return 0, err

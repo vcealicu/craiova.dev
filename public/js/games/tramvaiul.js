@@ -29,7 +29,7 @@ export function make(m) {
     },
     step() {
       notes = notes.filter((n) => --n[3] > 0); if (m.ended) return;
-      v = Math.min(2.7, v + .00022); road += v; if (ring > 0) ring--; y += (lane(l) - y) * .2;
+      v = Math.min(m.w < 180 ? 2.2 : 2.7, v + (m.w < 180 ? .00016 : .00022)); road += v; if (ring > 0) ring--; y += (lane(l) - y) * .2;
       if ((next -= v) <= 0) spawn();
       if ((stop -= v) <= 0) { const top = Math.random() < .5; things.push({ k: 'stop', top, x: m.w + 10, who: Array.from({ length: 1 + (Math.random() * 4 | 0) }, () => FOLK[Math.random() * FOLK.length | 0]) }); stop = 210 + Math.random() * 130; }
       for (const t of things) {

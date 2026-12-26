@@ -4,7 +4,7 @@ import { rng } from '../kilim.js';
 export const size = (tall) => (tall ? [136, 172] : [208, 136]);
 const H = 13;
 export function make(m) {
-  let floors, slab, cam, bits, flash, lives;
+  let floors, slab, cam, bits, flash, row; // row is how many level ones in a row
   const base = m.h - 14;
   const fresh = () => { const top = floors.at(-1), v = Math.min(2.6, .85 + floors.length * .035), from = floors.length % 2; slab = { x: from ? m.w - 4 : 4 - top.w, w: top.w, v: from ? -v : v, c: 'tyspl'[floors.length % 5], drop: null }; };
   const paint = (f, y, k) => {
@@ -12,11 +12,12 @@ export function make(m) {
     for (let x = f.x + 4; x + 9 < f.x + f.w; x += 13) { const lit = r() < .55; m.rect(x, y + 3, 8, 6, 'o'); m.rect(x + 1, y + 4, 6, 4, lit ? 'w' : 'n'); m.rect(x + 4, y + 4, 1, 4, 'o'); if (r() < .35) { m.rect(x - 1, y + 8, 10, 3, 'mbgy'[r() * 4 | 0]); for (let i = 0; i < 3; i++) m.rect(x + i * 3, y + 6, 2, 2, 'orys'[r() * 4 | 0]); } else if (r() < .2) m.rect(x + 1, y + 9, 4, 3, 'a'); }
   };
   return {
-    start() { floors = [{ x: (m.w - 78) / 2 | 0, w: 78, c: 't' }]; cam = 0; bits = []; flash = null; lives = 1; fresh(); },
+    start() { floors = [{ x: (m.w - 78) / 2 | 0, w: 78, c: 't' }]; cam = 0; bits = []; flash = null; row = 0; fresh(); },
     press(k) {
       if (m.ended || !(k === 'fire' || k === 'down') || slab.drop !== null) return; slab.drop = 0;
     },
-    auto() { const t = floors.at(-1); if (slab.drop === null && Math.abs(slab.x + slab.v * 5 - t.x) < 1.6 + (m.t % 5)) this.press('fire'); },
+    tap() { this.press('fire'); },
+    auto() { const t = floors.at(-1); if (slab.drop === null && Math.abs(slab.x - t.x) < 1.5 + (floors.length * 7 % 11) * .5) this.press('fire'); },
     step() {
       bits = bits.filter((b) => { b.y += b.vy; b.vy += .15; b.x += b.vx; return b.y < m.h + 200; }); if (flash && --flash.t <= 0) flash = null;
       const want = Math.max(0, (floors.length - 5) * H); cam += (want - cam) * .1; if (m.ended) return;
@@ -24,10 +25,14 @@ export function make(m) {
         slab.drop += 2.4; if (slab.drop < 14) return;
         const t = floors.at(-1), off = Math.round(slab.x - t.x), y = floors.length;
         if (Math.abs(off) >= t.w) { bits.push({ x: slab.x, y: base - y * H, w: slab.w, c: slab.c, vx: slab.v * .3, vy: 0 }); m.over(m.score > 4 ? L(`${m.score} floors. Two flats already sold.`, `${m.score} etaje. Două apartamente erau deja vândute.`) : L('It was going to have parking.', 'Avea și parcare în plan.')); slab.drop = 999; slab.w = 0; return; }
-        if (Math.abs(off) <= 2) { floors.push({ x: t.x, w: Math.min(78, t.w + (flash?.n > 2 ? 4 : 0)), c: slab.c }); flash = { t: 50, s: L('LEVEL', 'LA NIVELĂ'), n: (flash?.n || 0) + 1 }; m.beep([660, 880]); } else {
+        if (Math.abs(off) <= (y < 10 ? 3 : 2)) {
+          const w = Math.min(78, t.w + (++row > 2 ? 6 : 0)); floors.push({ x: t.x - (w - t.w >> 1), w, c: slab.c }); m.beep(row > 2 ? [660, 880, 1100] : [660, 880]);
+          flash = { t: 50, s: row > 2 ? L('WIDER!', 'MAI LAT!') : L('LEVEL', 'LA NIVELĂ') };
+        } else {
+          row = 0;
           const w = t.w - Math.abs(off), x = Math.max(t.x, slab.x), cut = Math.abs(off); floors.push({ x, w, c: slab.c }); bits.push({ x: off > 0 ? x + w : slab.x, y: base - y * H, w: cut, c: slab.c, vx: Math.sign(off) * .5, vy: 0 }); m.beep(300, .06);
         }
-        m.add(); if (m.score === 5) flash = { t: 90, s: L('NO LIFT', 'FĂRĂ LIFT'), n: 0 }; if (m.score === 11) flash = { t: 90, s: L('LIFT BROKEN', 'LIFTUL E STRICAT'), n: 0 }; fresh(); return;
+        m.add(); if (m.score === 5) flash = { t: 90, s: L('NO LIFT', 'FĂRĂ LIFT') }; if (m.score === 11) flash = { t: 90, s: L('LIFT BROKEN', 'LIFTUL E STRICAT') }; fresh(); return;
       }
       slab.x += slab.v; if (slab.v > 0 && slab.x > m.w - 6 || slab.v < 0 && slab.x + slab.w < 6) slab.v *= -1;
     },

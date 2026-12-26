@@ -117,6 +117,54 @@
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.craiova.dev/games/gropi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/gropi"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/gropi"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-gropi.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/gropi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/gropi"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/gropi"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-gropi.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/games/bugs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/bugs"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/bugs"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-bugs.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/bugs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/bugs"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/bugs"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-bugs.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/games/cobilita</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/cobilita"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/cobilita"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-cobilita.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/cobilita</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/cobilita"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/cobilita"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-cobilita.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/games/perechi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/perechi"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/perechi"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-perechi.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/perechi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/perechi"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/perechi"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-perechi.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.craiova.dev/games/prazul</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/prazul"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/prazul"/>
