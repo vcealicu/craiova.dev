@@ -61,6 +61,7 @@
     </li>
     {{end}}</ul></section>
     {{end}}
+    {{template "showcase" .}}
     <div class="gaps">
       <h2>{{.L "Still missing" "Ce mai lipsește"}}</h2>
       <ul>{{range .Dir.Gaps}}<li>{{$.L .EN .RO}}</li>{{end}}</ul>
@@ -131,7 +132,8 @@
         <li>{{.L "You get an id that says whether it's pending, accepted or declined, and why." "Primești un id care spune dacă e în așteptare, acceptată sau refuzată, și de ce."}}</li>
       </ul></div>
     </div>
-    <form class="sendform" novalidate>
+    {{template "showcase" .}}
+    <form class="sendform" id="made" novalidate>
       <h2>{{.L "Or type it yourself" "Sau scrie tu"}}</h2>
       <fieldset class="types"><legend>{{.L "What is it?" "Ce e?"}}</legend>
         <label><input type="radio" name="type" value="entry" checked> {{.L "Something from Craiova" "Ceva din Craiova"}}</label>

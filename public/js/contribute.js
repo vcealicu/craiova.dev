@@ -2,6 +2,9 @@ import { L } from './site.js';
 const form = document.querySelector('.sendform'), answer = form.querySelector('.answer');
 const pick = () => { const t = form.type.value; for (const e of form.querySelectorAll('[data-for]')) e.hidden = !e.dataset.for.split(' ').includes(t); };
 form.addEventListener('change', (e) => { if (e.target.name === 'type') pick(); }); pick();
+// the showcase button comes here to send a project
+const made = () => { if (location.hash === '#made') { form.type.value = 'entry'; pick(); form.kind.value = 'made'; } };
+addEventListener('hashchange', made); made();
 form.addEventListener('submit', async (e) => {
   e.preventDefault(); const f = new FormData(form), v = (k) => (f.get(k) || '').trim(), t = v('type'), b = form.querySelector('[type=submit]');
   const body = t === 'entry' ? { type: t, by: v('by'), name: v('name'), kind: v('kind'), url: v('url'), where: v('where'), [L('en', 'ro')]: v('about').replace(/\s*\n\s*/g, ' '), source: v('source') || v('url') }

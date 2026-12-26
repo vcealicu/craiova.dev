@@ -52,6 +52,6 @@ Actualizat 2026-12-26. JSON: https://www.craiova.dev/directory.json
 - Un meetup care se ține regulat. Vechiul grup de pe meetup.com dă acum „group not found”.
 - Alt chat pentru programatorii de aici, pe Discord, Matrix sau orice are un link care merge. #craiova e aici, dar e nou.
 - Cercuri de informatică din școli și profesorii care le țin.
-- Proiectul tău de weekend.
+- Proiectul tău de weekend. Fă-ți un showcase, trimite linkul și intră.
 
 Ca să adaugi ceva, modifică directory/directory.json în https://github.com/vcealicu/craiova.dev

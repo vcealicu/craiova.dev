@@ -52,6 +52,6 @@ Updated 2026-12-26. JSON: https://www.craiova.dev/directory.json
 - A regular meetup. The old Craiova group on meetup.com now says "group not found".
 - Any other chat for local developers, on Discord, Matrix or anything with a link that works. #craiova is here, but it's new.
 - School informatics clubs, and the teachers who run them.
-- Your side project.
+- Your side project. Make a showcase, send the link and it goes in.
 
 To add something, edit directory/directory.json in https://github.com/vcealicu/craiova.dev

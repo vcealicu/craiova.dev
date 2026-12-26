@@ -32,6 +32,7 @@
     <div class="kinds">
     {{range .Dir.Kinds}}{{$k := .}}<div><h3>{{$.L .EN .RO}}</h3><ul>{{range $.Of .ID}}<li><a href="{{$.U "/directory"}}#{{.ID}}">{{$.Name .}}</a></li>{{end}}</ul></div>
     {{end}}</div>
+    {{template "showcase" .}}
     <div class="gaps">
       <h3>{{.L "Still missing" "Ce mai lipsește"}}</h3>
       <ul>{{range .Dir.Gaps}}<li>{{$.L .EN .RO}}</li>{{end}}</ul>

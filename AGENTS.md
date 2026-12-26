@@ -20,7 +20,7 @@ and commit the generated files in `public/` with the change.
 
 ## Rules
 
-- The site is about Craiova, not about whoever maintains it. No first person, and a maintainer's own projects get in the same way as everyone else's.
+- The site is about Craiova, not about whoever maintains it. The maintainer's name is in the footer and in the note about Anchor Terminal, and that's enough. No first person, and a maintainer's own projects get in the same way as everyone else's.
 - Don't edit generated files. In `public/` that's every `.html` and `.md`, `llms.txt`, `sitemap.xml`, `robots.txt`, `index.json`, `directory.json` and `term.txt`. Change the source or the templates in `deploy/site/`.
 - Text on the site is in English and Romanian. In templates, `{{.L "english" "română"}}`. Romanian uses ș and ț with a comma.
 - Writing follows `skills/write-like-a-person/SKILL.md`. No em dashes, and the tests check.

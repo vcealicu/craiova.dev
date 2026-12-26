@@ -27,6 +27,10 @@ POST https://www.craiova.dev/api/submit with JSON. Add "dry_run": true to check 
 
 A refusal lists everything to fix. An accepted one answers with an id, and GET https://www.craiova.dev/api/submit/ID says whether it's pending, accepted or declined. Six a day from one address.
 
+## Your own projects
+
+Make a showcase at https://www.anchorterminal.com/showcase/, which is free, and publish it. Then send its link as an entry with kind made, using the same link for url and source. Any other public page about the project works too. Anchor Terminal is made by the person who keeps this site.
+
 ## With a pull request
 
 https://github.com/vcealicu/craiova.dev. AGENTS.md there says where things go and which tests have to pass.
