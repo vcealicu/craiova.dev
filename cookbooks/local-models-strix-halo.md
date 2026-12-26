@@ -5,7 +5,7 @@ needs: A Strix Halo machine with 128 GB, Debian 13, a free weekend and about 1 T
 updated: 2026-12-26
 ---
 
-What decides which models a machine can run is how much memory its GPU can reach, and with unified memory that's most of the machine. The box here is a Minisforum MS-S1 Max with 128 GB and about 100 GB of it given to the GPU. This is the setup from the [Anchor lab](https://github.com/Anchor-Terminal/anchorlab/blob/main/MODELS.md), shortened.
+What decides which models a machine can run is how much memory its GPU can reach, and with unified memory that's most of the machine. The box here is a Minisforum MS-S1 Max with 128 GB and about 100 GB of it given to the GPU. The [longer notes](https://github.com/Anchor-Terminal/anchorlab/blob/main/MODELS.md) have the whole list.
 
 ## What to expect
 

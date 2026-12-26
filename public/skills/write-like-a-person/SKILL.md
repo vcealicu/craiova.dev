@@ -5,7 +5,7 @@ description: Use when writing or editing prose that should not read as generated
 
 # Write like a person
 
-A cut-down version of the [LocalGhost writing guidelines](https://www.localghost.ai/writing-guidelines), without the parts that are only about that site.
+Text on craiova.dev follows these. Anything sent in gets read against them too.
 
 ## Do
 

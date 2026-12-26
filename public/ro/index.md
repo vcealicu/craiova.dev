@@ -1,6 +1,36 @@
 # craiova.dev
 
-Skill-uri pentru agenți AI, rețete, jocuri și un director cu cine face software în Craiova. Ținut de Vlad Cealicu, MIT, pe GitHub la https://github.com/vcealicu/craiova.dev.
+Cine face software în Craiova, unde înveți și unde te întâlnești cu alții, plus jocuri, skill-uri pentru agenți AI și rețete. Open source, MIT, la https://github.com/vcealicu/craiova.dev.
+
+## Director
+
+27 locuri, firme, echipe și evenimente. https://www.craiova.dev/ro/directory.md, sau JSON la https://www.craiova.dev/directory.json
+
+## Cum ajunse Craiova aici
+
+- 1949. Pe 1 septembrie se deschide Electroputere, pentru utilaj electrotehnic greu. [sursa](https://newsweek.ro/actualitate/electroputere-craiova-una-dintre-cele-mai-mari-fabrici-din-romania-la-fier-vechi-dupa-70-de-ani)
+- 1955. Tramvaiele făcute la Craiova încep să circule prin București. [sursa](https://en.wikipedia.org/wiki/Electroputere)
+- 1966. Universitatea începe să predea automatică. Primii absolvenți ies în 1971. [sursa](https://ace.ucv.ro/pdf/stiri/2016/20161003_ACE_volum_omagial_automatica50_calculatoare40.pdf)
+- 1976. Calculatoarele au specializarea lor, iar peste trei ani și un laborator de cercetare pentru microcalculatoare. [sursa](https://ace.ucv.ro/pdf/stiri/2016/20161003_ACE_volum_omagial_automatica50_calculatoare40.pdf)
+- 1985. Avionul de școală IAR 99 zboară prima dată, la Craiova, în decembrie. [sursa](https://www.incas.ro/?p=3375)
+- 1998. Pornește aici Syncro Soft, care face Oxygen XML Editor. [sursa](https://www.oxygenxml.com/rss.xml)
+- 1999. Pornește Softronic. În 2008 lansează prima locomotivă electrică făcută în România după 1990. [sursa](https://www.railwaypro.com/wp/?p=6318)
+- 2002. Absolvenți de ACE pornesc Caphyon, care face Advanced Installer. [sursa](https://caphyon.ro/)
+- 2008. Ubisoft deschide un studio. [sursa](https://www.dcbusiness.ro/ubisoft-se-destrama-bucata-cu-bucata-ce-se-intampla-cu-studioul-din-romania_698148.html)
+- 2022. ClusterPower pornește centrul de date de la Mischii. [sursa](https://lew.am/top-10-data-center-investments-romania/)
+- 2025. La primul Craiova Hackathon stau treji 140 de oameni. [sursa](https://jurnalulolteniei.ro/craiova-hackathon-revine-cu-trei-zile-de-inovatie-la-aeroport/)
+- 2026. 400 de elevi vin în oraș cu roboții, la regională. [sursa](https://www.gds.ro/Local/2026-02-28/craiova-gazduieste-first-tech-challenge-concursul-regional-sud-vest-dedicat-roboticii-si-inovatiei/)
+
+## Jocuri
+
+- [Prazul](https://www.craiova.dev/ro/games/prazul): Ești un praz în piață și mănânci bug-uri. Cu fiecare crești, iar la fiecare al cincilea mai apare o ladă.
+- [Deploy de vineri](https://www.craiova.dev/ro/games/podul): Du serverele peste podul suspendat din Parcul Romanescu. E vineri, bate vântul și turnul crește.
+- [Eliberați linia](https://www.craiova.dev/ro/games/tramvaiul): Conduci tramvaiul. Nu poți ocoli o mașină parcată pe șine, dar ai clopoțel.
+- [Făcui!](https://www.craiova.dev/ro/games/facui): Commit-urile coboară pe război în româna de la București. Scrie-le cum zicem noi, până nu ajung jos.
+- [Coadă la Harvest](https://www.craiova.dev/ro/games/harvest): Patru tejghele, mulți programatori și un singur barista. Dă-i fiecăruia o cafea până nu ajunge la capătul barului.
+- [Spărsei monolitul](https://www.craiova.dev/ro/games/monolitul): Cineva îl scrise în 2009 și toți se tem de el. Desfă-l modul cu modul.
+- [Blocul](https://www.craiova.dev/ro/games/blocul): Lasă fiecare etaj peste cel de dedesubt. Ce iese în afară se taie, iar următorul trebuie să încapă pe ce rămâne.
+- [Calea București](https://www.craiova.dev/ro/games/pisica): Ești o pisică și mâncarea e peste drum. Când ajungi, mâncarea e pe partea cealaltă.
 
 ## Skill-uri
 
@@ -19,18 +49,3 @@ Skill-uri pentru agenți AI, rețete, jocuri și un director cu cine face softwa
 - [One URL for people, agents and curl](https://www.craiova.dev/cookbooks/markdown-for-agents.md): The same address answers with HTML, Markdown or coloured text, depending on who asks.
 - [An MCP server in standard library Go](https://www.craiova.dev/cookbooks/mcp-server-stdlib-go.md): Streamable HTTP, stateless, no SDK. Under 150 lines, one tool included.
 - [Run code a model wrote](https://www.craiova.dev/cookbooks/sandbox-model-code.md): One systemd unit gives a program its own user, no network and a time limit. No Docker, no VM.
-
-## Director
-
-21 locuri, firme și evenimente. https://www.craiova.dev/ro/directory.md, sau JSON la https://www.craiova.dev/directory.json
-
-## Jocuri
-
-- [Prazul](https://www.craiova.dev/ro/games/prazul): Ești un praz în piață și mănânci bug-uri. Cu fiecare crești, iar la fiecare al cincilea mai apare o ladă.
-- [Deploy de vineri](https://www.craiova.dev/ro/games/podul): Du serverele peste podul suspendat din Parcul Romanescu. E vineri, bate vântul și turnul crește.
-- [Eliberați linia](https://www.craiova.dev/ro/games/tramvaiul): Conduci tramvaiul. Nu poți ocoli o mașină parcată pe șine, dar ai clopoțel.
-- [Făcui!](https://www.craiova.dev/ro/games/facui): Commit-urile coboară pe război în româna de la București. Scrie-le cum zicem noi, până nu ajung jos.
-- [Coadă la Harvest](https://www.craiova.dev/ro/games/harvest): Patru tejghele, mulți programatori și un singur barista. Dă-i fiecăruia o cafea până nu ajunge la capătul barului.
-- [Spărsei monolitul](https://www.craiova.dev/ro/games/monolitul): Cineva îl scrise în 2009 și toți se tem de el. Desfă-l modul cu modul.
-- [Blocul](https://www.craiova.dev/ro/games/blocul): Lasă fiecare etaj peste cel de dedesubt. Ce iese în afară se taie, iar următorul trebuie să încapă pe ce rămâne.
-- [Calea București](https://www.craiova.dev/ro/games/pisica): Ești o pisică și mâncarea e peste drum. Când ajungi, mâncarea e pe partea cealaltă.

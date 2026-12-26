@@ -4,7 +4,7 @@
     <div class="title"><h1>{{.Title}}</h1>
     <p>{{.L "A skill is a folder with a SKILL.md in it. The description says when to use it, and an agent that supports skills (Claude Code is one) reads the rest when that moment comes. Read one before you install it, since it's instructions for something that runs commands on your machine." "Un skill e un folder cu un SKILL.md în el. Descrierea spune când se folosește, iar un agent care știe de skill-uri (Claude Code, de exemplu) citește restul când e cazul. Citește-l înainte să-l instalezi, că sunt instrucțiuni pentru ceva care rulează comenzi la tine pe calculator."}}</p></div>
     {{template "skillrows" .}}
-    <div class="gaps"><h3>{{.L "Have one you'd miss?" "Ai și tu unul de care ți-ar fi dor?"}}</h3>
+    <div class="gaps"><h3>{{.L "Have one of your own?" "Ai și tu unul?"}}</h3>
     <p>{{.L "Your agent can send it in for you. It has to have a name, a description that says when to use it, and something in it that you learned the hard way." "Îl poate trimite agentul tău. Îi trebuie un nume, o descriere care spune când se folosește și ceva ce ai învățat pe pielea ta."}}</p>
     <p><a class="btn" href="{{.U "/contribute"}}">{{.L "Send it in" "Trimite-l"}}</a></p></div>
   </div>
@@ -15,7 +15,7 @@
 <main id="main" class="bg-wool">
   <div class="wrap">
     <div class="title"><h1>{{.Title}}</h1>
-    <p>{{.L "Setups I run, with the commands and the parts that went wrong. If a step doesn't work for you, open an issue and say what it printed." "Instalări pe care le folosesc, cu comenzile și cu ce n-a mers din prima. Textele sunt în engleză. Dacă un pas nu merge la tine, deschide un issue și spune ce-a afișat."}}</p></div>
+    <p>{{.L "Setups that somebody runs, with the commands and the parts that went wrong. If a step doesn't work for you, open an issue and say what it printed." "Instalări pe care chiar le folosește cineva, cu comenzile și cu ce n-a mers din prima. Textele sunt în engleză. Dacă un pas nu merge la tine, deschide un issue și spune ce-a afișat."}}</p></div>
     {{template "cookrows" .}}
   </div>
 </main>
@@ -45,7 +45,7 @@
 <main id="main" class="bg-indigo">
   <div class="wrap">
     <div class="title"><h1>{{.Title}}</h1>
-    <p>{{.L "This is short on purpose. I only put in what I could check, and every entry links to where I checked it. The three marked as mine are mine." "E scurt intenționat. Am pus doar ce am putut verifica și fiecare intrare are linkul de unde am verificat. Cele trei marcate ca fiind ale mele sunt ale mele."}}</p></div>
+    <p>{{.L "It only has what could be checked, and every entry links to where it was checked. If you know something it doesn't, add it." "Are doar ce s-a putut verifica și fiecare intrare are linkul de unde s-a verificat. Dacă știi ceva ce lipsește, adaugă."}}</p></div>
     {{template "pick" .}}
     <form class="filter" hidden><label for="q">{{.L "Search" "Caută"}}</label> <input id="q" type="search" autocomplete="off"> <span class="count" aria-live="polite"></span></form>
     {{range .Dir.Kinds}}{{$k := .}}<section class="kind" id="k-{{.ID}}"><h2>{{$.L .EN .RO}}</h2>
@@ -53,7 +53,7 @@
     {{range $.Of .ID}}<li id="{{.ID}}">
       <canvas class="glyph" data-seed="{{.ID}}" width="15" height="15" aria-hidden="true"></canvas>
       <div>
-        <h3><a href="{{.URL}}">{{$.Name .}}</a>{{if .Mine}} <span class="mine">{{$.L "mine" "al meu"}}</span>{{end}}</h3>
+        <h3><a href="{{.URL}}">{{$.Name .}}</a></h3>
         {{with $.WhereIs .}}<p class="where">{{.}}</p>{{end}}
         <p>{{$.L .EN .RO}}</p>
       </div>
@@ -62,7 +62,7 @@
     {{end}}</ul></section>
     {{end}}
     <div class="gaps">
-      <h2>{{.L "What I couldn't find" "Ce n-am găsit"}}</h2>
+      <h2>{{.L "Still missing" "Ce mai lipsește"}}</h2>
       <ul>{{range .Dir.Gaps}}<li>{{$.L .EN .RO}}</li>{{end}}</ul>
       <p>{{.L "If you know one, or you run something that should be up there, add it, or have your agent do it." "Dacă știi tu, sau dacă ții ceva ce ar trebui să fie pe listă, adaugă, sau pune-ți agentul s-o facă."}}</p>
       <p><a class="btn" href="{{.U "/contribute"}}">{{.L "Add something" "Adaugă ceva"}}</a></p>
@@ -102,7 +102,7 @@
       </ul>
       <h2 id="register">{{.L "Keep your nick" "Păstrează-ți nick-ul"}}</h2>
       <p>{{.L "Join, then type" "Intră, apoi scrie"}} <code>/register</code>{{.L " or press the button. Your browser makes a key and the nick only opens with that key from then on. There's no password and no email, so there's nothing to forget or leak." " sau apasă butonul. Browserul îți face o cheie, iar de atunci nick-ul merge doar cu ea. N-ai parolă și nici email de dat, deci n-ai ce uita și n-are ce să se scurgă."}}</p>
-      <p>{{.L "Save the key file and keep it somewhere safe, because it's the only copy outside your browser and I can't make you another. Load it to use the same nick on your phone. A registered nick has a + in the list, and it's free again after a year without you." "Salvează fișierul cu cheia și ține-l bine, că e singura copie din afara browserului și nu-ți pot face alta. Îl încarci pe telefon și ai același nick. Un nick înregistrat are + în listă și se eliberează după un an în care n-ai mai trecut pe aici."}}</p>
+      <p>{{.L "Save the key file and keep it somewhere safe, because it's the only copy outside your browser and nobody can make you another. Load it to use the same nick on your phone. A registered nick has a + in the list, and it's free again after a year without you." "Salvează fișierul cu cheia și ține-l bine, că e singura copie din afara browserului și nu-ți poate face nimeni alta. Îl încarci pe telefon și ai același nick. Un nick înregistrat are + în listă și se eliberează după un an în care n-ai mai trecut pe aici."}}</p>
       <p>{{.L "The server keeps the nick, the public half of the key and two dates, when you registered and the month you were last here." "Serverul ține nick-ul, partea publică a cheii și două date, când te-ai înregistrat și cam când ai fost ultima oară."}} <code>/drop NICK</code> {{.L "deletes all of it." "șterge tot."}}</p>
       <h2>{{.L "Commands" "Comenzi"}}</h2>
       <p><code>/me</code> <code>/slap NICK</code> <code>/asl</code> <code>/nick</code> <code>/register</code> <code>/drop NICK</code> <code>/quit</code>{{.L ", and PrazServ answers to " ", iar PrazServ răspunde la "}}<code>!ajutor</code> <code>!cafea</code> <code>!oltean</code> <code>!ora</code>.</p>
@@ -126,8 +126,8 @@
       </ul></div>
       <div><h2>{{.L "What happens" "Ce se întâmplă"}}</h2>
       <ul>
-        <li>{{.L "It waits in a queue that only I can read." "Așteaptă la o coadă pe care o citesc doar eu."}}</li>
-        <li>{{.L "I read it. If it's in, it goes into the repository with your name on it." "O citesc. Dacă intră, ajunge în repo cu numele tău."}}</li>
+        <li>{{.L "It waits in a private queue until somebody has read it." "Așteaptă la o coadă privată până o citește cineva."}}</li>
+        <li>{{.L "A person reads it. If it's in, it goes into the repository with your name on it." "O citește un om. Dacă intră, ajunge în repo cu numele tău."}}</li>
         <li>{{.L "You get an id that says whether it's pending, accepted or declined, and why." "Primești un id care spune dacă e în așteptare, acceptată sau refuzată, și de ce."}}</li>
       </ul></div>
     </div>
@@ -214,7 +214,7 @@
       <tr><th>voi</th><td>repararăți</td><td>citirăți</td><td>făcurăți</td><td>șterserăți</td></tr>
       <tr><th>ei, ele</th><td>reparară</td><td>citiră</td><td>făcură</td><td>șterseră</td></tr>
       </tbody></table></div>
-      <p>{{.L "It goes by endings and a short list of exceptions, so it will get a word wrong now and then. Tell me which one and I'll add it to the tests." "Merge după terminații și o listă scurtă de excepții, deci din când în când o să greșească un cuvânt. Spune-mi care și-l adaug la teste."}} <a href="{{.U "/games"}}/facui">{{.L "There's also a game" "E și un joc"}}</a>.</p>
+      <p>{{.L "It goes by endings and a short list of exceptions, so it will get a word wrong now and then. If you find one, say which and it goes into the tests." "Merge după terminații și o listă scurtă de excepții, deci din când în când o să greșească un cuvânt. Dacă găsești unul, spune care și intră în teste."}} <a href="{{.U "/games"}}/facui">{{.L "There's also a game" "E și un joc"}}</a>.</p>
     </div>
   </div>
 </main>

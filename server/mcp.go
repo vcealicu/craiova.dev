@@ -34,7 +34,6 @@ type dirEntry struct {
 	RO      string `json:"ro"`
 	Source  string `json:"source"`
 	Checked string `json:"checked"`
-	Mine    bool   `json:"mine,omitempty"`
 }
 
 type libItem struct {

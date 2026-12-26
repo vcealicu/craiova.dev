@@ -1,6 +1,6 @@
 <img src="public/img/logo-dark.svg" width="320" alt="craiova.dev">
 
-The site at [craiova.dev](https://www.craiova.dev). Skills for AI agents, cookbooks, a directory of who builds software in Craiova, an internet café with eight games and a chat that looks like 1999.
+The site at [craiova.dev](https://www.craiova.dev). Who builds software in Craiova, where to learn and where to meet, how the town got here, an internet café with eight games, a chat that looks like 1999, and skills and cookbooks that anyone can add to.
 
 ## Where things are
 
@@ -8,7 +8,7 @@ The site at [craiova.dev](https://www.craiova.dev). Skills for AI agents, cookbo
 | --- | --- |
 | `skills/` | One folder for each skill, with a `SKILL.md`. Copy one into `~/.claude/skills` |
 | `cookbooks/` | One Markdown file for each cookbook |
-| `directory/` | `directory.json`, everything on the directory page in English and Romanian |
+| `directory/` | `directory.json`, the directory and the town's history, in English and Romanian |
 | `public/` | The static site. The HTML, the Markdown twins, `llms.txt` and `sitemap.xml` are generated, so don't edit those. `css/`, `js/`, `fonts/` and `hooks/` are written by hand |
 | `deploy/` | `deploy.sh`, the nginx config, the service unit, and the page builder with its templates in `site/` |
 | `server/` | `craiovad`, a small Go service for the leaderboards, the chat, submissions, the commit converter and MCP |
@@ -57,7 +57,7 @@ Back up that folder. What people say in the chat isn't in it, because that's nev
 
 ## Look after it
 
-**The chat.** Join, then `/op` and the contents of `op.key`. After that you have `/kick NICK why`, `/ban NICK why` (24 hours, and it takes down what they wrote), `/topic TEXT`, `/drop NICK` (frees a registered nick) and `/clear`. A few nicks are reserved, `vlad` and `robert` among them. As an operator you can take one with `/nick vlad` and then `/register` it, and from then on only your key opens it. It's a public room on the internet, so somebody has to look in on it.
+**The chat.** Join, then `/op` and the contents of `op.key`. After that you have `/kick NICK why`, `/ban NICK why` (24 hours, and it takes down what they wrote), `/topic TEXT`, `/drop NICK` (frees a registered nick) and `/clear`. A few nicks are reserved, `admin` and `robert` among them. As an operator you can take one with `/nick robert` and then `/register` it, and from then on only your key opens it. It's a public room on the internet, so somebody has to look in on it.
 
 **Registered nicks.** There are no passwords. The browser makes a P-256 key pair, the server keeps the public key in `nicks.jsonl`, and joining means signing a challenge that's good for two minutes. If somebody loses their key, `/drop` the nick and they can register it again. Do that only for people you know, because whoever registers next has it.
 

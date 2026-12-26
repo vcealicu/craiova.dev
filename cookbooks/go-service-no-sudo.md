@@ -5,7 +5,7 @@ needs: Linux with systemd and nginx, Go 1.22 or later, 20 minutes
 updated: 2026-12-26
 ---
 
-A deploy script that asks for a password gets run by hand, and a script that's run by hand gets skipped. This one runs as the user that owns the site and never prompts. It's the pattern behind [layer8report.com](https://github.com/vcealicu/layer8report) and this site.
+A deploy script that asks for a password gets run by hand, and a script that's run by hand gets skipped. This one runs as the user that owns the site and never prompts. This site is deployed with it.
 
 ## Once, as root
 
@@ -60,7 +60,7 @@ MemoryDenyWriteExecute=true
 WantedBy=default.target
 ```
 
-I left the mount options (`ProtectSystem`, `PrivateTmp`) out on purpose. In a user unit they need unprivileged user namespaces, and on a machine where those are off the service doesn't start.
+The mount options (`ProtectSystem`, `PrivateTmp`) are left out on purpose. In a user unit they need unprivileged user namespaces, and on a machine where those are off the service doesn't start.
 
 ## A health check that knows which build it is
 
