@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commit like an Oltean | craiova.dev</title>
+<meta name="author" content="Vlad Cealicu">
+<meta name="description" content="Turns &#34;am reparat bug-ul&#34; into &#34;reparai bug-ul&#34;, with a Git hook that does it for you.">
+<link rel="canonical" href="https://www.craiova.dev/oltean">
+<link rel="alternate" hreflang="en" href="https://www.craiova.dev/oltean">
+<link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/oltean">
+<link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/oltean">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="craiova.dev">
+<meta property="og:title" content="Commit like an Oltean">
+<meta property="og:description" content="Turns &#34;am reparat bug-ul&#34; into &#34;reparai bug-ul&#34;, with a Git hook that does it for you.">
+<meta property="og:url" content="https://www.craiova.dev/oltean">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:image" content="https://www.craiova.dev/img/og/oltean.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The page&#39;s title beside a piece of Oltenian weaving">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Commit like an Oltean">
+<meta name="twitter:description" content="Turns &#34;am reparat bug-ul&#34; into &#34;reparai bug-ul&#34;, with a Git hook that does it for you.">
+<meta name="twitter:image" content="https://www.craiova.dev/img/og/oltean.png">
+<meta name="theme-color" content="#141a4a">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="preload" href="/v/5e6246961b/fonts/handjet-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/v/5e6246961b/css/site.css">
+<script type="module" src="/v/5e6246961b/js/site.js"></script>
+<script type="module" src="/v/5e6246961b/js/oltean.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.craiova.dev/#site","@type":"WebSite","about":{"@type":"City","name":"Craiova","sameAs":"https://en.wikipedia.org/wiki/Craiova"},"description":"The developer and AI directory for Craiova, Romania.","image":"https://www.craiova.dev/img/icon-512.png","inLanguage":["en","ro"],"name":"craiova.dev","publisher":{"@id":"https://www.craiova.dev/#vlad"},"url":"https://www.craiova.dev/"},{"@id":"https://www.craiova.dev/#vlad","@type":"Person","name":"Vlad Cealicu","sameAs":["https://github.com/vcealicu","https://www.linkedin.com/in/vcealicu/"],"url":"https://github.com/vcealicu"},{"@type":"WebApplication","author":{"@id":"https://www.craiova.dev/#vlad"},"description":"Turns \"am reparat bug-ul\" into \"reparai bug-ul\", with a Git hook that does it for you.","image":"https://www.craiova.dev/img/og/oltean.png","inLanguage":"en","isPartOf":{"@id":"https://www.craiova.dev/#site"},"name":"Commit like an Oltean","url":"https://www.craiova.dev/oltean"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.craiova.dev/","name":"craiova.dev","position":1},{"@type":"ListItem","item":"https://www.craiova.dev/oltean","name":"Commit like an Oltean","position":2}]}]}</script>
+</head>
+<body class="" data-v="5e6246961b">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+  <a class="mark" href="/"><img src="/v/5e6246961b/img/logo.svg" width="186" height="30" alt="craiova.dev"></a>
+  <nav aria-label="Main">
+    <a href="/skills">Skills</a>
+    <a href="/cookbooks">Cookbooks</a>
+    <a href="/directory">Directory</a>
+    <a href="/games">Games</a>
+    <a href="/chat">#craiova</a>
+  </nav>
+  <div class="tools">
+    <a class="lang" href="/ro/oltean" lang="ro" hreflang="ro">Română</a>
+    <button class="shell-open" type="button" hidden title="Open the shell (~)">~$</button>
+  </div>
+</header>
+
+<main id="main" class="bg-mustard">
+  <div class="wrap">
+    <div class="title"><h1>Commit like an Oltean</h1>
+    <p>The perfectul simplu is a past tense most of Romania only meets in novels. In Oltenia it&#39;s what you use for something you did today. Git asks for the same thing all day long.</p></div>
+    <div class="oltean">
+  <label for="olt-in">A commit message in standard Romanian</label>
+  <input id="olt-in" type="text" maxlength="200" autocomplete="off" spellcheck="false" lang="ro" value="am reparat bug-ul și am șters node_modules">
+  <output for="olt-in" class="olt-out" lang="ro">reparai bug-ul și ștersei node_modules</output>
+  <p class="chips"><span>Try</span>
+    <button type="button" data-olt="n-am testat, dar a mers la mine">n-am testat, dar a mers la mine</button>
+    <button type="button" data-olt="am dat deploy vineri și s-a stricat tot">am dat deploy vineri și s-a stricat tot</button>
+    <button type="button" data-olt="l-am rescris în Go">l-am rescris în Go</button>
+  </p>
+</div>
+    <div class="prose onmustard">
+      <h2>The Git hook</h2>
+      <p>It rewrites the message before the commit is made. It&#39;s under 90 lines of Perl, which Git already needs, and it runs on your machine without calling this site.</p>
+      <div class="prompt"><p><span>$</span> <code>curl -fsSL -o .git/hooks/prepare-commit-msg https://www.craiova.dev/hooks/prepare-commit-msg && chmod +x .git/hooks/prepare-commit-msg</code> <button class="copy" type="button" data-copy="curl -fsSL -o .git/hooks/prepare-commit-msg https://www.craiova.dev/hooks/prepare-commit-msg && chmod +x .git/hooks/prepare-commit-msg">Copy</button></p></div>
+      <h2>The endings</h2>
+      <div class="table" tabindex="0"><table lang="ro"><thead><tr><th></th><th>a repara</th><th>a citi</th><th>a face</th><th>a șterge</th></tr></thead><tbody>
+      <tr><th>eu</th><td>reparai</td><td>citii</td><td>făcui</td><td>ștersei</td></tr>
+      <tr><th>tu</th><td>reparași</td><td>citiși</td><td>făcuși</td><td>șterseși</td></tr>
+      <tr><th>el, ea</th><td>repară</td><td>citi</td><td>făcu</td><td>șterse</td></tr>
+      <tr><th>noi</th><td>repararăm</td><td>citirăm</td><td>făcurăm</td><td>șterserăm</td></tr>
+      <tr><th>voi</th><td>repararăți</td><td>citirăți</td><td>făcurăți</td><td>șterserăți</td></tr>
+      <tr><th>ei, ele</th><td>reparară</td><td>citiră</td><td>făcură</td><td>șterseră</td></tr>
+      </tbody></table></div>
+      <p>It goes by endings and a short list of exceptions, so it will get a word wrong now and then. Tell me which one and I&#39;ll add it to the tests. <a href="/games/facui">There&#39;s also a game</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Made by <a href="https://github.com/vcealicu">Vlad Cealicu</a>, MIT licence. The code, the skills and the directory are all in <a href="https://github.com/vcealicu/craiova.dev">one repository</a>.</p>
+    <p>Works from a terminal too. <code>curl craiova.dev</code></p>
+    <p class="also"><a href="/contribute">Contribute with your agent</a> <a href="/llms.txt">llms.txt</a> <a href="/directory.json">directory.json</a> <a href="/loom">The loom</a> <a href="/oltean">Commit like an Oltean</a></p>
+  </div>
+  <div class="fringe" aria-hidden="true"></div>
+</footer>
+</body>
+</html>

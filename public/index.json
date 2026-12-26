@@ -1,0 +1,156 @@
+{
+  "cookbooks": [
+    {
+      "description": "An append-only log you can grep, back up with cp and replay after a crash. Good for a surprising number of sites.",
+      "slug": "files-before-databases",
+      "title": "A file before a database"
+    },
+    {
+      "description": "One script, one unprivileged user, a systemd user unit and an nginx config that puts itself back when it's broken.",
+      "slug": "go-service-no-sudo",
+      "title": "Deploy a Go service without sudo"
+    },
+    {
+      "description": "llama.cpp over Vulkan on a Ryzen AI Max+ 395, one server that loads whichever model you ask for.",
+      "slug": "local-models-strix-halo",
+      "title": "Thirty local models on one 128 GB box"
+    },
+    {
+      "description": "The same address answers with HTML, Markdown or coloured text, depending on who asks.",
+      "slug": "markdown-for-agents",
+      "title": "One URL for people, agents and curl"
+    },
+    {
+      "description": "Streamable HTTP, stateless, no SDK. Under 150 lines, one tool included.",
+      "slug": "mcp-server-stdlib-go",
+      "title": "An MCP server in standard library Go"
+    },
+    {
+      "description": "One systemd unit gives a program its own user, no network and a time limit. No Docker, no VM.",
+      "slug": "sandbox-model-code",
+      "title": "Run code a model wrote"
+    }
+  ],
+  "games": [
+    {
+      "id": "prazul",
+      "en": "The Leek",
+      "ro": "Prazul",
+      "blurb_en": "You're a leek in the market and you eat bugs. Every bug makes you longer, and every fifth one brings a crate.",
+      "blurb_ro": "Ești un praz în piață și mănânci bug-uri. Cu fiecare crești, iar la fiecare al cincilea mai apare o ladă.",
+      "how_en": "Arrow keys or WASD, or swipe. The gold bug is a hotfix. It's worth five and it won't wait.",
+      "how_ro": "Săgeți sau WASD, sau glisează. Bug-ul auriu e un hotfix. Face cât cinci și nu te așteaptă.",
+      "unit_en": "bugs",
+      "unit_ro": "bug-uri"
+    },
+    {
+      "id": "podul",
+      "en": "Friday Deploy",
+      "ro": "Deploy de vineri",
+      "blurb_en": "Carry the servers over the suspension bridge in Romanescu Park. It's Friday, it's windy, and the stack gets taller.",
+      "blurb_ro": "Du serverele peste podul suspendat din Parcul Romanescu. E vineri, bate vântul și turnul crește.",
+      "how_en": "Left and right to lean, or press the side you want to lean to. Every 60 metres somebody adds a server.",
+      "how_ro": "Stânga și dreapta ca să te apleci, sau apasă pe partea în care vrei. La fiecare 60 de metri cineva mai pune un server.",
+      "unit_en": "metres",
+      "unit_ro": "metri"
+    },
+    {
+      "id": "tramvaiul",
+      "en": "Clear the Line",
+      "ro": "Eliberați linia",
+      "blurb_en": "Drive the tram. A tram can't go round a car parked on the tracks, but it does have a bell.",
+      "blurb_ro": "Conduci tramvaiul. Nu poți ocoli o mașină parcată pe șine, dar ai clopoțel.",
+      "how_en": "Up and down to switch tracks, Space for the bell, or swipe and tap. Some drivers hear it. Pick people up by passing right beside a stop.",
+      "how_ro": "Sus și jos ca să schimbi linia, Space pentru clopoțel, sau glisează și atinge. Unii șoferi aud. Ca să iei oamenii, treci chiar pe lângă stație.",
+      "unit_en": "passengers",
+      "unit_ro": "călători"
+    },
+    {
+      "id": "facui",
+      "en": "Făcui!",
+      "ro": "Făcui!",
+      "blurb_en": "Commits come down the loom in standard Romanian. Type them back the way we say it here, before they reach the floor.",
+      "blurb_ro": "Commit-urile coboară pe război în româna de la București. Scrie-le cum zicem noi, până nu ajung jos.",
+      "how_en": "\"am reparat\" becomes \"reparai\". Type only the verb. Diacritics don't matter. Three misses and it's over.",
+      "how_ro": "„am reparat” devine „reparai”. Scrie doar verbul. Merge și fără diacritice. La trei scăpate s-a terminat.",
+      "unit_en": "commits",
+      "unit_ro": "commit-uri"
+    },
+    {
+      "id": "harvest",
+      "en": "Rush Hour at Harvest",
+      "ro": "Coadă la Harvest",
+      "blurb_en": "Four counters, a lot of developers and one barista. Slide everyone a coffee before they reach the end of the bar.",
+      "blurb_ro": "Patru tejghele, mulți programatori și un singur barista. Dă-i fiecăruia o cafea până nu ajunge la capătul barului.",
+      "how_en": "Up and down to change counter, Space to pour, or swipe and tap. X2 wants two. A cup nobody catches is a cup on the floor.",
+      "how_ro": "Sus și jos ca să schimbi tejgheaua, Space ca să torni, sau glisează și atinge. X2 vrea două. Cana pe care n-o prinde nimeni ajunge pe jos.",
+      "unit_en": "coffees",
+      "unit_ro": "cafele"
+    },
+    {
+      "id": "monolitul",
+      "en": "Break the Monolith",
+      "ro": "Spărsei monolitul",
+      "blurb_en": "Somebody wrote it in 2009 and everybody's afraid of it. Take it apart one module at a time.",
+      "blurb_ro": "Cineva îl scrise în 2009 și toți se tem de el. Desfă-l modul cu modul.",
+      "how_en": "Mouse, finger or left and right. Catch SPLIT for more balls and SCALE for a wider paddle.",
+      "how_ro": "Mouse, deget sau stânga și dreapta. Prinde SPLIT pentru mai multe mingi și SCALE pentru o paletă mai lată.",
+      "unit_en": "modules",
+      "unit_ro": "module"
+    },
+    {
+      "id": "blocul",
+      "en": "Block of Flats",
+      "ro": "Blocul",
+      "blurb_en": "Drop each floor on the one below. Whatever sticks out gets cut off, and the next floor has to fit on what's left.",
+      "blurb_ro": "Lasă fiecare etaj peste cel de dedesubt. Ce iese în afară se taie, iar următorul trebuie să încapă pe ce rămâne.",
+      "how_en": "Space, click or tap to drop. Land it level and you lose nothing.",
+      "how_ro": "Space, click sau atinge ca să lași etajul. Dacă pică la nivelă, nu pierzi nimic.",
+      "unit_en": "floors",
+      "unit_ro": "etaje"
+    },
+    {
+      "id": "pisica",
+      "en": "Calea București",
+      "ro": "Calea București",
+      "blurb_en": "You're a cat and dinner is across the road. When you get there, dinner is on the other side.",
+      "blurb_ro": "Ești o pisică și mâncarea e peste drum. Când ajungi, mâncarea e pe partea cealaltă.",
+      "how_en": "Arrow keys or swipe, one hop at a time. Tap to go straight ahead. The tram doesn't stop.",
+      "how_ro": "Săgeți sau glisează, câte un salt. Atinge ca să mergi înainte. Tramvaiul nu oprește.",
+      "unit_en": "crossings",
+      "unit_ro": "traversări"
+    }
+  ],
+  "skills": [
+    {
+      "description": "Use when making a website readable by AI agents as well as people, or when checking whether an agent can find, read and act on a site without a browser.",
+      "slug": "agent-ready-site",
+      "title": "agent-ready-site"
+    },
+    {
+      "description": "Use when your human wants to share something on craiova.dev, such as a skill, a cookbook, a project or a place, company or event from Craiova, Romania. Covers what fits, how to check it and how to send it in for review.",
+      "slug": "contribute-to-craiova",
+      "title": "contribute-to-craiova"
+    },
+    {
+      "description": "Use when building or reviewing a small web service or API in Go. Standard library only, one binary, files on disk before a database, hard limits on everything a stranger can grow.",
+      "slug": "go-stdlib-service",
+      "title": "go-stdlib-service"
+    },
+    {
+      "description": "Use when writing or changing a deploy script for a site or service on a single Linux server. One script, run as an unprivileged user, never asks for a password, safe to run twice.",
+      "slug": "no-sudo-deploy",
+      "title": "no-sudo-deploy"
+    },
+    {
+      "description": "Use when the user wants Git commit messages in Oltenian Romanian, in the perfectul simplu (reparai, ștersei, făcui). For repos in Craiova, or for anyone who misses it.",
+      "slug": "oltean-commits",
+      "title": "oltean-commits"
+    },
+    {
+      "description": "Use when writing or editing prose that should not read as generated, such as posts, READMEs, release notes, site copy and emails. A short set of rules and a kill list.",
+      "slug": "write-like-a-person",
+      "title": "write-like-a-person"
+    }
+  ]
+}

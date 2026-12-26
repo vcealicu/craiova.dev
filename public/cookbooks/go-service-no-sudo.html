@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy a Go service without sudo | craiova.dev</title>
+<meta name="author" content="Vlad Cealicu">
+<meta name="description" content="One script, one unprivileged user, a systemd user unit and an nginx config that puts itself back when it&#39;s broken.">
+<link rel="canonical" href="https://www.craiova.dev/cookbooks/go-service-no-sudo">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="craiova.dev">
+<meta property="og:title" content="Deploy a Go service without sudo">
+<meta property="og:description" content="One script, one unprivileged user, a systemd user unit and an nginx config that puts itself back when it&#39;s broken.">
+<meta property="og:url" content="https://www.craiova.dev/cookbooks/go-service-no-sudo">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://www.craiova.dev/img/og/cookbooks-go-service-no-sudo.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The page&#39;s title beside a piece of Oltenian weaving">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deploy a Go service without sudo">
+<meta name="twitter:description" content="One script, one unprivileged user, a systemd user unit and an nginx config that puts itself back when it&#39;s broken.">
+<meta name="twitter:image" content="https://www.craiova.dev/img/og/cookbooks-go-service-no-sudo.png">
+<meta property="article:modified_time" content="2026-12-26">
+<meta name="theme-color" content="#141a4a">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="text/markdown" href="/cookbooks/go-service-no-sudo.md">
+
+<link rel="preload" href="/v/5e6246961b/fonts/handjet-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/v/5e6246961b/css/site.css">
+<script type="module" src="/v/5e6246961b/js/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.craiova.dev/#site","@type":"WebSite","about":{"@type":"City","name":"Craiova","sameAs":"https://en.wikipedia.org/wiki/Craiova"},"description":"The developer and AI directory for Craiova, Romania.","image":"https://www.craiova.dev/img/icon-512.png","inLanguage":["en","ro"],"name":"craiova.dev","publisher":{"@id":"https://www.craiova.dev/#vlad"},"url":"https://www.craiova.dev/"},{"@id":"https://www.craiova.dev/#vlad","@type":"Person","name":"Vlad Cealicu","sameAs":["https://github.com/vcealicu","https://www.linkedin.com/in/vcealicu/"],"url":"https://github.com/vcealicu"},{"@type":"TechArticle","author":{"@id":"https://www.craiova.dev/#vlad"},"dateModified":"2026-12-26","description":"One script, one unprivileged user, a systemd user unit and an nginx config that puts itself back when it's broken.","headline":"Deploy a Go service without sudo","image":"https://www.craiova.dev/img/og/cookbooks-go-service-no-sudo.png","inLanguage":"en","isPartOf":{"@id":"https://www.craiova.dev/#site"},"license":"https://opensource.org/license/mit","name":"Deploy a Go service without sudo","url":"https://www.craiova.dev/cookbooks/go-service-no-sudo"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.craiova.dev/","name":"craiova.dev","position":1},{"@type":"ListItem","item":"https://www.craiova.dev/cookbooks","name":"Cookbooks","position":2},{"@type":"ListItem","item":"https://www.craiova.dev/cookbooks/go-service-no-sudo","name":"Deploy a Go service without sudo","position":3}]}]}</script>
+</head>
+<body class="" data-v="5e6246961b">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+  <a class="mark" href="/"><img src="/v/5e6246961b/img/logo.svg" width="186" height="30" alt="craiova.dev"></a>
+  <nav aria-label="Main">
+    <a href="/skills">Skills</a>
+    <a href="/cookbooks" aria-current="page">Cookbooks</a>
+    <a href="/directory">Directory</a>
+    <a href="/games">Games</a>
+    <a href="/chat">#craiova</a>
+  </nav>
+  <div class="tools">
+    
+    <button class="shell-open" type="button" hidden title="Open the shell (~)">~$</button>
+  </div>
+</header>
+
+<main id="main" class="bg-paper">
+  <article class="wrap doc">
+    <header>
+      <canvas class="glyph" data-seed="go-service-no-sudo" width="15" height="15" aria-hidden="true"></canvas>
+      <div><p class="up"><a href="/cookbooks">Cookbooks</a></p>
+      <h1>Deploy a Go service without sudo</h1></div>
+      <p class="desc">One script, one unprivileged user, a systemd user unit and an nginx config that puts itself back when it&#39;s broken.</p>
+      
+      <dl><div><dt>You need</dt><dd>Linux with systemd and nginx, Go 1.22 or later, 20 minutes</dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-26">2026-12-26</time></dd></div></dl>
+    </header>
+    <aside class="toc"><nav aria-label="On this page"><ul><li><a href="#once-as-root">Once, as root</a></li><li><a href="#the-unit">The unit</a></li><li><a href="#a-health-check-that-knows-which-build-it-is">A health check that knows which build it is</a></li><li><a href="#the-script">The script</a></li><li><a href="#what-goes-wrong">What goes wrong</a></li></ul>
+      <p><a href="/cookbooks/go-service-no-sudo.md">Markdown</a> <a href="https://github.com/vcealicu/craiova.dev/blob/main/cookbooks/go-service-no-sudo.md">GitHub</a></p></nav></aside>
+    <div class="prose">
+<p>A deploy script that asks for a password gets run by hand, and a script that&#39;s run by hand gets skipped. This one runs as the user that owns the site and never prompts. It&#39;s the pattern behind <a href="https://github.com/vcealicu/layer8report">layer8report.com</a> and this site.</p>
+<h2 id="once-as-root">Once, as root</h2>
+<p>Make the user, give it the web root and let it write its own nginx files. The last line keeps its services running when nobody is logged in.</p>
+<div class="code" data-lang="sh"><pre tabindex="0"><code>useradd --create-home --shell /bin/bash coder
+install -d -o coder -g coder /var/www/example.com
+touch /etc/nginx/sites-available/example.com
+chown coder /etc/nginx/sites-available/example.com
+ln -s ../sites-available/example.com /etc/nginx/sites-enabled/
+loginctl enable-linger coder</code></pre></div>
+<p>Reloading nginx is the one thing left that needs a right. A polkit rule grants that and only that.</p>
+<div class="code" data-lang="js"><pre tabindex="0"><code><span class="c">// /etc/polkit-1/rules.d/50-coder-nginx.rules</span>
+polkit.addRule(<span class="k">function</span> (action, subject) {
+  <span class="k">if</span> (action.id == <span class="s">&#34;org.freedesktop.systemd1.manage-units&#34;</span> &amp;&amp;
+      action.lookup(<span class="s">&#34;unit&#34;</span>) == <span class="s">&#34;nginx.service&#34;</span> &amp;&amp;
+      action.lookup(<span class="s">&#34;verb&#34;</span>) == <span class="s">&#34;reload&#34;</span> &amp;&amp;
+      subject.user == <span class="s">&#34;coder&#34;</span>) {
+    <span class="k">return</span> polkit.Result.YES;
+  }
+});</code></pre></div>
+<p>Whoever can write an nginx config can make nginx read files, so treat <code>coder</code> as trusted with this machine&#39;s websites. It isn&#39;t a sandbox.</p>
+<h2 id="the-unit">The unit</h2>
+<p>It goes in <code>~/.config/systemd/user/example.service</code>. <code>%h</code> is the home directory.</p>
+<div class="code" data-lang="ini"><pre tabindex="0"><code><span class="k">[Unit]</span>
+Description=example.com
+After=network.target
+
+<span class="k">[Service]</span>
+ExecStart=/var/www/example.com/bin/exampled -addr <span class="n">127</span>.<span class="n">0</span>.<span class="n">0</span>.<span class="n">1</span>:<span class="n">48810</span> -data /var/www/example.com/data
+Restart=on-failure
+RestartSec=<span class="n">2</span>
+Environment=GOMEMLIMIT=<span class="n">48MiB</span>
+MemoryMax=<span class="n">96M</span>
+NoNewPrivileges=true
+LockPersonality=true
+RestrictSUIDSGID=true
+MemoryDenyWriteExecute=true
+
+<span class="k">[Install]</span>
+WantedBy=default.target</code></pre></div>
+<p>I left the mount options (<code>ProtectSystem</code>, <code>PrivateTmp</code>) out on purpose. In a user unit they need unprivileged user namespaces, and on a machine where those are off the service doesn&#39;t start.</p>
+<h2 id="a-health-check-that-knows-which-build-it-is">A health check that knows which build it is</h2>
+<p>A plain check passes when the old process is still holding the port. So the service answers with the hash of its own binary, and the script knows which hash it just built.</p>
+<div class="code" data-lang="go"><pre tabindex="0"><code><span class="k">package</span> main
+
+<span class="k">import</span> (
+	<span class="s">&#34;crypto/sha256&#34;</span>
+	<span class="s">&#34;encoding/hex&#34;</span>
+	<span class="s">&#34;flag&#34;</span>
+	<span class="s">&#34;fmt&#34;</span>
+	<span class="s">&#34;io&#34;</span>
+	<span class="s">&#34;log&#34;</span>
+	<span class="s">&#34;net/http&#34;</span>
+	<span class="s">&#34;os&#34;</span>
+	<span class="s">&#34;time&#34;</span>
+)
+
+<span class="k">func</span> <span class="f">buildID</span>() <span class="k">string</span> {
+	path, err := os.<span class="f">Executable</span>()
+	<span class="k">if</span> err != <span class="k">nil</span> {
+		<span class="k">return</span> <span class="s">&#34;unknown&#34;</span>
+	}
+	f, err := os.<span class="f">Open</span>(path)
+	<span class="k">if</span> err != <span class="k">nil</span> {
+		<span class="k">return</span> <span class="s">&#34;unknown&#34;</span>
+	}
+	<span class="k">defer</span> f.<span class="f">Close</span>()
+	h := sha256.<span class="f">New</span>()
+	<span class="k">if</span> _, err := io.<span class="f">Copy</span>(h, f); err != <span class="k">nil</span> {
+		<span class="k">return</span> <span class="s">&#34;unknown&#34;</span>
+	}
+	<span class="k">return</span> hex.<span class="f">EncodeToString</span>(h.<span class="f">Sum</span>(<span class="k">nil</span>))[:<span class="n">12</span>]
+}
+
+<span class="k">func</span> <span class="f">main</span>() {
+	addr := flag.<span class="f">String</span>(<span class="s">&#34;addr&#34;</span>, <span class="s">&#34;127.0.0.1:48810&#34;</span>, <span class="s">&#34;listen address&#34;</span>)
+	flag.<span class="f">Parse</span>()
+
+	build := <span class="f">buildID</span>() <span class="c">// once, at start: the file on disk may be replaced later</span>
+	mux := http.<span class="f">NewServeMux</span>()
+	mux.<span class="f">HandleFunc</span>(<span class="s">&#34;GET /healthz&#34;</span>, <span class="k">func</span>(w http.ResponseWriter, r *http.Request) {
+		fmt.<span class="f">Fprintln</span>(w, build)
+	})
+
+	srv := &amp;http.Server{Addr: *addr, Handler: mux, ReadHeaderTimeout: <span class="n">5</span> * time.Second}
+	log.<span class="f">Printf</span>(<span class="s">&#34;build %s on %s&#34;</span>, build, *addr)
+	log.<span class="f">Fatal</span>(srv.<span class="f">ListenAndServe</span>())
+}</code></pre></div>
+<h2 id="the-script">The script</h2>
+<div class="code" data-lang="sh"><pre tabindex="0"><code><span class="c">#!/bin/bash</span>
+<span class="k">set</span> -euo pipefail
+<span class="k">cd</span> <span class="s">&#34;$(dirname &#34;</span>$<span class="n">0</span><span class="s">&#34;)/..&#34;</span>
+
+APP=/var/www/example.com
+ADDR=<span class="n">127</span>.<span class="n">0</span>.<span class="n">0</span>.<span class="n">1</span>:<span class="n">48810</span>
+SITE=/etc/nginx/sites-available/example.com
+UNIT=<span class="s">&#34;$HOME/.config/systemd/user/example.service&#34;</span>
+<span class="k">export</span> XDG_RUNTIME_DIR=<span class="s">&#34;${XDG_RUNTIME_DIR:-/run/user/$(id -u)}&#34;</span>
+
+<span class="c"># 1. build and test first, so a broken build changes nothing</span>
+go vet ./... &amp;&amp; go test ./...
+mkdir -p <span class="s">&#34;$APP/bin&#34;</span> <span class="s">&#34;$APP/data&#34;</span> <span class="s">&#34;$(dirname &#34;</span>$UNIT<span class="s">&#34;)&#34;</span>
+CGO_ENABLED=<span class="n">0</span> go build -trimpath -ldflags=<span class="s">&#39;-s -w&#39;</span> -o <span class="s">&#34;$APP/bin/exampled.new&#34;</span> .
+want=$(sha256sum <span class="s">&#34;$APP/bin/exampled.new&#34;</span> | cut -c1-<span class="n">12</span>)
+
+restart=<span class="n">0</span>
+<span class="k">if</span> cmp -s <span class="s">&#34;$APP/bin/exampled.new&#34;</span> <span class="s">&#34;$APP/bin/exampled&#34;</span>; <span class="k">then</span>
+    rm <span class="s">&#34;$APP/bin/exampled.new&#34;</span>; <span class="k">echo</span> <span class="s">&#34;[-] binary unchanged&#34;</span>
+<span class="k">else</span>
+    mv <span class="s">&#34;$APP/bin/exampled.new&#34;</span> <span class="s">&#34;$APP/bin/exampled&#34;</span>; restart=<span class="n">1</span>; <span class="k">echo</span> <span class="s">&#34;[+] binary $want&#34;</span>
+<span class="k">fi</span>
+
+<span class="c"># 2. the unit</span>
+<span class="k">if</span> ! cmp -s deploy/example.service <span class="s">&#34;$UNIT&#34;</span>; <span class="k">then</span>
+    cp deploy/example.service <span class="s">&#34;$UNIT&#34;</span>
+    systemctl --user daemon-reload
+    systemctl --user enable example
+    restart=<span class="n">1</span>; <span class="k">echo</span> <span class="s">&#34;[+] unit&#34;</span>
+<span class="k">fi</span>
+[ <span class="s">&#34;$restart&#34;</span> = <span class="n">0</span> ] || systemctl --user restart example
+
+<span class="c"># 3. nginx, with a way back</span>
+<span class="k">if</span> ! cmp -s deploy/nginx.conf <span class="s">&#34;$SITE&#34;</span>; <span class="k">then</span>
+    cp <span class="s">&#34;$SITE&#34;</span> /tmp/site.bak
+    cat deploy/nginx.conf &gt; <span class="s">&#34;$SITE&#34;</span>
+    <span class="k">if</span> nginx -t <span class="n">2</span>&gt;/tmp/nginx.out; <span class="k">then</span>
+        systemctl reload nginx; <span class="k">echo</span> <span class="s">&#34;[+] nginx reloaded&#34;</span>
+    <span class="k">else</span>
+        cat /tmp/site.bak &gt; <span class="s">&#34;$SITE&#34;</span>; cat /tmp/nginx.out
+        <span class="k">echo</span> <span class="s">&#34;[x] nginx config refused, the old one is back&#34;</span>; <span class="k">exit</span> <span class="n">1</span>
+    <span class="k">fi</span>
+<span class="k">fi</span>
+
+<span class="c"># 4. the build that answers has to be the build we made</span>
+<span class="k">for</span> _ <span class="k">in</span> $(seq <span class="n">20</span>); <span class="k">do</span>
+    got=$(curl -fsS <span class="s">&#34;http://$ADDR/healthz&#34;</span> <span class="n">2</span>&gt;/dev/null || true)
+    [ <span class="s">&#34;$got&#34;</span> = <span class="s">&#34;$want&#34;</span> ] &amp;&amp; { <span class="k">echo</span> <span class="s">&#34;[ok] $want is live&#34;</span>; <span class="k">exit</span> <span class="n">0</span>; }
+    sleep <span class="n">0</span>.<span class="n">5</span>
+<span class="k">done</span>
+<span class="k">echo</span> <span class="s">&#34;[x] expected $want, got ${got:-nothing}&#34;</span>; <span class="k">exit</span> <span class="n">1</span></code></pre></div>
+<p><code>nginx -t</code> as an ordinary user can complain that it can&#39;t read the TLS keys. If yours does, add the user to a group that can read them, or let the reload do the checking, since nginx keeps the old config when a new one fails to load.</p>
+<h2 id="what-goes-wrong">What goes wrong</h2>
+<ul>
+<li><strong><code>Failed to connect to bus</code>.</strong> You came in through <code>su</code> or a cron job, so <code>XDG_RUNTIME_DIR</code> is empty. The export at the top fixes it if lingering is on.</li>
+<li><strong>Port in use after a restart.</strong> Something started by hand is still there. <code>ss -ltnp | grep 48810</code> says what.</li>
+<li><strong><code>.dev</code> domains.</strong> Browsers only open them over HTTPS (the whole ending is on the HSTS preload list), so get the certificate before you test in a browser.</li>
+</ul>
+
+    </div>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Made by <a href="https://github.com/vcealicu">Vlad Cealicu</a>, MIT licence. The code, the skills and the directory are all in <a href="https://github.com/vcealicu/craiova.dev">one repository</a>.</p>
+    <p>Works from a terminal too. <code>curl craiova.dev</code></p>
+    <p class="also"><a href="/contribute">Contribute with your agent</a> <a href="/llms.txt">llms.txt</a> <a href="/directory.json">directory.json</a> <a href="/loom">The loom</a> <a href="/oltean">Commit like an Oltean</a></p>
+  </div>
+  <div class="fringe" aria-hidden="true"></div>
+</footer>
+</body>
+</html>

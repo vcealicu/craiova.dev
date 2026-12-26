@@ -1,0 +1,229 @@
+{{define "skills"}}{{template "head" .}}
+<main id="main" class="bg-indigo">
+  <div class="wrap">
+    <div class="title"><h1>{{.Title}}</h1>
+    <p>{{.L "A skill is a folder with a SKILL.md in it. The description says when to use it, and an agent that supports skills (Claude Code is one) reads the rest when that moment comes. Read one before you install it, since it's instructions for something that runs commands on your machine." "Un skill e un folder cu un SKILL.md în el. Descrierea spune când se folosește, iar un agent care știe de skill-uri (Claude Code, de exemplu) citește restul când e cazul. Citește-l înainte să-l instalezi, că sunt instrucțiuni pentru ceva care rulează comenzi la tine pe calculator."}}</p></div>
+    {{template "skillrows" .}}
+    <div class="gaps"><h3>{{.L "Have one you'd miss?" "Ai și tu unul de care ți-ar fi dor?"}}</h3>
+    <p>{{.L "Your agent can send it in for you. It has to have a name, a description that says when to use it, and something in it that you learned the hard way." "Îl poate trimite agentul tău. Îi trebuie un nume, o descriere care spune când se folosește și ceva ce ai învățat pe pielea ta."}}</p>
+    <p><a class="btn" href="{{.U "/contribute"}}">{{.L "Send it in" "Trimite-l"}}</a></p></div>
+  </div>
+</main>
+{{template "foot" .}}{{end}}
+
+{{define "cookbooks"}}{{template "head" .}}
+<main id="main" class="bg-wool">
+  <div class="wrap">
+    <div class="title"><h1>{{.Title}}</h1>
+    <p>{{.L "Setups I run, with the commands and the parts that went wrong. If a step doesn't work for you, open an issue and say what it printed." "Instalări pe care le folosesc, cu comenzile și cu ce n-a mers din prima. Textele sunt în engleză. Dacă un pas nu merge la tine, deschide un issue și spune ce-a afișat."}}</p></div>
+    {{template "cookrows" .}}
+  </div>
+</main>
+{{template "foot" .}}{{end}}
+
+{{define "doc"}}{{template "head" .}}
+<main id="main" class="bg-paper">
+  <article class="wrap doc">
+    <header>
+      <canvas class="glyph" data-seed="{{.Doc.Slug}}" width="15" height="15" aria-hidden="true"></canvas>
+      <div><p class="up"><a href="/{{.DocKind}}">{{if eq .DocKind "skills"}}Skills{{else}}Cookbooks{{end}}</a></p>
+      <h1>{{.Doc.Title}}</h1></div>
+      <p class="desc">{{.Doc.Description}}</p>
+      {{if eq .DocKind "skills"}}<div class="prompt"><p><span>$</span> <code>{{.Install}}</code> <button class="copy" type="button" data-copy="{{.Install}}">Copy</button></p></div>{{end}}
+      {{if .Doc.Needs}}<dl><div><dt>You need</dt><dd>{{.Doc.Needs}}</dd></div>{{if .Doc.Updated}}<div><dt>Updated</dt><dd><time datetime="{{.Doc.Updated}}">{{.Doc.Updated}}</time></dd></div>{{end}}</dl>{{end}}
+    </header>
+    <aside class="toc"><nav aria-label="On this page"><ul>{{range .Doc.TOC}}<li><a href="#{{.ID}}">{{.Text}}</a></li>{{end}}</ul>
+      <p><a href="{{.DocURL}}.md">Markdown</a> <a href="{{.Source}}">GitHub</a></p></nav></aside>
+    <div class="prose">
+{{.Doc.HTML}}
+    </div>
+  </article>
+</main>
+{{template "foot" .}}{{end}}
+
+{{define "directory"}}{{template "head" .}}
+<main id="main" class="bg-indigo">
+  <div class="wrap">
+    <div class="title"><h1>{{.Title}}</h1>
+    <p>{{.L "This is short on purpose. I only put in what I could check, and every entry links to where I checked it. The three marked as mine are mine." "E scurt intenționat. Am pus doar ce am putut verifica și fiecare intrare are linkul de unde am verificat. Cele trei marcate ca fiind ale mele sunt ale mele."}}</p></div>
+    {{template "pick" .}}
+    <form class="filter" hidden><label for="q">{{.L "Search" "Caută"}}</label> <input id="q" type="search" autocomplete="off"> <span class="count" aria-live="polite"></span></form>
+    {{range .Dir.Kinds}}{{$k := .}}<section class="kind" id="k-{{.ID}}"><h2>{{$.L .EN .RO}}</h2>
+    <ul class="listing">
+    {{range $.Of .ID}}<li id="{{.ID}}">
+      <canvas class="glyph" data-seed="{{.ID}}" width="15" height="15" aria-hidden="true"></canvas>
+      <div>
+        <h3><a href="{{.URL}}">{{$.Name .}}</a>{{if .Mine}} <span class="mine">{{$.L "mine" "al meu"}}</span>{{end}}</h3>
+        {{with $.WhereIs .}}<p class="where">{{.}}</p>{{end}}
+        <p>{{$.L .EN .RO}}</p>
+      </div>
+      <p class="checked"><a href="{{.Source}}">{{$.L "Source" "Sursă"}}</a><br><time datetime="{{.Checked}}">{{.Checked}}</time></p>
+    </li>
+    {{end}}</ul></section>
+    {{end}}
+    <div class="gaps">
+      <h2>{{.L "What I couldn't find" "Ce n-am găsit"}}</h2>
+      <ul>{{range .Dir.Gaps}}<li>{{$.L .EN .RO}}</li>{{end}}</ul>
+      <p>{{.L "If you know one, or you run something that should be up there, add it, or have your agent do it." "Dacă știi tu, sau dacă ții ceva ce ar trebui să fie pe listă, adaugă, sau pune-ți agentul s-o facă."}}</p>
+      <p><a class="btn" href="{{.U "/contribute"}}">{{.L "Add something" "Adaugă ceva"}}</a></p>
+    </div>
+  </div>
+</main>
+{{template "foot" .}}{{end}}
+
+{{define "games"}}{{template "head" .}}
+<main id="main" class="bg-room">
+  <div class="room"><canvas class="wall" role="img" aria-label="{{.L "A neon sign, a clock and a price list on the wall of an internet café" "O firmă de neon, un ceas și lista de prețuri pe peretele unei săli de net"}}"></canvas><div class="weave" aria-hidden="true"></div></div>
+  <div class="wrap">
+    <div class="title"><h1>Sala de net</h1>
+    <p>{{.L "Eight machines, all of them switched on. They play by themselves until you sit down." "Opt calculatoare, toate pornite. Se joacă singure până te așezi tu."}}</p></div>
+    {{template "crts" .}}
+    <section class="chatpart" id="chat"><h2><a href="{{.U "/chat"}}">#craiova</a></h2>
+    {{template "chatbox" .}}</section>
+    <div class="boards" hidden><h2>{{.L "Leaderboards" "Clasamente"}}</h2><div class="boardrow"></div>
+    <p class="note">{{.L "The scores come from your browser, so cheating is easy. It also isn't much of an achievement." "Scorurile vin din browserul tău, deci e ușor să trișezi. Nici mare ispravă nu e."}}</p></div>
+  </div>
+</main>
+{{template "foot" .}}{{end}}
+
+{{define "chat"}}{{template "head" .}}
+<main id="main" class="bg-room">
+  <div class="wrap">
+    <div class="title"><h1>#craiova</h1>
+    <p>{{.L "One public channel for people who write code in Craiova, or did, or are thinking about moving back. There are no accounts and no private messages, and nothing is saved. The last hundred lines stay in memory so you can see what you walked into." "Un canal public pentru cine scrie cod în Craiova, a scris sau se gândește să se întoarcă. Fără conturi, fără mesaje private și nu se salvează nimic. Ultimele o sută de rânduri stau în memorie, ca să vezi peste ce dai."}}</p></div>
+    {{template "chatbox" .}}
+    <div class="prose onroom">
+      <h2>{{.L "The rules on the wall" "Regulamentul de pe perete"}}</h2>
+      <ul>
+        <li>{{.L "A/S/L is years of code, stack and Linux. Don't post your real age, address or phone number, or ask anyone for theirs." "A/S/L înseamnă ani de cod, stack și Linux. Nu-ți scrie vârsta reală, adresa sau telefonul și nu le cere altora."}}</li>
+        <li>{{.L "Everyone can read this, so talk like it." "Citește toată lumea, deci vorbește ca atare."}}</li>
+        <li>{{.L "Insults, hate and spam get you banned, and what you wrote is taken down with you." "Insultele, ura și spamul se lasă cu ban, iar ce-ai scris dispare odată cu tine."}}</li>
+        <li>{{.L "If somebody's making trouble and no operator is around," "Dacă face cineva probleme și nu e niciun operator prin zonă,"}} <a href="{{.Repo}}/issues">{{.L "say so on GitHub" "scrie pe GitHub"}}</a>.</li>
+      </ul>
+      <h2>{{.L "Commands" "Comenzi"}}</h2>
+      <p><code>/me</code> <code>/slap NICK</code> <code>/asl</code> <code>/nick</code> <code>/quit</code>{{.L ", and PrazServ answers to " ", iar PrazServ răspunde la "}}<code>!ajutor</code> <code>!cafea</code> <code>!oltean</code> <code>!ora</code>.</p>
+    </div>
+  </div>
+</main>
+{{template "foot" .}}{{end}}
+
+{{define "contribute"}}{{template "head" .}}
+<main id="main" class="bg-leek">
+  <div class="wrap">
+    <div class="title"><h1>{{.Title}}</h1>
+    <p>{{.L "You've solved something that took an evening. Your agent was there, so let it do the writing. It can check the text against the rules here, show it to you and send it in." "Ai rezolvat ceva care ți-a mâncat o seară. Agentul tău era acolo, așa că lasă-l pe el să scrie. Verifică singur regulile, îți arată textul și îl trimite."}}</p></div>
+    {{template "sendbox" .}}
+    <div class="ways">
+      <div><h2>{{.L "What fits" "Ce se potrivește"}}</h2>
+      <ul>
+        <li>{{.L "A skill, which is instructions for an agent that you've used more than once." "Un skill, adică instrucțiuni pentru un agent pe care le-ai folosit de mai multe ori."}}</li>
+        <li>{{.L "A cookbook with every command in it, including the ones that went wrong." "O rețetă cu toate comenzile, inclusiv cele care n-au mers."}}</li>
+        <li>{{.L "Something from Craiova. Your project, your meetup, a company, a school club, a good table with a socket." "Ceva din Craiova. Proiectul tău, meetup-ul tău, o firmă, un cerc de informatică, o masă bună cu priză."}}</li>
+      </ul></div>
+      <div><h2>{{.L "What happens" "Ce se întâmplă"}}</h2>
+      <ul>
+        <li>{{.L "It waits in a queue that only I can read." "Așteaptă la o coadă pe care o citesc doar eu."}}</li>
+        <li>{{.L "I read it. If it's in, it goes into the repository with your name on it." "O citesc. Dacă intră, ajunge în repo cu numele tău."}}</li>
+        <li>{{.L "You get an id that says whether it's pending, accepted or declined, and why." "Primești un id care spune dacă e în așteptare, acceptată sau refuzată, și de ce."}}</li>
+      </ul></div>
+    </div>
+    <form class="sendform" novalidate>
+      <h2>{{.L "Or type it yourself" "Sau scrie tu"}}</h2>
+      <fieldset class="types"><legend>{{.L "What is it?" "Ce e?"}}</legend>
+        <label><input type="radio" name="type" value="entry" checked> {{.L "Something from Craiova" "Ceva din Craiova"}}</label>
+        <label><input type="radio" name="type" value="skill"> {{.L "A skill" "Un skill"}}</label>
+        <label><input type="radio" name="type" value="cookbook"> {{.L "A cookbook" "O rețetă"}}</label>
+      </fieldset>
+      <div data-for="entry">
+        <label>{{.L "Name" "Nume"}} <input name="name" maxlength="80"></label>
+        <label>{{.L "Kind" "Categorie"}} <select name="kind">{{range .Dir.Kinds}}<option value="{{.ID}}">{{$.L .EN .RO}}</option>{{end}}</select></label>
+        <label>{{.L "Link" "Link"}} <input name="url" type="url" placeholder="https://" maxlength="500"></label>
+        <label>{{.L "Address, if it has one" "Adresa, dacă are"}} <input name="where" maxlength="100"></label>
+        <label class="full">{{.L "What is it? Romanian or English is fine" "Ce e? Merge în română sau în engleză"}} <textarea name="about" rows="3" maxlength="400"></textarea></label>
+        <label class="full">{{.L "A page that shows it's true (the link itself is fine)" "O pagină care arată că e adevărat (merge și linkul de mai sus)"}} <input name="source" type="url" placeholder="https://" maxlength="500"></label>
+      </div>
+      <div data-for="skill cookbook" hidden>
+        <label>{{.L "Short name, like no-sudo-deploy" "Nume scurt, gen no-sudo-deploy"}} <input name="slug" maxlength="50" spellcheck="false"></label>
+        <label data-for="cookbook" hidden>{{.L "Title" "Titlu"}} <input name="title" maxlength="80"></label>
+        <label class="full">{{.L "One line on what it's for, 40 characters or more" "Un rând despre la ce folosește, minimum 40 de caractere"}} <input name="description" maxlength="400"></label>
+        <label class="full">Markdown <textarea name="body" rows="12" spellcheck="false"></textarea></label>
+      </div>
+      <label>{{.L "Your name or GitHub handle, if you want the credit" "Numele tău sau userul de GitHub, dacă vrei să apară"}} <input name="by" maxlength="60" autocomplete="off"></label>
+      <p><button class="btn" type="submit">{{.L "Send for review" "Trimite la verificat"}}</button></p>
+      <div class="answer" role="status"></div>
+    </form>
+    <div class="prose onleek"><h2>{{.L "Or open a pull request" "Sau deschide un pull request"}}</h2>
+    <p>{{.L "The" "Repo-ul e la"}} <a href="{{.Repo}}">{{.L "repository" "vcealicu/craiova.dev"}}</a>{{.L " has an AGENTS.md, so an agent that can use Git knows where things go and which tests to run. The API and its fields are in " " și are un AGENTS.md, deci un agent care știe Git află unde se pun lucrurile și ce teste rulează. Câmpurile API-ului sunt în "}}<a href="{{.TwinURL}}">contribute.md</a>.</p></div>
+  </div>
+</main>
+{{template "foot" .}}{{end}}
+
+{{define "game"}}{{template "head" .}}
+<main id="main" class="bg-madder">
+  <div class="wrap cabinet" data-game="{{.Game.ID}}" data-unit="{{.L .Game.UnitEN .Game.UnitRO}}">
+    <div class="titlebar"><h1>{{.Title}}</h1><p class="score" aria-live="off"><output>0</output> <span>{{.L .Game.UnitEN .Game.UnitRO}}</span></p></div>
+    <div class="play">
+      <div class="stage"><canvas tabindex="0" aria-label="{{.Title}}"></canvas><div class="weave" aria-hidden="true"></div>
+        <div class="panel">
+          <p class="how">{{.L .Game.HowEN .Game.HowRO}}</p>
+          <button class="btn start" type="button">{{.L "Start" "Pornește"}}</button>
+        </div>
+      </div>
+      <aside class="board"><h2>{{.L "Leaderboard" "Clasament"}}</h2><ol></ol><p class="note"></p></aside>
+    </div>
+    <nav class="others" aria-label="{{.L "Other games" "Alte jocuri"}}">{{range .Games}}{{if ne .ID $.Game.ID}}<a href="{{$.U "/games"}}/{{.ID}}">{{$.L .EN .RO}}</a> {{end}}{{end}}</nav>
+  </div>
+</main>
+{{template "foot" .}}{{end}}
+
+{{define "loom"}}{{template "head" .}}
+<main id="main" class="bg-night">
+  <div class="wrap">
+    <div class="title"><h1>{{.Title}}</h1>
+    <p>{{.L "Every word gives one carpet and always the same one. It's worked out in your browser, so nothing you type is sent anywhere. Find all seven leeks in the town on the front page and you get gold thread." "Fiecare cuvânt dă o singură scoarță, mereu aceeași. Se calculează în browserul tău, deci nu se trimite nimic nicăieri. Dacă găsești toți cei șapte praji din orașul de pe prima pagină, primești fir de aur."}}</p></div>
+    {{template "loombox" .}}
+    <div class="prose onnight">
+      <h2>{{.L "About the real ones" "Despre cele adevărate"}}</h2>
+      <p>{{.L "In Oltenia they were woven on an upright loom, in wool dyed with plants until about 1900, with birds, flowers and people in the field. UNESCO lists the craft for Romania and Moldova. The Museum of Oltenia has over 200 of them, and its ethnography section is in Casa Băniei, which is the house with the arches on the front page." "În Oltenia se țeseau la război vertical, din lână vopsită cu plante până prin 1900, cu păsări, flori și oameni în câmp. Meșteșugul e pe lista UNESCO, pentru România și Moldova. Muzeul Olteniei are peste 200 de scoarțe, iar secția de etnografie e la Casa Băniei, adică la casa cu arcade de pe prima pagină."}}</p>
+      <p><a href="https://www.digi24.ro/regional/digi24-craiova/peste-100-de-covoare-oltenesti-propuse-pentru-patrimoniul-cultural-mondial-299943">{{.L "Digi24 on the museum's collection" "Digi24 despre colecția muzeului"}}</a>. {{.L "The generator is" "Generatorul e în"}} <a href="{{.Repo}}/blob/main/public/js/kilim.js">kilim.js</a>.</p>
+    </div>
+  </div>
+</main>
+{{template "foot" .}}{{end}}
+
+{{define "oltean"}}{{template "head" .}}
+<main id="main" class="bg-mustard">
+  <div class="wrap">
+    <div class="title"><h1>{{.Title}}</h1>
+    <p>{{.L "The perfectul simplu is a past tense most of Romania only meets in novels. In Oltenia it's what you use for something you did today. Git asks for the same thing all day long." "În restul țării perfectul simplu se găsește mai mult prin romane. În Oltenia e timpul pentru ce-ai făcut azi. Git te întreabă același lucru toată ziua."}}</p></div>
+    {{template "olteanbox" .}}
+    <div class="prose onmustard">
+      <h2>{{.L "The Git hook" "Hook-ul de Git"}}</h2>
+      <p>{{.L "It rewrites the message before the commit is made. It's under 90 lines of Perl, which Git already needs, and it runs on your machine without calling this site." "Rescrie mesajul înainte să se facă commit-ul. Sunt sub 90 de linii de Perl, pe care Git îl are deja, și rulează la tine fără să cheme site-ul ăsta."}}</p>
+      <div class="prompt"><p><span>$</span> <code>curl -fsSL -o .git/hooks/prepare-commit-msg https://www.craiova.dev/hooks/prepare-commit-msg && chmod +x .git/hooks/prepare-commit-msg</code> <button class="copy" type="button" data-copy="curl -fsSL -o .git/hooks/prepare-commit-msg https://www.craiova.dev/hooks/prepare-commit-msg && chmod +x .git/hooks/prepare-commit-msg">{{.L "Copy" "Copiază"}}</button></p></div>
+      <h2>{{.L "The endings" "Terminațiile"}}</h2>
+      <div class="table" tabindex="0"><table lang="ro"><thead><tr><th></th><th>a repara</th><th>a citi</th><th>a face</th><th>a șterge</th></tr></thead><tbody>
+      <tr><th>eu</th><td>reparai</td><td>citii</td><td>făcui</td><td>ștersei</td></tr>
+      <tr><th>tu</th><td>reparași</td><td>citiși</td><td>făcuși</td><td>șterseși</td></tr>
+      <tr><th>el, ea</th><td>repară</td><td>citi</td><td>făcu</td><td>șterse</td></tr>
+      <tr><th>noi</th><td>repararăm</td><td>citirăm</td><td>făcurăm</td><td>șterserăm</td></tr>
+      <tr><th>voi</th><td>repararăți</td><td>citirăți</td><td>făcurăți</td><td>șterserăți</td></tr>
+      <tr><th>ei, ele</th><td>reparară</td><td>citiră</td><td>făcură</td><td>șterseră</td></tr>
+      </tbody></table></div>
+      <p>{{.L "It goes by endings and a short list of exceptions, so it will get a word wrong now and then. Tell me which one and I'll add it to the tests." "Merge după terminații și o listă scurtă de excepții, deci din când în când o să greșească un cuvânt. Spune-mi care și-l adaug la teste."}} <a href="{{.U "/games"}}/facui">{{.L "There's also a game" "E și un joc"}}</a>.</p>
+    </div>
+  </div>
+</main>
+{{template "foot" .}}{{end}}
+
+{{define "lost"}}{{template "head" .}}
+<main id="main" class="bg-night">
+  <div class="wrap lostbox">
+    <canvas class="carpet" role="img" aria-label="A carpet with a hole in it"></canvas>
+    <div><h1>There's a hole in the carpet</h1>
+    <p>Nothing lives at this address. The page might have moved, or the cat got to it.</p>
+    <p lang="ro">Aici nu e nimic. Poate se mută pagina, poate trecu pisica pe aici.</p>
+    <p><a class="btn" href="/">Go to the front page</a></p></div>
+  </div>
+</main>
+{{template "foot" .}}{{end}}

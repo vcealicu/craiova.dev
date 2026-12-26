@@ -1,0 +1,23 @@
+# craiovad, the leaderboards, the commit converter and /mcp. deploy.sh fills in the @PLACES@
+# and installs this as a user service (systemctl --user), so nothing needs root.
+[Unit]
+Description=craiova.dev API (craiovad)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=@BIN@ -addr @ADDR@ -data @DATA@ -content @PUBLIC@ -proxied
+Restart=on-failure
+RestartSec=2
+
+Environment=GOMEMLIMIT=48MiB
+MemoryHigh=64M
+MemoryMax=96M
+
+NoNewPrivileges=true
+LockPersonality=true
+RestrictSUIDSGID=true
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=default.target

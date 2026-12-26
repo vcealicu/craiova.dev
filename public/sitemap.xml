@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.craiova.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/skills</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/skills"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/skills"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/skills.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/skills</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/skills"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/skills"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-skills.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/cookbooks</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/cookbooks"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/cookbooks"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/cookbooks.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/cookbooks</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/cookbooks"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/cookbooks"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-cookbooks.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/skills/agent-ready-site</loc>
+    <image:image><image:loc>https://www.craiova.dev/img/og/skills-agent-ready-site.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/skills/contribute-to-craiova</loc>
+    <image:image><image:loc>https://www.craiova.dev/img/og/skills-contribute-to-craiova.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/skills/go-stdlib-service</loc>
+    <image:image><image:loc>https://www.craiova.dev/img/og/skills-go-stdlib-service.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/skills/no-sudo-deploy</loc>
+    <image:image><image:loc>https://www.craiova.dev/img/og/skills-no-sudo-deploy.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/skills/oltean-commits</loc>
+    <image:image><image:loc>https://www.craiova.dev/img/og/skills-oltean-commits.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/skills/write-like-a-person</loc>
+    <image:image><image:loc>https://www.craiova.dev/img/og/skills-write-like-a-person.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/cookbooks/files-before-databases</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://www.craiova.dev/img/og/cookbooks-files-before-databases.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/cookbooks/go-service-no-sudo</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://www.craiova.dev/img/og/cookbooks-go-service-no-sudo.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/cookbooks/local-models-strix-halo</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://www.craiova.dev/img/og/cookbooks-local-models-strix-halo.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/cookbooks/markdown-for-agents</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://www.craiova.dev/img/og/cookbooks-markdown-for-agents.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/cookbooks/mcp-server-stdlib-go</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://www.craiova.dev/img/og/cookbooks-mcp-server-stdlib-go.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/cookbooks/sandbox-model-code</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://www.craiova.dev/img/og/cookbooks-sandbox-model-code.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/directory</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/directory"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/directory"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/directory.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/directory</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/directory"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/directory"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-directory.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/games</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/games/prazul</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/prazul"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/prazul"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-prazul.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/prazul</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/prazul"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/prazul"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-prazul.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/games/podul</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/podul"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/podul"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-podul.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/podul</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/podul"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/podul"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-podul.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/games/tramvaiul</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/tramvaiul"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/tramvaiul"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-tramvaiul.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/tramvaiul</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/tramvaiul"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/tramvaiul"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-tramvaiul.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/games/facui</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/facui"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/facui"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-facui.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/facui</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/facui"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/facui"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-facui.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/games/harvest</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/harvest"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/harvest"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-harvest.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/harvest</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/harvest"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/harvest"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-harvest.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/games/monolitul</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/monolitul"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/monolitul"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-monolitul.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/monolitul</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/monolitul"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/monolitul"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-monolitul.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/games/blocul</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/blocul"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/blocul"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-blocul.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/blocul</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/blocul"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/blocul"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-blocul.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/games/pisica</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/pisica"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/pisica"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-pisica.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/pisica</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/pisica"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/pisica"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-pisica.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/chat</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/chat"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/chat"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/chat.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/chat</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/chat"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/chat"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-chat.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/contribute</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/contribute"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/contribute"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/contribute.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/contribute</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/contribute"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/contribute"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-contribute.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/loom</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/loom"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/loom"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/loom.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/loom</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/loom"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/loom"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-loom.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/oltean</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/oltean"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/oltean"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/oltean.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/oltean</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/oltean"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/oltean"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-oltean.png</image:loc></image:image>
+  </url>
+</urlset>

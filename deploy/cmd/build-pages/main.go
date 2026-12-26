@@ -1,0 +1,622 @@
+// build-pages turns skills/, cookbooks/ and directory/ into the static site in public/.
+//
+//	cd deploy && go run ./cmd/build-pages
+//
+// Every page comes out as HTML and as a Markdown twin beside it, from the same data. It only
+// touches the files it makes. The hand-written ones (css, js, fonts, img) stay as they are.
+package main
+
+import (
+	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"html/template"
+	"io/fs"
+	"log"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+)
+
+const (
+	siteURL = "https://www.craiova.dev"
+	repoURL = "https://github.com/vcealicu/craiova.dev"
+)
+
+type doc struct {
+	Slug, Title, Description, Needs, Updated string
+	Raw, Body                                string // Raw is the whole file, Body is without the front matter
+	HTML                                     template.HTML
+	TOC                                      []heading
+}
+
+type kind struct {
+	ID string `json:"id"`
+	EN string `json:"en"`
+	RO string `json:"ro"`
+}
+
+type entry struct {
+	ID      string `json:"id"`
+	Kind    string `json:"kind"`
+	Name    string `json:"name"`
+	NameRO  string `json:"name_ro,omitempty"`
+	URL     string `json:"url"`
+	Where   string `json:"where,omitempty"`
+	WhereRO string `json:"where_ro,omitempty"`
+	EN      string `json:"en"`
+	RO      string `json:"ro"`
+	Source  string `json:"source"`
+	Checked string `json:"checked"`
+	Mine    bool   `json:"mine,omitempty"`
+	Pick    bool   `json:"pick,omitempty"` // the one place I\'d send you first
+}
+
+type gap struct {
+	EN string `json:"en"`
+	RO string `json:"ro"`
+}
+
+type directory struct {
+	Updated string  `json:"updated"`
+	Kinds   []kind  `json:"kinds"`
+	Entries []entry `json:"entries"`
+	Gaps    []gap   `json:"gaps"`
+}
+
+type game struct {
+	ID      string `json:"id"`
+	EN      string `json:"en"`
+	RO      string `json:"ro"`
+	BlurbEN string `json:"blurb_en"`
+	BlurbRO string `json:"blurb_ro"`
+	HowEN   string `json:"how_en"`
+	HowRO   string `json:"how_ro"`
+	UnitEN  string `json:"unit_en"`
+	UnitRO  string `json:"unit_ro"`
+}
+
+var games = []game{
+	{"prazul", "The Leek", "Prazul",
+		"You're a leek in the market and you eat bugs. Every bug makes you longer, and every fifth one brings a crate.",
+		"Ești un praz în piață și mănânci bug-uri. Cu fiecare crești, iar la fiecare al cincilea mai apare o ladă.",
+		"Arrow keys or WASD, or swipe. The gold bug is a hotfix. It's worth five and it won't wait.",
+		"Săgeți sau WASD, sau glisează. Bug-ul auriu e un hotfix. Face cât cinci și nu te așteaptă.",
+		"bugs", "bug-uri"},
+	{"podul", "Friday Deploy", "Deploy de vineri",
+		"Carry the servers over the suspension bridge in Romanescu Park. It's Friday, it's windy, and the stack gets taller.",
+		"Du serverele peste podul suspendat din Parcul Romanescu. E vineri, bate vântul și turnul crește.",
+		"Left and right to lean, or press the side you want to lean to. Every 60 metres somebody adds a server.",
+		"Stânga și dreapta ca să te apleci, sau apasă pe partea în care vrei. La fiecare 60 de metri cineva mai pune un server.",
+		"metres", "metri"},
+	{"tramvaiul", "Clear the Line", "Eliberați linia",
+		"Drive the tram. A tram can't go round a car parked on the tracks, but it does have a bell.",
+		"Conduci tramvaiul. Nu poți ocoli o mașină parcată pe șine, dar ai clopoțel.",
+		"Up and down to switch tracks, Space for the bell, or swipe and tap. Some drivers hear it. Pick people up by passing right beside a stop.",
+		"Sus și jos ca să schimbi linia, Space pentru clopoțel, sau glisează și atinge. Unii șoferi aud. Ca să iei oamenii, treci chiar pe lângă stație.",
+		"passengers", "călători"},
+	{"facui", "Făcui!", "Făcui!",
+		"Commits come down the loom in standard Romanian. Type them back the way we say it here, before they reach the floor.",
+		"Commit-urile coboară pe război în româna de la București. Scrie-le cum zicem noi, până nu ajung jos.",
+		"\"am reparat\" becomes \"reparai\". Type only the verb. Diacritics don't matter. Three misses and it's over.",
+		"„am reparat” devine „reparai”. Scrie doar verbul. Merge și fără diacritice. La trei scăpate s-a terminat.",
+		"commits", "commit-uri"},
+	{"harvest", "Rush Hour at Harvest", "Coadă la Harvest",
+		"Four counters, a lot of developers and one barista. Slide everyone a coffee before they reach the end of the bar.",
+		"Patru tejghele, mulți programatori și un singur barista. Dă-i fiecăruia o cafea până nu ajunge la capătul barului.",
+		"Up and down to change counter, Space to pour, or swipe and tap. X2 wants two. A cup nobody catches is a cup on the floor.",
+		"Sus și jos ca să schimbi tejgheaua, Space ca să torni, sau glisează și atinge. X2 vrea două. Cana pe care n-o prinde nimeni ajunge pe jos.",
+		"coffees", "cafele"},
+	{"monolitul", "Break the Monolith", "Spărsei monolitul",
+		"Somebody wrote it in 2009 and everybody's afraid of it. Take it apart one module at a time.",
+		"Cineva îl scrise în 2009 și toți se tem de el. Desfă-l modul cu modul.",
+		"Mouse, finger or left and right. Catch SPLIT for more balls and SCALE for a wider paddle.",
+		"Mouse, deget sau stânga și dreapta. Prinde SPLIT pentru mai multe mingi și SCALE pentru o paletă mai lată.",
+		"modules", "module"},
+	{"blocul", "Block of Flats", "Blocul",
+		"Drop each floor on the one below. Whatever sticks out gets cut off, and the next floor has to fit on what's left.",
+		"Lasă fiecare etaj peste cel de dedesubt. Ce iese în afară se taie, iar următorul trebuie să încapă pe ce rămâne.",
+		"Space, click or tap to drop. Land it level and you lose nothing.",
+		"Space, click sau atinge ca să lași etajul. Dacă pică la nivelă, nu pierzi nimic.",
+		"floors", "etaje"},
+	{"pisica", "Calea București", "Calea București",
+		"You're a cat and dinner is across the road. When you get there, dinner is on the other side.",
+		"Ești o pisică și mâncarea e peste drum. Când ajungi, mâncarea e pe partea cealaltă.",
+		"Arrow keys or swipe, one hop at a time. Tap to go straight ahead. The tram doesn't stop.",
+		"Săgeți sau glisează, câte un salt. Atinge ca să mergi înainte. Tramvaiul nu oprește.",
+		"crossings", "traversări"},
+}
+
+type site struct {
+	Skills, Cookbooks []doc
+	Dir               directory
+	Games             []game
+	AssetV            string
+}
+
+type page struct {
+	*site
+	Lang               string
+	Path               string // clean URL, without the language
+	Title, Description string
+	OnlyEN             bool // no Romanian version of this page
+	Doc                *doc
+	DocKind            string
+	Game               *game
+	BodyClass          string
+	Script             string
+	NoIndex            bool
+	JSONLD             map[string]any
+}
+
+func (p page) RO() bool { return p.Lang == "ro" }
+
+// Prompt is what somebody pastes into their agent.
+func (p page) Prompt() string {
+	return p.L("Read https://www.craiova.dev/skills/contribute-to-craiova/SKILL.md and help me send something to craiova.dev. Look at what we've worked on together and suggest one skill or cookbook that other developers would want, or ask me for a place in Craiova that's missing. Show me the whole text and wait for my yes before you submit it.",
+		"Citește https://www.craiova.dev/skills/contribute-to-craiova/SKILL.md și ajută-mă să trimit ceva pe craiova.dev. Uită-te la ce am lucrat împreună și propune un skill sau o rețetă care le-ar folosi și altora, sau întreabă-mă ce loc din Craiova lipsește. Arată-mi tot textul și așteaptă să zic da înainte să-l trimiți.")
+}
+
+// L picks the language of the page.
+func (p page) L(en, ro string) string {
+	if p.RO() {
+		return ro
+	}
+	return en
+}
+
+// U is a link to a page in the same language.
+func (p page) U(path string) string {
+	if p.RO() {
+		return "/ro" + strings.TrimSuffix(path, "/") + trailing(path)
+	}
+	return path
+}
+
+func trailing(path string) string {
+	if path == "/" {
+		return "/"
+	}
+	return ""
+}
+
+func (p page) Asset(path string) string { return "/v/" + p.AssetV + path }
+func (p page) Self() string             { return siteURL + p.U(p.Path) }
+func (p page) EN() string               { return p.Path }
+func (p page) ROPath() string           { q := p; q.Lang = "ro"; return q.U(p.Path) }
+func (p page) Repo() string             { return repoURL }
+func (p page) Here(path string) bool    { return p.Path == path || strings.HasPrefix(p.Path, path+"/") }
+func (p page) Alt() string {
+	return p.L("The page's title beside a piece of Oltenian weaving", "Titlul paginii lângă o țesătură oltenească")
+}
+
+// OG is the page's share image, drawn by tools/og.py.
+func (p page) OG() string {
+	name := strings.ReplaceAll(strings.Trim(p.Path, "/"), "/", "-")
+	if name == "" || p.NoIndex {
+		name = "home"
+	}
+	if p.RO() {
+		name = "ro-" + name
+	}
+	return siteURL + "/img/og/" + name + ".png"
+}
+
+func (p page) TwinURL() string {
+	if p.Path == "/" {
+		return p.U("/") + "index.md"
+	}
+	return p.U(p.Path) + ".md"
+}
+
+func (p page) Of(k string) []entry {
+	var out []entry
+	for _, e := range p.Dir.Entries {
+		if e.Kind == k {
+			out = append(out, e)
+		}
+	}
+	return out
+}
+
+func (p page) Pick() *entry {
+	for i := range p.Dir.Entries {
+		if p.Dir.Entries[i].Pick {
+			return &p.Dir.Entries[i]
+		}
+	}
+	return nil
+}
+
+func (p page) Name(e entry) string {
+	if p.RO() && e.NameRO != "" {
+		return e.NameRO
+	}
+	return e.Name
+}
+
+func (p page) WhereIs(e entry) string {
+	if p.RO() && e.WhereRO != "" {
+		return e.WhereRO
+	}
+	return e.Where
+}
+
+// LD is the page as a search engine wants it: the thing itself, where it sits and whose it is.
+func (p page) LD() (template.JS, error) {
+	person := map[string]any{"@type": "Person", "@id": siteURL + "/#vlad", "name": "Vlad Cealicu", "url": "https://github.com/vcealicu",
+		"sameAs": []string{"https://github.com/vcealicu", "https://www.linkedin.com/in/vcealicu/"}}
+	web := map[string]any{"@type": "WebSite", "@id": siteURL + "/#site", "name": "craiova.dev", "url": siteURL + "/", "inLanguage": []string{"en", "ro"},
+		"description": "The developer and AI directory for Craiova, Romania.", "publisher": map[string]any{"@id": siteURL + "/#vlad"}, "image": siteURL + "/img/icon-512.png",
+		"about": map[string]any{"@type": "City", "name": "Craiova", "sameAs": "https://en.wikipedia.org/wiki/Craiova"}}
+	graph := []any{web, person}
+	if p.Path != "/" && !p.NoIndex {
+		thing := map[string]any{"name": p.Title, "description": p.Description, "url": p.Self(), "image": p.OG(), "inLanguage": p.Lang,
+			"isPartOf": map[string]any{"@id": siteURL + "/#site"}, "author": map[string]any{"@id": siteURL + "/#vlad"}}
+		for k, v := range p.JSONLD {
+			thing[k] = v
+		}
+		crumb := func(i int, name, url string) map[string]any {
+			return map[string]any{"@type": "ListItem", "position": i, "name": name, "item": url}
+		}
+		crumbs := []any{crumb(1, "craiova.dev", siteURL+p.U("/"))}
+		if parent, _, ok := strings.Cut(strings.TrimPrefix(p.Path, "/"), "/"); ok {
+			crumbs = append(crumbs, crumb(2, map[string]string{"skills": p.L("Skills", "Skill-uri"), "cookbooks": p.L("Cookbooks", "Rețete"), "games": p.L("Games", "Jocuri")}[parent], siteURL+p.U("/"+parent)))
+		}
+		crumbs = append(crumbs, crumb(len(crumbs)+1, p.Title, p.Self()))
+		graph = append(graph, thing, map[string]any{"@type": "BreadcrumbList", "itemListElement": crumbs})
+	}
+	b, err := json.Marshal(map[string]any{"@context": "https://schema.org", "@graph": graph})
+	return template.JS(b), err
+}
+
+func (p page) DocURL() string { return "/" + p.DocKind + "/" + p.Doc.Slug }
+func (p page) Source() string {
+	if p.DocKind == "skills" {
+		return repoURL + "/blob/main/skills/" + p.Doc.Slug + "/SKILL.md"
+	}
+	return repoURL + "/blob/main/cookbooks/" + p.Doc.Slug + ".md"
+}
+
+func readDoc(path, slug string) (doc, error) {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return doc{}, err
+	}
+	d := doc{Slug: slug, Raw: string(b), Title: slug}
+	head, body, ok := strings.Cut(strings.TrimPrefix(d.Raw, "---\n"), "\n---\n")
+	if !strings.HasPrefix(d.Raw, "---\n") || !ok {
+		return doc{}, fmt.Errorf("%s: no front matter", path)
+	}
+	for _, l := range strings.Split(head, "\n") {
+		k, v, _ := strings.Cut(l, ": ")
+		switch k {
+		case "title":
+			d.Title = v
+		case "description":
+			d.Description = v
+		case "needs":
+			d.Needs = v
+		case "updated":
+			d.Updated = v
+		case "name":
+			if v != slug {
+				return doc{}, fmt.Errorf("%s: name is %q, the folder is %q", path, v, slug)
+			}
+		}
+	}
+	if d.Description == "" {
+		return doc{}, fmt.Errorf("%s: no description", path)
+	}
+	d.Body = strings.TrimSpace(body) + "\n"
+	h, toc := render(d.Body)
+	d.HTML, d.TOC = template.HTML(h), toc
+	return d, nil
+}
+
+func load(root string) (*site, error) {
+	s := &site{Games: games}
+	dirs, err := filepath.Glob(filepath.Join(root, "skills", "*", "SKILL.md"))
+	if err != nil {
+		return nil, err
+	}
+	sort.Strings(dirs)
+	for _, p := range dirs {
+		d, err := readDoc(p, filepath.Base(filepath.Dir(p)))
+		if err != nil {
+			return nil, err
+		}
+		s.Skills = append(s.Skills, d)
+	}
+	files, err := filepath.Glob(filepath.Join(root, "cookbooks", "*.md"))
+	if err != nil {
+		return nil, err
+	}
+	sort.Strings(files)
+	for _, p := range files {
+		d, err := readDoc(p, strings.TrimSuffix(filepath.Base(p), ".md"))
+		if err != nil {
+			return nil, err
+		}
+		s.Cookbooks = append(s.Cookbooks, d)
+	}
+	b, err := os.ReadFile(filepath.Join(root, "directory", "directory.json"))
+	if err != nil {
+		return nil, err
+	}
+	dec := json.NewDecoder(bytes.NewReader(b))
+	dec.DisallowUnknownFields() // a typo in a pull request should fail here and not on the page
+	if err := dec.Decode(&s.Dir); err != nil {
+		return nil, fmt.Errorf("directory.json: %w", err)
+	}
+	if err := s.Dir.check(); err != nil {
+		return nil, fmt.Errorf("directory.json: %w", err)
+	}
+	s.AssetV, err = assetHash(filepath.Join(root, "public"))
+	return s, err
+}
+
+func (d directory) check() error {
+	kinds, ids := map[string]bool{}, map[string]bool{}
+	for _, k := range d.Kinds {
+		kinds[k.ID] = true
+	}
+	for _, e := range d.Entries {
+		switch {
+		case e.ID == "" || ids[e.ID]:
+			return fmt.Errorf("%q: the id is missing or used twice", e.Name)
+		case !kinds[e.Kind]:
+			return fmt.Errorf("%s: no such kind %q", e.ID, e.Kind)
+		case e.Name == "" || e.EN == "" || e.RO == "":
+			return fmt.Errorf("%s: name, en and ro are all needed", e.ID)
+		case !strings.HasPrefix(e.URL, "https://") && !strings.HasPrefix(e.URL, "http://"):
+			return fmt.Errorf("%s: url has to start with https://", e.ID)
+		case len(e.Checked) != 10:
+			return fmt.Errorf("%s: checked is a date like 2026-12-26", e.ID)
+		}
+		ids[e.ID] = true
+	}
+	return nil
+}
+
+func assetHash(public string) (string, error) {
+	h := sha256.New()
+	for _, dir := range []string{"css", "js", "fonts", "img"} {
+		err := filepath.WalkDir(filepath.Join(public, dir), func(p string, e fs.DirEntry, err error) error {
+			if err != nil || e.IsDir() {
+				return err
+			}
+			b, err := os.ReadFile(p)
+			h.Write([]byte(p[len(public):]))
+			h.Write(b)
+			return err
+		})
+		if err != nil {
+			return "", err
+		}
+	}
+	return hex.EncodeToString(h.Sum(nil))[:10], nil
+}
+
+type writer struct {
+	public  string
+	tmpl    *template.Template
+	written int
+	urls    []page
+}
+
+func (w *writer) file(rel, content string) error {
+	p := filepath.Join(w.public, filepath.FromSlash(rel))
+	if old, err := os.ReadFile(p); err == nil && string(old) == content {
+		return nil
+	}
+	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+		return err
+	}
+	w.written++
+	return os.WriteFile(p, []byte(content), 0o644)
+}
+
+func (w *writer) page(name string, p page, twin func(page) string) error {
+	langs := []string{"en", "ro"}
+	if p.OnlyEN {
+		langs = langs[:1]
+	}
+	en, ro := p, p
+	en.Title, ro.Title = split(p.Title)
+	en.Description, ro.Description = split(p.Description)
+	for i, q := range []page{en, ro}[:len(langs)] {
+		q.Lang = langs[i]
+		var b bytes.Buffer
+		if err := w.tmpl.ExecuteTemplate(&b, name, q); err != nil {
+			return fmt.Errorf("%s %s: %w", name, q.Path, err)
+		}
+		rel := strings.TrimPrefix(q.U(q.Path), "/")
+		if rel == "" || strings.HasSuffix(rel, "/") {
+			rel += "index"
+		}
+		if err := w.file(rel+".html", b.String()); err != nil {
+			return err
+		}
+		if twin != nil {
+			if err := w.file(rel+".md", twin(q)); err != nil {
+				return err
+			}
+		}
+		if !q.NoIndex {
+			w.urls = append(w.urls, q)
+		}
+	}
+	return nil
+}
+
+// "english || romanian" keeps the two together where they're written.
+func split(s string) (string, string) {
+	en, ro, ok := strings.Cut(s, " || ")
+	if !ok {
+		return s, s
+	}
+	return en, ro
+}
+
+// build writes the pages into out, which is root/public except in the test that checks they're current.
+func build(root, out string) (int, error) {
+	s, err := load(root)
+	if err != nil {
+		return 0, err
+	}
+	tmpl, err := template.ParseGlob(filepath.Join(root, "deploy", "site", "*.tmpl"))
+	if err != nil {
+		return 0, err
+	}
+	w := &writer{public: out, tmpl: tmpl}
+	ld := func(kind string) map[string]any { return map[string]any{"@type": kind} }
+
+	home := page{site: s, Path: "/", BodyClass: "home", Script: "home",
+		Title:       "craiova.dev, the developer and AI directory for Craiova || craiova.dev, directorul de programatori și AI din Craiova",
+		Description: "Software companies, events, coworking and the best coffee in Craiova, Romania, plus open source skills for AI agents, cookbooks and eight games. || Firme de software, evenimente, coworking și cea mai bună cafea din Craiova, plus skill-uri open source pentru agenți AI, rețete și opt jocuri."}
+	if err := w.page("home", home, twinHome); err != nil {
+		return 0, err
+	}
+
+	list := page{site: s, Path: "/skills", Title: "Skills for your AI agent || Skill-uri pentru agentul tău AI",
+		Description: "Markdown files that tell an AI agent how to do a job. Copy one and it works. || Fișiere Markdown care îi spun unui agent AI cum să facă o treabă. Copiezi unul și merge."}
+	list.JSONLD = ld("CollectionPage")
+	if err := w.page("skills", list, twinSkills); err != nil {
+		return 0, err
+	}
+	list.Path, list.Title = "/cookbooks", "Cookbooks || Rețete"
+	list.Description = "Setups with every command in them, from deploying without sudo to running local models. || Instalări cu toate comenzile, de la deploy fără sudo până la modele locale."
+	list.JSONLD = ld("CollectionPage")
+	if err := w.page("cookbooks", list, twinCookbooks); err != nil {
+		return 0, err
+	}
+
+	for _, group := range []struct {
+		kind string
+		docs []doc
+	}{{"skills", s.Skills}, {"cookbooks", s.Cookbooks}} {
+		for i := range group.docs {
+			d := &group.docs[i]
+			p := page{site: s, Path: "/" + group.kind + "/" + d.Slug, Title: d.Title, Description: d.Description, OnlyEN: true, Doc: d, DocKind: group.kind}
+			j := ld("TechArticle")
+			j["headline"] = d.Title
+			j["license"] = "https://opensource.org/license/mit"
+			if d.Updated != "" {
+				j["dateModified"] = d.Updated
+			}
+			p.JSONLD = j
+			if err := w.page("doc", p, func(page) string { return d.Raw }); err != nil {
+				return 0, err
+			}
+			if group.kind == "skills" { // the path an installer expects
+				if err := w.file("skills/"+d.Slug+"/SKILL.md", d.Raw); err != nil {
+					return 0, err
+				}
+			}
+		}
+	}
+
+	dir := page{site: s, Path: "/directory", Title: "Who builds software in Craiova || Cine face software în Craiova",
+		Description: "IT companies, the computing faculty, hackathons, coworking and cafés for laptops in Craiova, each with a source and the date it was checked. || Firme IT, facultatea de calculatoare, hackathoane, coworking și cafenele cu laptop în Craiova, fiecare cu sursă și data verificării.", Script: "directory"}
+	var items []any
+	for i, e := range s.Dir.Entries {
+		thing := map[string]any{"@type": map[string]string{"learn": "EducationalOrganization", "work": "Organization", "place": "LocalBusiness", "compute": "Organization", "made": "CreativeWork"}[e.Kind], "name": e.Name, "url": e.URL, "description": e.EN}
+		if e.Kind == "meet" {
+			thing["@type"] = "EventSeries"
+		}
+		if e.ID == "harvest" {
+			thing["@type"] = "CafeOrCoffeeShop"
+		}
+		if e.Where != "" && (e.Kind == "work" || e.Kind == "place" || e.Kind == "learn") {
+			thing["address"] = map[string]any{"@type": "PostalAddress", "streetAddress": e.Where, "addressLocality": "Craiova", "addressCountry": "RO"}
+		}
+		items = append(items, map[string]any{"@type": "ListItem", "position": i + 1, "item": thing})
+	}
+	j := ld("ItemList")
+	j["itemListElement"] = items
+	dir.JSONLD = j
+	if err := w.page("directory", dir, twinDirectory); err != nil {
+		return 0, err
+	}
+
+	hall := page{site: s, Path: "/games", Title: "Sala de net, eight browser games and a chat || Sala de net, opt jocuri în browser și un chat",
+		Description: "An internet café from Craiova in 1999, with eight arcade games, leaderboards and the #craiova chat channel. Free, no account. || O sală de net din Craiova anului 1999, cu opt jocuri arcade, clasamente și canalul #craiova. Gratis și fără cont.", Script: "games", BodyClass: "arcade"}
+	hall.JSONLD = ld("CollectionPage")
+	if err := w.page("games", hall, twinGames); err != nil {
+		return 0, err
+	}
+	for i := range s.Games {
+		g := &s.Games[i]
+		p := page{site: s, Path: "/games/" + g.ID, Title: g.EN + " || " + g.RO, Description: g.BlurbEN + " || " + g.BlurbRO,
+			Game: g, Script: "arcade", BodyClass: "arcade playing"}
+		p.JSONLD = map[string]any{"@type": []string{"VideoGame", "WebApplication"}, "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any",
+			"offers": map[string]any{"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
+		if err := w.page("game", p, nil); err != nil {
+			return 0, err
+		}
+	}
+
+	talk := page{site: s, Path: "/chat", Title: "#craiova, the chat for Craiova developers || #craiova, chatul programatorilor din Craiova", Script: "chat", BodyClass: "arcade",
+		Description: "One public channel that looks like 1999, for people who write code in Craiova or miss it. Pick a nick and say hello, there's no account. || Un canal public ca în 1999, pentru cine scrie cod în Craiova sau îi e dor de ea. Alegi un nick și saluți, fără cont."}
+	talk.JSONLD = ld("WebPage")
+	if err := w.page("chat", talk, nil); err != nil {
+		return 0, err
+	}
+	send := page{site: s, Path: "/contribute", Title: "Contribute with your agent || Contribuie cu agentul tău", Script: "contribute",
+		Description: "Send a skill, a cookbook or a place in Craiova to craiova.dev. Your agent can write it up and submit it, and a person reviews it. || Trimite un skill, o rețetă sau un loc din Craiova pe craiova.dev. Agentul tău le poate scrie și trimite, iar un om le verifică."}
+	send.JSONLD = ld("WebPage")
+	if err := w.page("contribute", send, twinContribute); err != nil {
+		return 0, err
+	}
+
+	loom := page{site: s, Path: "/loom", Title: "The loom || Războiul de țesut", Script: "loom",
+		Description: "Type a name and get an Oltenian carpet nobody else has. || Scrie un nume și primești o scoarță oltenească pe care n-o mai are nimeni."}
+	loom.JSONLD = ld("WebApplication")
+	if err := w.page("loom", loom, nil); err != nil {
+		return 0, err
+	}
+	olt := page{site: s, Path: "/oltean", Title: "Commit like an Oltean || Commit ca-n Oltenia", Script: "oltean",
+		Description: "Turns \"am reparat bug-ul\" into \"reparai bug-ul\", with a Git hook that does it for you. || Face din „am reparat bug-ul” „reparai bug-ul”, cu un hook de Git care o face singur."}
+	olt.JSONLD = ld("WebApplication")
+	if err := w.page("oltean", olt, nil); err != nil {
+		return 0, err
+	}
+	lost := page{site: s, Path: "/error/404", Title: "Nothing here", Description: "This page doesn't exist.", OnlyEN: true, NoIndex: true, BodyClass: "lost", Script: "lost"}
+	lost.JSONLD = ld("WebPage")
+	if err := w.page("lost", lost, nil); err != nil {
+		return 0, err
+	}
+
+	for rel, content := range map[string]string{
+		"llms.txt":    llms(s),
+		"robots.txt":  "User-agent: *\nAllow: /\n\nSitemap: " + siteURL + "/sitemap.xml\n",
+		"sitemap.xml": sitemap(s, w.urls),
+		"index.json":  index(s),
+		"term.txt":    terminal(s, root),
+	} {
+		if err := w.file(rel, content); err != nil {
+			return 0, err
+		}
+	}
+	raw, err := json.MarshalIndent(s.Dir, "", "  ")
+	if err != nil {
+		return 0, err
+	}
+	return w.written, w.file("directory.json", string(raw)+"\n")
+}
+
+func main() {
+	log.SetFlags(0)
+	root := flag.String("root", "..", "the repository")
+	flag.Parse()
+	n, err := build(*root, filepath.Join(*root, "public"))
+	if err != nil {
+		log.Fatal("build-pages: ", err)
+	}
+	fmt.Printf("  [⚙] pages built, %d files changed\n", n)
+}

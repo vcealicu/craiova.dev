@@ -1,0 +1,14 @@
+{
+  "name": "craiova.dev",
+  "short_name": "craiova.dev",
+  "description": "The developer and AI directory for Craiova, Romania.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#141a4a",
+  "theme_color": "#141a4a",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/img/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

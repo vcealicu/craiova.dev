@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An MCP server in standard library Go | craiova.dev</title>
+<meta name="author" content="Vlad Cealicu">
+<meta name="description" content="Streamable HTTP, stateless, no SDK. Under 150 lines, one tool included.">
+<link rel="canonical" href="https://www.craiova.dev/cookbooks/mcp-server-stdlib-go">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="craiova.dev">
+<meta property="og:title" content="An MCP server in standard library Go">
+<meta property="og:description" content="Streamable HTTP, stateless, no SDK. Under 150 lines, one tool included.">
+<meta property="og:url" content="https://www.craiova.dev/cookbooks/mcp-server-stdlib-go">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://www.craiova.dev/img/og/cookbooks-mcp-server-stdlib-go.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The page&#39;s title beside a piece of Oltenian weaving">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="An MCP server in standard library Go">
+<meta name="twitter:description" content="Streamable HTTP, stateless, no SDK. Under 150 lines, one tool included.">
+<meta name="twitter:image" content="https://www.craiova.dev/img/og/cookbooks-mcp-server-stdlib-go.png">
+<meta property="article:modified_time" content="2026-12-26">
+<meta name="theme-color" content="#141a4a">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="text/markdown" href="/cookbooks/mcp-server-stdlib-go.md">
+
+<link rel="preload" href="/v/5e6246961b/fonts/handjet-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/v/5e6246961b/css/site.css">
+<script type="module" src="/v/5e6246961b/js/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.craiova.dev/#site","@type":"WebSite","about":{"@type":"City","name":"Craiova","sameAs":"https://en.wikipedia.org/wiki/Craiova"},"description":"The developer and AI directory for Craiova, Romania.","image":"https://www.craiova.dev/img/icon-512.png","inLanguage":["en","ro"],"name":"craiova.dev","publisher":{"@id":"https://www.craiova.dev/#vlad"},"url":"https://www.craiova.dev/"},{"@id":"https://www.craiova.dev/#vlad","@type":"Person","name":"Vlad Cealicu","sameAs":["https://github.com/vcealicu","https://www.linkedin.com/in/vcealicu/"],"url":"https://github.com/vcealicu"},{"@type":"TechArticle","author":{"@id":"https://www.craiova.dev/#vlad"},"dateModified":"2026-12-26","description":"Streamable HTTP, stateless, no SDK. Under 150 lines, one tool included.","headline":"An MCP server in standard library Go","image":"https://www.craiova.dev/img/og/cookbooks-mcp-server-stdlib-go.png","inLanguage":"en","isPartOf":{"@id":"https://www.craiova.dev/#site"},"license":"https://opensource.org/license/mit","name":"An MCP server in standard library Go","url":"https://www.craiova.dev/cookbooks/mcp-server-stdlib-go"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.craiova.dev/","name":"craiova.dev","position":1},{"@type":"ListItem","item":"https://www.craiova.dev/cookbooks","name":"Cookbooks","position":2},{"@type":"ListItem","item":"https://www.craiova.dev/cookbooks/mcp-server-stdlib-go","name":"An MCP server in standard library Go","position":3}]}]}</script>
+</head>
+<body class="" data-v="5e6246961b">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+  <a class="mark" href="/"><img src="/v/5e6246961b/img/logo.svg" width="186" height="30" alt="craiova.dev"></a>
+  <nav aria-label="Main">
+    <a href="/skills">Skills</a>
+    <a href="/cookbooks" aria-current="page">Cookbooks</a>
+    <a href="/directory">Directory</a>
+    <a href="/games">Games</a>
+    <a href="/chat">#craiova</a>
+  </nav>
+  <div class="tools">
+    
+    <button class="shell-open" type="button" hidden title="Open the shell (~)">~$</button>
+  </div>
+</header>
+
+<main id="main" class="bg-paper">
+  <article class="wrap doc">
+    <header>
+      <canvas class="glyph" data-seed="mcp-server-stdlib-go" width="15" height="15" aria-hidden="true"></canvas>
+      <div><p class="up"><a href="/cookbooks">Cookbooks</a></p>
+      <h1>An MCP server in standard library Go</h1></div>
+      <p class="desc">Streamable HTTP, stateless, no SDK. Under 150 lines, one tool included.</p>
+      
+      <dl><div><dt>You need</dt><dd>Go 1.22 or later</dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-26">2026-12-26</time></dd></div></dl>
+    </header>
+    <aside class="toc"><nav aria-label="On this page"><ul><li><a href="#the-server">The server</a></li><li><a href="#talk-to-it">Talk to it</a></li><li><a href="#things-that-matter-more-than-the-code">Things that matter more than the code</a></li></ul>
+      <p><a href="/cookbooks/mcp-server-stdlib-go.md">Markdown</a> <a href="https://github.com/vcealicu/craiova.dev/blob/main/cookbooks/mcp-server-stdlib-go.md">GitHub</a></p></nav></aside>
+    <div class="prose">
+<p>An MCP server that only answers tool calls is JSON-RPC over POST. You need <code>initialize</code>, <code>tools/list</code>, <code>tools/call</code>, <code>ping</code>, and a 202 for notifications. There&#39;s no session to keep, so it scales like any other handler. The one on this site is the same idea with more tools, at <code>https://www.craiova.dev/mcp</code>.</p>
+<h2 id="the-server">The server</h2>
+<div class="code" data-lang="go"><pre tabindex="0"><code><span class="k">package</span> main
+
+<span class="k">import</span> (
+	<span class="s">&#34;encoding/json&#34;</span>
+	<span class="s">&#34;io&#34;</span>
+	<span class="s">&#34;log&#34;</span>
+	<span class="s">&#34;net/http&#34;</span>
+	<span class="s">&#34;slices&#34;</span>
+	<span class="s">&#34;strings&#34;</span>
+	<span class="s">&#34;time&#34;</span>
+)
+
+<span class="c">// Newest first. A client asking for one of these gets it back, anyone else gets the newest.</span>
+<span class="k">var</span> protocols = []<span class="k">string</span>{<span class="s">&#34;2025-11-25&#34;</span>, <span class="s">&#34;2025-06-18&#34;</span>, <span class="s">&#34;2025-03-26&#34;</span>}
+
+<span class="k">type</span> request <span class="k">struct</span> {
+	JSONRPC <span class="k">string</span>          <span class="s">`json:&#34;jsonrpc&#34;`</span>
+	ID      json.RawMessage <span class="s">`json:&#34;id&#34;`</span>
+	Method  <span class="k">string</span>          <span class="s">`json:&#34;method&#34;`</span>
+	Params  json.RawMessage <span class="s">`json:&#34;params&#34;`</span>
+}
+
+<span class="k">type</span> rpcError <span class="k">struct</span> {
+	Code    <span class="k">int</span>    <span class="s">`json:&#34;code&#34;`</span>
+	Message <span class="k">string</span> <span class="s">`json:&#34;message&#34;`</span>
+}
+
+<span class="k">type</span> response <span class="k">struct</span> {
+	JSONRPC <span class="k">string</span>          <span class="s">`json:&#34;jsonrpc&#34;`</span>
+	ID      json.RawMessage <span class="s">`json:&#34;id&#34;`</span>
+	Result  <span class="k">any</span>             <span class="s">`json:&#34;result,omitempty&#34;`</span>
+	Error   *rpcError       <span class="s">`json:&#34;error,omitempty&#34;`</span>
+}
+
+<span class="k">var</span> tools = []<span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{{
+	<span class="s">&#34;name&#34;</span>:        <span class="s">&#34;craiova_time&#34;</span>,
+	<span class="s">&#34;title&#34;</span>:       <span class="s">&#34;Time in Craiova&#34;</span>,
+	<span class="s">&#34;description&#34;</span>: <span class="s">&#34;The current local time in Craiova, Romania. Takes no arguments.&#34;</span>,
+	<span class="s">&#34;inputSchema&#34;</span>: <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{<span class="s">&#34;type&#34;</span>: <span class="s">&#34;object&#34;</span>, <span class="s">&#34;properties&#34;</span>: <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{}, <span class="s">&#34;additionalProperties&#34;</span>: <span class="k">false</span>},
+	<span class="s">&#34;annotations&#34;</span>: <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{<span class="s">&#34;readOnlyHint&#34;</span>: <span class="k">true</span>, <span class="s">&#34;openWorldHint&#34;</span>: <span class="k">false</span>},
+}}
+
+<span class="k">func</span> <span class="f">text</span>(s <span class="k">string</span>, isError <span class="k">bool</span>) <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span> {
+	<span class="k">return</span> <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{
+		<span class="s">&#34;content&#34;</span>: []<span class="k">any</span>{<span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{<span class="s">&#34;type&#34;</span>: <span class="s">&#34;text&#34;</span>, <span class="s">&#34;text&#34;</span>: s}},
+		<span class="s">&#34;isError&#34;</span>: isError,
+	}
+}
+
+<span class="k">func</span> <span class="f">call</span>(name <span class="k">string</span>) (<span class="k">any</span>, *rpcError) {
+	<span class="k">if</span> name != <span class="s">&#34;craiova_time&#34;</span> {
+		<span class="k">return</span> <span class="k">nil</span>, &amp;rpcError{-<span class="n">32602</span>, <span class="s">&#34;unknown tool &#34;</span> + name}
+	}
+	loc, err := time.<span class="f">LoadLocation</span>(<span class="s">&#34;Europe/Bucharest&#34;</span>)
+	<span class="k">if</span> err != <span class="k">nil</span> {
+		<span class="c">// The tool ran and failed, so it&#39;s a result the model can read, not a protocol error.</span>
+		<span class="k">return</span> <span class="f">text</span>(<span class="s">&#34;no time zone data on this server&#34;</span>, <span class="k">true</span>), <span class="k">nil</span>
+	}
+	<span class="k">return</span> <span class="f">text</span>(time.<span class="f">Now</span>().<span class="f">In</span>(loc).<span class="f">Format</span>(<span class="s">&#34;Monday 15:04&#34;</span>), <span class="k">false</span>), <span class="k">nil</span>
+}
+
+<span class="k">func</span> <span class="f">dispatch</span>(req request) (<span class="k">any</span>, *rpcError) {
+	<span class="k">switch</span> req.Method {
+	<span class="k">case</span> <span class="s">&#34;initialize&#34;</span>:
+		<span class="k">var</span> p <span class="k">struct</span> {
+			ProtocolVersion <span class="k">string</span> <span class="s">`json:&#34;protocolVersion&#34;`</span>
+		}
+		_ = json.<span class="f">Unmarshal</span>(req.Params, &amp;p)
+		<span class="k">if</span> !slices.<span class="f">Contains</span>(protocols, p.ProtocolVersion) {
+			p.ProtocolVersion = protocols[<span class="n">0</span>]
+		}
+		<span class="k">return</span> <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{
+			<span class="s">&#34;protocolVersion&#34;</span>: p.ProtocolVersion,
+			<span class="s">&#34;capabilities&#34;</span>:    <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{<span class="s">&#34;tools&#34;</span>: <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{}},
+			<span class="s">&#34;serverInfo&#34;</span>:      <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{<span class="s">&#34;name&#34;</span>: <span class="s">&#34;craiova-time&#34;</span>, <span class="s">&#34;version&#34;</span>: <span class="s">&#34;1.0.0&#34;</span>},
+		}, <span class="k">nil</span>
+	<span class="k">case</span> <span class="s">&#34;ping&#34;</span>:
+		<span class="k">return</span> <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{}, <span class="k">nil</span>
+	<span class="k">case</span> <span class="s">&#34;tools/list&#34;</span>:
+		<span class="k">return</span> <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{<span class="s">&#34;tools&#34;</span>: tools}, <span class="k">nil</span>
+	<span class="k">case</span> <span class="s">&#34;tools/call&#34;</span>:
+		<span class="k">var</span> p <span class="k">struct</span> {
+			Name <span class="k">string</span> <span class="s">`json:&#34;name&#34;`</span>
+		}
+		<span class="k">if</span> err := json.<span class="f">Unmarshal</span>(req.Params, &amp;p); err != <span class="k">nil</span> {
+			<span class="k">return</span> <span class="k">nil</span>, &amp;rpcError{-<span class="n">32602</span>, <span class="s">&#34;tools/call needs a name&#34;</span>}
+		}
+		<span class="k">return</span> <span class="f">call</span>(p.Name)
+	}
+	<span class="k">return</span> <span class="k">nil</span>, &amp;rpcError{-<span class="n">32601</span>, <span class="s">&#34;method not found: &#34;</span> + req.Method}
+}
+
+<span class="k">func</span> <span class="f">mcp</span>(w http.ResponseWriter, r *http.Request) {
+	<span class="k">if</span> !strings.<span class="f">HasPrefix</span>(r.Header.<span class="f">Get</span>(<span class="s">&#34;Content-Type&#34;</span>), <span class="s">&#34;application/json&#34;</span>) {
+		http.<span class="f">Error</span>(w, <span class="s">&#34;send application/json&#34;</span>, http.StatusUnsupportedMediaType)
+		<span class="k">return</span>
+	}
+	body, err := io.<span class="f">ReadAll</span>(http.<span class="f">MaxBytesReader</span>(w, r.Body, <span class="n">64</span>&lt;&lt;<span class="n">10</span>))
+	<span class="k">if</span> err != <span class="k">nil</span> {
+		http.<span class="f">Error</span>(w, <span class="s">&#34;64 KB at most&#34;</span>, http.StatusRequestEntityTooLarge)
+		<span class="k">return</span>
+	}
+	<span class="k">var</span> req request
+	resp := response{JSONRPC: <span class="s">&#34;2.0&#34;</span>, ID: json.<span class="f">RawMessage</span>(<span class="s">&#34;null&#34;</span>)}
+	status := http.StatusOK
+	<span class="k">if</span> err := json.<span class="f">Unmarshal</span>(body, &amp;req); err != <span class="k">nil</span> {
+		status, resp.Error = http.StatusBadRequest, &amp;rpcError{-<span class="n">32700</span>, <span class="s">&#34;parse error&#34;</span>}
+	} <span class="k">else</span> <span class="k">if</span> <span class="f">len</span>(req.ID) == <span class="n">0</span> { <span class="c">// a notification gets no answer</span>
+		w.<span class="f">WriteHeader</span>(http.StatusAccepted)
+		<span class="k">return</span>
+	} <span class="k">else</span> {
+		resp.ID = req.ID
+		resp.Result, resp.Error = <span class="f">dispatch</span>(req)
+	}
+	w.<span class="f">Header</span>().<span class="f">Set</span>(<span class="s">&#34;Content-Type&#34;</span>, <span class="s">&#34;application/json&#34;</span>)
+	w.<span class="f">WriteHeader</span>(status)
+	_ = json.<span class="f">NewEncoder</span>(w).<span class="f">Encode</span>(resp)
+}
+
+<span class="k">func</span> <span class="f">main</span>() {
+	mux := http.<span class="f">NewServeMux</span>()
+	mux.<span class="f">HandleFunc</span>(<span class="s">&#34;POST /mcp&#34;</span>, mcp) <span class="c">// any other method gets a 405 from the mux</span>
+	srv := &amp;http.Server{Addr: <span class="s">&#34;127.0.0.1:48811&#34;</span>, Handler: mux, ReadHeaderTimeout: <span class="n">5</span> * time.Second}
+	log.<span class="f">Fatal</span>(srv.<span class="f">ListenAndServe</span>())
+}</code></pre></div>
+<h2 id="talk-to-it">Talk to it</h2>
+<div class="code" data-lang="sh"><pre tabindex="0"><code>curl -s http://<span class="n">127</span>.<span class="n">0</span>.<span class="n">0</span>.<span class="n">1</span>:<span class="n">48811</span>/mcp -H <span class="s">&#39;Content-Type: application/json&#39;</span> \
+  -d <span class="s">&#39;{&#34;jsonrpc&#34;:&#34;2.0&#34;,&#34;id&#34;:1,&#34;method&#34;:&#34;tools/call&#34;,&#34;params&#34;:{&#34;name&#34;:&#34;craiova_time&#34;}}&#39;</span></code></pre></div>
+<h2 id="things-that-matter-more-than-the-code">Things that matter more than the code</h2>
+<ul>
+<li><strong>The description is the interface.</strong> The model reads it and nothing else. Say what comes back, what it costs and what it won&#39;t do.</li>
+<li><strong>Set the annotations.</strong> <code>readOnlyHint</code> and <code>destructiveHint</code> decide whether a client asks its person first, and test harnesses skip a tool that doesn&#39;t say.</li>
+<li><strong>A failed tool is a result.</strong> Return <code>isError</code> with a sentence the model can act on. Protocol errors are for a broken request.</li>
+<li><strong>Validate arguments yourself.</strong> The schema is a hint to the model. Nobody checked it before it got to you.</li>
+<li><strong>Binding to localhost for a desktop client?</strong> Check the <code>Origin</code> header as well, because a web page can send requests to localhost.</li>
+<li><strong>Do you need one?</strong> If every tool is a GET with a stable URL, a good <code>/llms.txt</code> does the same job with nothing to install.</li>
+</ul>
+
+    </div>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Made by <a href="https://github.com/vcealicu">Vlad Cealicu</a>, MIT licence. The code, the skills and the directory are all in <a href="https://github.com/vcealicu/craiova.dev">one repository</a>.</p>
+    <p>Works from a terminal too. <code>curl craiova.dev</code></p>
+    <p class="also"><a href="/contribute">Contribute with your agent</a> <a href="/llms.txt">llms.txt</a> <a href="/directory.json">directory.json</a> <a href="/loom">The loom</a> <a href="/oltean">Commit like an Oltean</a></p>
+  </div>
+  <div class="fringe" aria-hidden="true"></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+{{define "home"}}{{template "head" .}}
+<main id="main">
+<section class="town" aria-label="{{.L "A woven map of Craiova" "O hartă țesută a Craiovei"}}">
+  <canvas class="cloth" tabindex="0" aria-label="{{.L "A walkable picture of Craiova. The links under it go to the same places." "O imagine a Craiovei prin care te poți plimba. Linkurile de dedesubt duc în aceleași locuri."}}"></canvas>
+  <div class="weave" aria-hidden="true"></div>
+  <div class="signs"></div>
+  <div class="hello">
+    <h1>craiova.dev</h1>
+    <p>{{.L "Skills, cookbooks and games for people who write code in Craiova, and a list of who else does." "Skill-uri, rețete și jocuri pentru cine scrie cod în Craiova, plus o listă cu cine mai scrie."}}</p>
+  </div>
+  <p class="hint"><span class="keys">{{.L "Walk with" "Mergi cu"}} <kbd>←</kbd> <kbd>→</kbd>, {{.L "go in with" "intră cu"}} <kbd>Enter</kbd></span><span class="touch">{{.L "Tap to walk there" "Atinge ca să mergi acolo"}}</span> <span class="leeks" hidden></span></p>
+</section>
+
+<section class="intro bg-night teeth-none">
+  <div class="wrap two">
+    <div>
+      <p class="lead">{{.L "I'm Vlad. I grew up here, I've lived in London since 2009, and I build things in Go." "Sunt Vlad. Am crescut aici, stau la Londra din 2009 și scriu Go."}}</p>
+      <p>{{.L "This is where I keep the instructions I give my agents, the setups I'd otherwise have to work out twice, and a list of what's going on with software in Craiova. Copy what's useful, fix what's wrong and add what's missing." "Aici țin instrucțiunile pe care le dau agenților mei, instalările pe care altfel le-aș lua de la capăt de fiecare dată și o listă cu ce se întâmplă în software prin Craiova. Copiază ce-ți folosește, repară ce e greșit și adaugă ce lipsește."}}</p>
+    </div>
+    <div class="prompt">
+      <p><span>$</span> <code>curl craiova.dev</code> <button class="copy" type="button" data-copy="curl craiova.dev">{{.L "Copy" "Copiază"}}</button></p>
+      <p><span>$</span> <code>git clone {{.Repo}}</code> <button class="copy" type="button" data-copy="git clone {{.Repo}}">{{.L "Copy" "Copiază"}}</button></p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-indigo">
+  <div class="wrap">
+    <div class="sect"><h2><a href="{{.U "/skills"}}">{{.L "Skills for your agent" "Skill-uri pentru agentul tău"}}</a></h2>
+    <p>{{.L "A skill is a Markdown file that tells an agent how you want a job done. These are the ones I'd miss." "Un skill e un fișier Markdown care îi spune agentului cum vrei să fie făcută o treabă. Astea sunt cele de care mi-ar fi dor. Textele sunt în engleză."}}</p></div>
+    {{template "skillrows" .}}
+  </div>
+</section>
+
+<section class="bg-wool">
+  <div class="wrap">
+    <div class="sect"><h2><a href="{{.U "/cookbooks"}}">{{.L "Cookbooks" "Rețete"}}</a></h2>
+    <p>{{.L "Longer, with every command written out. A test compiles the Go in them before they're published." "Mai lungi, cu toate comenzile scrise. Codul Go din ele e compilat de un test înainte de publicare. Tot în engleză."}}</p></div>
+    {{template "cookrows" .}}
+  </div>
+</section>
+
+<section class="bg-madder">
+  <div class="wrap">
+    <div class="sect"><h2><a href="{{.U "/games"}}">Sala de net</a></h2>
+    <p>{{.L "Eight games about this town and a chat channel that looks like 1999. No install and no account." "Opt jocuri despre orașul ăsta și un canal de chat ca în 1999. Fără instalare și fără cont."}}</p></div>
+    {{template "cabinets" .}}
+    <p class="more"><a class="btn" href="{{.U "/games"}}">{{.L "Four more in the back" "Încă patru în spate"}}</a> <a class="btn quiet" href="{{.U "/chat"}}">/join #craiova</a></p>
+  </div>
+</section>
+
+<section class="bg-leek">
+  <div class="wrap">
+    <div class="sect"><h2><a href="{{.U "/contribute"}}">{{.L "Contribute with your agent" "Contribuie cu agentul tău"}}</a></h2>
+    <p>{{.L "Your agent can write up what you've learned and send it in. Skills, cookbooks, your project, a place I missed. You say yes before it goes, and I read everything before it's published." "Agentul tău poate scrie ce-ai învățat și poate trimite singur. Skill-uri, rețete, proiectul tău, un loc pe care nu-l știu. Tu zici da înainte să plece, iar eu citesc tot înainte să apară."}}</p></div>
+    {{template "sendbox" .}}
+  </div>
+</section>
+
+<section class="bg-night">
+  <div class="wrap">
+    <div class="sect"><h2><a href="{{.U "/loom"}}">{{.L "Weave your name" "Țese-ți numele"}}</a></h2>
+    <p>{{.L "Oltenian carpets are drawn on a grid and woven a row at a time, so they've been pixel art for a few hundred years. The same words always make the same carpet." "Scoarțele oltenești se desenează pe pătrățele și se țes rând cu rând, deci sunt pixel art de câteva sute de ani. Aceleași cuvinte dau mereu aceeași scoarță."}}</p></div>
+    {{template "loombox" .}}
+  </div>
+</section>
+
+<section class="bg-mustard">
+  <div class="wrap">
+    <div class="sect"><h2><a href="{{.U "/oltean"}}">{{.L "Commit like an Oltean" "Commit ca-n Oltenia"}}</a></h2>
+    <p>{{.L "The rest of Romania says \"am reparat\". In Craiova, if you did it today, it's \"reparai\". That makes it the right tense for a commit, and it saves you three characters." "Restul țării zice „am reparat”. La Craiova, dacă o făcuși azi, e „reparai”. Deci e timpul corect pentru un commit și mai scapi și de trei caractere."}}</p></div>
+    {{template "olteanbox" .}}
+  </div>
+</section>
+
+<section class="bg-indigo">
+  <div class="wrap">
+    <div class="sect"><h2><a href="{{.U "/directory"}}">{{.L "Who's here" "Cine e pe aici"}}</a></h2>
+    <p>{{.L "Each one has a source and the date I checked it." "Fiecare are o sursă și data la care am verificat."}}</p></div>
+    {{template "pick" .}}
+    <div class="kinds">
+    {{range .Dir.Kinds}}{{$k := .}}<div><h3>{{$.L .EN .RO}}</h3><ul>{{range $.Of .ID}}<li><a href="{{$.U "/directory"}}#{{.ID}}">{{$.Name .}}</a></li>{{end}}</ul></div>
+    {{end}}</div>
+    <div class="gaps">
+      <h3>{{.L "What I couldn't find" "Ce n-am găsit"}}</h3>
+      <ul>{{range .Dir.Gaps}}<li>{{$.L .EN .RO}}</li>{{end}}</ul>
+      <p><a class="btn" href="{{.U "/contribute"}}">{{.L "Add something" "Adaugă ceva"}}</a></p>
+    </div>
+  </div>
+</section>
+</main>
+{{template "foot" .}}{{end}}
