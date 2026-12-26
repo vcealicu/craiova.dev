@@ -29,15 +29,17 @@ if (!calm) {
 }
 
 // The leaderboards need the server. Without it the page just doesn't have them.
-const box = document.querySelector('.boards');
-try {
-  const [scores, index] = await Promise.all([fetch('/api/scores').then((r) => (r.ok ? r.json() : Promise.reject())), fetch('/index.json').then((r) => r.json())]);
-  const row = box.querySelector('.boardrow');
-  for (const g of index.games) {
-    const d = document.createElement('div'), h = document.createElement('h3'), ol = document.createElement('ol'); h.textContent = L(g.en, g.ro); d.append(h, ol);
-    for (const s of scores[g.id] || []) { const li = document.createElement('li'); li.append(Object.assign(document.createElement('span'), { textContent: s.name }), Object.assign(document.createElement('span'), { textContent: s.score })); ol.append(li); }
-    if (!ol.children.length) { ol.remove(); d.append(Object.assign(document.createElement('p'), { className: 'note', textContent: L('Nobody yet. First place is free.', 'Încă nimeni. Locul întâi e liber.') })); }
-    row.append(d);
-  }
-  box.hidden = false;
-} catch { /* no server, no boards */ }
+const box = document.querySelector('.boards'), row = box.querySelector('.boardrow');
+async function boards() {
+  try {
+    const [scores, index] = await Promise.all([fetch('/api/scores').then((r) => (r.ok ? r.json() : Promise.reject())), fetch('/index.json').then((r) => r.json())]);
+    row.replaceChildren(...index.games.map((g) => {
+      const d = document.createElement('div'), h = document.createElement('h3'), ol = document.createElement('ol'); h.textContent = L(g.en, g.ro); d.append(h, ol);
+      for (const s of scores[g.id] || []) { const li = document.createElement('li'); li.append(Object.assign(document.createElement('span'), { textContent: s.name }), Object.assign(document.createElement('span'), { textContent: s.score })); ol.append(li); }
+      if (!ol.children.length) { ol.remove(); d.append(Object.assign(document.createElement('p'), { className: 'note', textContent: L('Nobody yet. First place is free.', 'Încă nimeni. Locul întâi e liber.') })); }
+      return d;
+    }));
+    box.hidden = false;
+  } catch { /* no server, no boards */ }
+}
+boards(); setInterval(() => { if (!document.hidden) boards(); }, 30000); document.addEventListener('visibilitychange', () => { if (!document.hidden) boards(); });

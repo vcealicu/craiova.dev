@@ -2,6 +2,8 @@ import { L } from '../site.js';
 import { toOltean } from '../oltean.js';
 import { width } from '../font.js';
 // Type the verb the way it's said here. The answers come from the same converter as the Git hook.
+// The page makes a button for this. m.big says whether it's on.
+export const switches = { big: [['Big text', 'Litere mari'], ['Normal text', 'Litere normale']] };
 export const size = (tall) => (tall ? [136, 170] : [208, 136]);
 const VERBS = 'reparat făcut șters adăugat mutat scris citit testat rulat rupt spart închis deschis găsit pierdut salvat trimis primit luat dat pus scos copiat lipit tăiat urcat coborât oprit pornit repornit uitat învățat băut mâncat dormit venit plecat zis întrebat terminat început schimbat ales tras'.split(' ');
 const WITH = { reparat: 'BUG-UL', 'făcut': 'DEPLOY', 'șters': 'CACHE-UL', 'adăugat': 'TESTE', mutat: 'CONFIG-UL', scris: 'DOCUMENTAȚIA', rupt: 'BUILD-UL', spart: 'MONOLITUL', 'închis': 'ISSUE-UL', deschis: 'UN PR', pierdut: 'PAROLA', salvat: 'BAZA DE DATE', dat: 'ROLLBACK', scos: 'UN FEATURE', 'băut': 'CAFEA LA HARVEST', 'mâncat': 'PRAZ', uitat: 'SĂ DAU COMMIT', dormit: 'DOUĂ ORE', plecat: 'DIN VIM', tras: 'CABLUL', terminat: 'SPRINTUL', copiat: 'DE PE NET', 'învățat': 'GO', oprit: 'SERVERUL' };
@@ -14,6 +16,13 @@ export function make(m) {
     const v = flat(input.value), hit = falling.filter((f) => flat(f.answer) === v).sort((a, b) => b.y - a.y)[0];
     if (hit) { falling.splice(falling.indexOf(hit), 1); done.push([hit.answer, hit.x, hit.y, 40]); m.add(); m.beep([620, 830]); input.value = ''; }
   };
+  // white on black, twice the size, only the verb, and nothing behind it
+  function large() {
+    const f = floor(), box = (s, x, y, back, ink) => { const w = width(s, 2) + 10, X = Math.max(1, Math.min(m.w - w - 1, x - 4)), Y = Math.round(y) - 8; m.rect(X, Y, w, 21, ink); m.rect(X + 1, Y + 1, w - 2, 19, back); m.text(s, X + 5, Y + 6, ink, 2); };
+    m.rect(0, 0, m.w, m.h, 'n'); m.rect(0, f, m.w, 2, 'y'); for (const t of falling) box(t.verb, t.x, t.y, '#000000', t.y > f * .66 ? 'w' : '#ffffff'); for (const [s, x, y] of done) box(s, x, y, 'l', '#000000');
+    for (let i = 0; i < 3; i++) m.rect(3 + i * 10, 3, 8, 8, i < lives ? 'y' : 'i');
+    if (lesson) { const y = m.h * .36 | 0, fits = (s) => [3, 2].find((k) => width(s, k) < m.w - 8) || 2; m.rect(0, y - 18, m.w, 52, '#ffffff'); m.rect(0, y - 17, m.w, 50, '#000000'); m.centre(lesson.q, y - 11, '#ffffff', 2); m.centre(lesson.a, y + 9, 'y', fits(lesson.a)); }
+  }
   return {
     typing: true,
     start() {
@@ -38,6 +47,7 @@ export function make(m) {
       if (gone) { falling.splice(falling.indexOf(gone), 1); lives--; lesson = { q: gone.verb, a: gone.answer, t: 170 }; m.beep([200, 150]); if (!lives) m.over(L(`The last one was "${gone.answer}".`, `Ultimul era „${gone.answer}”.`)); }
     },
     draw() {
+      if (m.big) return large();
       const f = floor(); m.rect(0, 0, m.w, m.h, 'm'); for (let x = 1; x < m.w; x += 3) m.rect(x, 0, 1, m.h, '#c4405a');
       // what's been typed so far is the cloth at the bottom
       for (let i = 0; i < Math.min(18, m.score); i++) for (let x = 0; x < m.w; x += 2) m.rect(x + (i % 2), f - 1 - i, 1, 1, 'yonlw'[((x >> 2) + i) % 5]);
