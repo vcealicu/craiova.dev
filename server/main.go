@@ -34,6 +34,7 @@ type server struct {
 	proxied bool
 	chat    *chat
 	joins   *limiter
+	regs    *limiter
 	subs    sync.Mutex // one submission is saved at a time
 	sends   *limiter
 	data    string
@@ -43,7 +44,7 @@ type server struct {
 func main() {
 	log.SetFlags(0) // journald has the time
 	addr := flag.String("addr", "127.0.0.1:48820", "listen address")
-	data := flag.String("data", "", "folder for scores.jsonl (a temporary one if empty)")
+	data := flag.String("data", "", "folder for the scores, nicks and submissions (a temporary one if empty)")
 	public := flag.String("content", "../public", "the built site, read for the MCP tools")
 	static := flag.String("static", "", "also serve this folder, for working on the site without nginx")
 	proxied := flag.Bool("proxied", false, "nginx is in front, so take the client address from X-Real-IP")
@@ -80,7 +81,7 @@ func run(addr, data, public, static string, proxied bool) error {
 	if err != nil {
 		return err
 	}
-	s := &server{chat: room, joins: newLimiter(12, 1000, 10*time.Minute), data: data, sends: newLimiter(6, 100, 24*time.Hour), quit: make(chan struct{}), board: b, content: c, build: buildID(), proxied: proxied, limit: newLimiter(20, 2000, time.Hour)}
+	s := &server{chat: room, joins: newLimiter(12, 1000, 10*time.Minute), regs: newLimiter(5, 200, 24*time.Hour), data: data, sends: newLimiter(6, 100, 24*time.Hour), quit: make(chan struct{}), board: b, content: c, build: buildID(), proxied: proxied, limit: newLimiter(20, 2000, time.Hour)}
 	srv := &http.Server{
 		Addr:              addr,
 		Handler:           s.routes(static),
@@ -113,7 +114,7 @@ func run(addr, data, public, static string, proxied bool) error {
 	close(s.quit)
 	quit, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	return errors.Join(srv.Shutdown(quit), b.close())
+	return errors.Join(srv.Shutdown(quit), b.close(), room.close())
 }
 
 func buildID() string {
@@ -151,6 +152,7 @@ func (s *server) routes(static string) http.Handler {
 	})
 	mux.HandleFunc("/mcp", s.mcp)
 	s.chatRoutes(mux)
+	s.nickRoutes(mux)
 	s.submitRoutes(mux)
 	if static != "" {
 		mux.Handle("/", devSite(static))

@@ -48,15 +48,18 @@ The service is a systemd user unit (`systemctl --user status craiova-dev`). Its 
 | File | What |
 | --- | --- |
 | `scores.jsonl` | The leaderboards, one line for each score that made the table |
+| `nicks.jsonl` | Registered nicks, one line for each change. A nick, a public key and two dates |
 | `submissions/` | What people sent in, one JSON file each |
 | `op.key` | The key that makes you an operator in the chat, made on first start |
 | `blocked.txt` | Optional. Words nobody may use in the chat, one on a line |
 
-Back up that folder. The chat isn't in it, because nothing said there is saved.
+Back up that folder. What people say in the chat isn't in it, because that's never saved.
 
 ## Look after it
 
-**The chat.** Join, then `/op` and the contents of `op.key`. After that you have `/kick NICK why`, `/ban NICK why` (24 hours, and it takes down what they wrote), `/topic TEXT` and `/clear`. It's a public room on the internet, so somebody has to look in on it.
+**The chat.** Join, then `/op` and the contents of `op.key`. After that you have `/kick NICK why`, `/ban NICK why` (24 hours, and it takes down what they wrote), `/topic TEXT`, `/drop NICK` (frees a registered nick) and `/clear`. A few nicks are reserved, `vlad` and `robert` among them. As an operator you can take one with `/nick vlad` and then `/register` it, and from then on only your key opens it. It's a public room on the internet, so somebody has to look in on it.
+
+**Registered nicks.** There are no passwords. The browser makes a P-256 key pair, the server keeps the public key in `nicks.jsonl`, and joining means signing a challenge that's good for two minutes. If somebody loses their key, `/drop` the nick and they can register it again. Do that only for people you know, because whoever registers next has it.
 
 **Submissions.** Nothing sent in shows up on the site by itself.
 

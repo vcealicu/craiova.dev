@@ -257,6 +257,11 @@ main.bg-room:has(.room) { padding-top: 0; }
 .irc .said { margin: 0; padding: 0 .6rem .3rem; min-height: 1.6em; color: var(--madder); } .irc abbr { text-decoration: underline dotted; text-underline-offset: .2em; }
 .onroom code { background: #2b2160 !important; } .onleek code { background: #17452f !important; } .onroom, .onleek { margin-top: 3rem; }
 
+/* a registered nick */
+.irc .yours { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; padding: 0 .4rem .4rem .6rem; font-size: .92rem; } .irc .yours[hidden], .irc form [hidden], .irc .yours [hidden] { display: none; }
+.irc .yours button, .irc .keyfile { background: #cfd2e0; border: 0; padding: .4em .9em; cursor: pointer; box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 #6b7194; font-weight: 600; } .irc .yours button:hover, .irc .keyfile:hover { background: var(--mustard); } .irc .yours button:active { box-shadow: inset 2px 2px 0 #6b7194; }
+.irc .enter .keyfile { position: relative; margin-left: auto; } .irc .enter .keyfile input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; } .irc .keyfile:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+
 /* contributing */
 .sendbox { background: var(--ink); color: var(--wool); padding: clamp(1.1rem, 3vw, 2rem); max-width: 60rem; } .sendbox p { margin: 0 0 .8rem; color: var(--ash); } .sendbox blockquote { margin: 0 0 1.4rem; font-variation-settings: 'MONO' 1; font-size: 1.02rem; line-height: 1.6; border-left: 6px solid var(--mustard); padding-left: 1.1rem; overflow-wrap: anywhere; }
 .copy-big.done { background: var(--sprout); }
@@ -266,4 +271,4 @@ main.bg-room:has(.room) { padding-top: 0; }
 .sendform input:not([type=radio]), .sendform textarea, .sendform select { font-weight: 400; background: #fff; border: 2px solid #8088b0; border-radius: 0; padding: .55em .7em; width: 100%; font-size: 1rem; color: var(--ink); } .sendform textarea[name=body] { font-variation-settings: 'MONO' 1; }
 .sendform p { margin: 1.4rem 0 0; } .answer ul { list-style: square; padding-left: 1.3em; } .answer li { margin: .3em 0; } .answer a { overflow-wrap: anywhere; } .answer p { font-weight: 700; margin-top: 1rem; }
 @media (min-width: 760px) { .ways { grid-template-columns: 1fr 1fr; } .sendform div[data-for] { grid-template-columns: 1fr 1fr; } .sendform .full { grid-column: 1 / -1; } }
-@media (max-width: 620px) { .crts { grid-template-columns: 1fr 1fr; gap: 2.2rem 1rem; } .crts p { display: none; } .crt { padding: 8px 8px 24px; } .crt::before { bottom: 9px; left: 9px; width: 34px; } .led { bottom: 9px; right: 11px; } .crts h2 { font-size: 1.35rem; } .ircbody { grid-template-columns: minmax(0, 1fr) 6.2rem; } .irc .enter label { flex: 1 1 100%; } .irc .enter input { width: 100%; } }
+@media (max-width: 620px) { .crts { grid-template-columns: 1fr 1fr; gap: 2.2rem 1rem; } .crts p { display: none; } .crt { padding: 8px 8px 24px; } .crt::before { bottom: 9px; left: 9px; width: 34px; } .led { bottom: 9px; right: 11px; } .crts h2 { font-size: 1.35rem; } .ircbody { grid-template-columns: minmax(0, 1fr) 6.2rem; } .irc .enter label:not(.keyfile) { flex: 1 1 100%; } .irc .enter input { width: 100%; } }

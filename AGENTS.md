@@ -24,6 +24,7 @@ and commit the generated files in `public/` with the change.
 - Writing follows `skills/write-like-a-person/SKILL.md`. No em dashes, and the tests check.
 - `server/oltean.go`, `public/js/oltean.js` and `public/hooks/prepare-commit-msg` have the same rules in three languages. Change all three and add a case to `server/testdata/oltean.json`.
 - Anything a stranger can grow (a map, a file, a queue) has a limit and a test for it.
+- The text a nick's key signs is written twice, `signedText` in `server/nicks.go` and `prove` in `public/js/nick.js`. A test runs the JavaScript against the Go.
 - The content security policy allows nothing inline. No `style=""`, no `<script>` with code in it.
 - A game is one file in `public/js/games/` that exports `size(tall)` and `make(machine)`. It needs an `auto()` so it can play itself in the café, an entry in `games` in `deploy/cmd/build-pages/main.go`, a poster in `public/js/posters.js` and a highest plausible score in `server/scores.go`.
 

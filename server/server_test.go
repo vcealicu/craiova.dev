@@ -33,9 +33,9 @@ func testServer(t *testing.T) (*server, *httptest.Server) {
 		t.Fatal(err)
 	}
 	s := &server{board: b, content: c, chat: room, data: dir, build: "test", quit: make(chan struct{}),
-		limit: newLimiter(5, 100, time.Hour), joins: newLimiter(100, 100, time.Hour), sends: newLimiter(3, 100, time.Hour)}
+		limit: newLimiter(5, 100, time.Hour), joins: newLimiter(100, 100, time.Hour), regs: newLimiter(100, 100, time.Hour), sends: newLimiter(3, 100, time.Hour)}
 	ts := httptest.NewServer(s.routes(public))
-	t.Cleanup(func() { close(s.quit); ts.Close(); b.close() })
+	t.Cleanup(func() { close(s.quit); ts.Close(); b.close(); room.close() })
 	return s, ts
 }
 
@@ -259,7 +259,7 @@ func TestChatFlood(t *testing.T) {
 
 func TestChatLetsGo(t *testing.T) {
 	s, _ := testServer(t)
-	if _, err := s.chat.join("gone", "", "10.0.0.1"); err != nil {
+	if _, err := s.chat.join("gone", "", "10.0.0.1", proof{}); err != nil {
 		t.Fatal(err)
 	}
 	s.chat.now = func() time.Time { return time.Now().Add(time.Minute) }
@@ -268,11 +268,11 @@ func TestChatLetsGo(t *testing.T) {
 		t.Error("somebody with no connection is still listed")
 	}
 	for i := 0; i < chatPerIP; i++ {
-		if _, err := s.chat.join("n"+strings.Repeat("a", i+1), "", "10.0.0.2"); err != nil {
+		if _, err := s.chat.join("n"+strings.Repeat("a", i+1), "", "10.0.0.2", proof{}); err != nil {
 			t.Fatal(err)
 		}
 	}
-	if _, err := s.chat.join("one_more", "", "10.0.0.2"); err != errMany {
+	if _, err := s.chat.join("one_more", "", "10.0.0.2", proof{}); err != errMany {
 		t.Errorf("a fifth person from one address got %v", err)
 	}
 }

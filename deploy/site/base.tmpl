@@ -146,8 +146,10 @@
     <label>Nick <input name="nick" maxlength="16" required autocomplete="off" spellcheck="false"></label>
     <label><abbr title="{{.L "Years of code, stack, Linux" "Ani de cod, stack, Linux"}}">A/S/L pls</abbr> <input name="asl" maxlength="40" autocomplete="off" placeholder="12 / Go / Debian"></label>
     <button type="submit">/join #craiova</button>
+    <label class="keyfile">{{.L "Load a key file" "Încarcă o cheie"}}<input type="file" accept=".json,application/json"></label>
   </form>
   <form class="line" hidden><label class="me" for="chat-line"></label><input id="chat-line" maxlength="300" autocomplete="off"><button type="submit">{{.L "Send" "Trimite"}}</button></form>
+  <div class="yours" hidden><span></span><button type="button">/register</button><button type="button">{{.L "Save the key file" "Salvează cheia"}}</button></div>
   <p class="said" role="status"></p>
 </div>
 <p class="note chatdown" hidden>{{.L "The chat isn't answering right now. Try again in a minute." "Chatul nu răspunde acum. Mai încearcă într-un minut."}}</p>{{end}}

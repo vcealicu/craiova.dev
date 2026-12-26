@@ -29,6 +29,10 @@ func devSite(root string) http.Handler {
 		if reVersioned.MatchString(p) {
 			p = "/" + reVersioned.ReplaceAllString(p, "")
 		}
+		if p == "/register" || p == "/ro/register" {
+			http.Redirect(w, r, strings.TrimSuffix(p, "register")+"chat#register", http.StatusFound)
+			return
+		}
 		if p == "/" && reTerminal.MatchString(r.UserAgent()) {
 			p = "/term.txt"
 		}
