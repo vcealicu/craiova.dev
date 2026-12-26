@@ -46,7 +46,7 @@ EOF
 while IFS= read -r -d '' html_file; do
     rel="${html_file#$SRC_DIR/}"
     [ "$rel" = "index.html" ] && continue
-    [[ "$rel" == errors/* ]] && continue
+    [[ "$rel" == error/* ]] && continue
     if [[ "$rel" == */index.html ]]; then
         url="/${rel%index.html}"
     else
