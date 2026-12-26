@@ -1,7 +1,14 @@
 #!/bin/bash
 # ─────────────────────────────────────────────────────────
 # Deploy script — craiova.dev
-# Run as: coder
+# Run as: coder. Uses no sudo and never prompts.
+#
+# One-time setup, as root (new files can't be created in sites-available
+# by coder, so the config file has to exist and belong to it):
+#   chown -R coder:coder /var/www/craiova.dev
+#   touch /etc/nginx/sites-available/www.craiova.dev
+#   chown coder:coder /etc/nginx/sites-available/www.craiova.dev
+# Reloading nginx is allowed by the polkit rule shared by every site.
 # ─────────────────────────────────────────────────────────
 set -euo pipefail
 
@@ -11,7 +18,6 @@ SRC_DIR="$PROJECT_DIR/public"
 DEST_DIR="/var/www/craiova.dev/public"
 NGINX_SRC="$DEPLOY_DIR/nginx.conf"
 NGINX_DEST="/etc/nginx/sites-available/www.craiova.dev"
-NGINX_BAK="$NGINX_DEST.bak"
 SITE_URL="https://www.craiova.dev"
 
 echo ""
@@ -19,6 +25,15 @@ echo "  ╔═══════════════════════
 echo "  ║  🚀 DEPLOY — craiova.dev"
 echo "  ╚═══════════════════════════════════════╝"
 echo ""
+
+# Check access first, so a missing permission changes nothing
+for target in "$DEST_DIR" "$NGINX_DEST"; do
+    if [ ! -w "$target" ]; then
+        echo "  [✗] $(id -un) can't write $target"
+        echo "      see the one-time setup at the top of deploy/deploy.sh"
+        exit 1
+    fi
+done
 
 # Sync public/ → /var/www/
 echo "> SYNCING FILES..."
@@ -70,24 +85,22 @@ if [ -f "$NGINX_SRC" ]; then
     if ! cmp -s "$NGINX_SRC" "$NGINX_DEST" 2>/dev/null; then
         echo ""
         echo "> NGINX CONFIG..."
-        if [ -f "$NGINX_DEST" ]; then
-            sudo cp "$NGINX_DEST" "$NGINX_BAK"
-        fi
-        sudo cp "$NGINX_SRC" "$NGINX_DEST"
-        if nginx_out=$(sudo nginx -t 2>&1); then
-            sudo systemctl reload nginx
-            sudo rm -f "$NGINX_BAK"
+        NGINX_BAK="$(mktemp)"
+        trap 'rm -f "$NGINX_BAK"' EXIT
+        cp "$NGINX_DEST" "$NGINX_BAK"
+        cp "$NGINX_SRC" "$NGINX_DEST"
+        # No nginx -t here: coder can't read the certificate keys, so it always
+        # fails. The reload runs as root, checks the config itself and leaves
+        # the running nginx alone when it's broken.
+        if reload_out=$(systemctl --no-ask-password reload nginx 2>&1); then
             echo "  [⚡] nginx deployed & reloaded"
         else
             # Put the old config back so a later nginx restart still works
             # and the next deploy doesn't report "unchanged"
-            if [ -f "$NGINX_BAK" ]; then
-                sudo mv "$NGINX_BAK" "$NGINX_DEST"
-            else
-                sudo rm -f "$NGINX_DEST"
-            fi
-            echo "$nginx_out"
-            echo "  [✗] nginx config invalid — previous config restored, not reloaded"
+            cp "$NGINX_BAK" "$NGINX_DEST"
+            echo "$reload_out"
+            echo "  [✗] nginx reload failed, previous config restored"
+            echo "      reason, as root: journalctl -u nginx -n 20"
             exit 1
         fi
     else
