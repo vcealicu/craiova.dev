@@ -1,0 +1,66 @@
+// Little woven scenes for the game list and the café, drawn once from the same sprites.
+import { colour, MOTIF } from './kilim.js';
+import { SPRITE, sprite, tram } from './sprites.js';
+import { write, width } from './font.js';
+
+export function parked(R, x, y, c) {
+  R(x, y, 20, 11, c); R(x + 4, y + 1, 4, 9, 'k'); R(x + 14, y + 1, 3, 9, 'k'); R(x, y + 1, 1, 2, 'y'); R(x, y + 8, 1, 2, 'y'); R(x + 19, y + 1, 1, 2, 'r'); R(x + 19, y + 8, 1, 2, 'r'); R(x + 3, y - 1, 4, 1, 'k'); R(x + 13, y - 1, 4, 1, 'k'); R(x + 3, y + 11, 4, 1, 'k'); R(x + 13, y + 11, 4, 1, 'k'); R(x + 8, y + 2, 6, 7, c);
+}
+
+const POSTER = {
+  prazul(g, R, put) {
+    R(0, 0, 96, 72, 'f'); for (let y = 0; y < 72; y += 8) for (let x = (y / 8 % 2) * 8; x < 96; x += 16) R(x, y, 8, 8, '#1a4f3c');
+    const path = [[8, 52], [16, 52], [24, 52], [32, 52], [32, 44], [32, 36], [40, 36], [48, 36], [56, 36], [56, 28], [56, 20], [64, 20]];
+    path.forEach(([x, y], i) => { const k = path.length - 1 - i; R(x, y, 8, 8, k < 3 ? 'o' : k < 6 ? 'l' : 'g'); R(x + 1, y + 1, 6, 2, k < 3 ? 'w' : k < 6 ? 'w' : 'l'); });
+    R(3, 50, 5, 3, 'g'); R(3, 55, 5, 3, 'g'); R(0, 53, 8, 2, 'l'); R(69, 22, 1, 2, 'k'); R(69, 25, 1, 2, 'k'); for (const y of [19, 23, 27]) R(72, y, 3, 1, 'w');
+    for (const [x, y, c] of [[80, 20, 'r'], [72, 52, 'y'], [16, 16, 'r']]) { R(x + 1, y + 1, 6, 5, c); R(x + 3, y, 2, 7, 'k'); R(x, y + 2, 8, 1, 'k'); R(x + 2, y + 2, 1, 1, 'o'); R(x + 5, y + 4, 1, 1, 'o'); }
+    R(40, 56, 8, 8, 'u'); R(41, 57, 6, 6, '#8a5238'); R(41, 60, 6, 1, 'u');
+  },
+  podul(g, R, put) {
+    R(0, 0, 96, 72, 'n'); R(0, 18, 96, 54, 'v'); R(0, 34, 96, 38, 'd'); R(0, 48, 96, 10, 'r'); for (let x = 0; x < 96; x++) { const k = x % 12, d = k < 6 ? k : 12 - k; R(x, 18 - d, 1, 6, 'v'); R(x, 34 - d, 1, 6, 'd'); R(x, 48 - d, 1, 6, 'r'); }
+    R(0, 60, 96, 12, 'b'); for (let i = 0; i < 14; i++) R((i * 29) % 92, 61 + (i * 7) % 10, 7, 1, 's');
+    for (let x = 0; x < 96; x++) { const f = x / 96, y = Math.round(14 + 100 * f * (1 - f)); R(x, y, 1, 2, 'k'); if (x % 8 === 0) R(x, y, 1, 54 - y, 'k'); } R(0, 54, 96, 3, 'u'); for (let x = 0; x < 96; x += 4) R(x, 54, 1, 3, '#8a5238');
+    put(SPRITE.dev.a, 40, 38); for (let i = 0; i < 4; i++) { const x = 40 + i * 2; R(x, 31 - i * 7, 14, 6, 'k'); R(x + 1, 32 - i * 7, 12, 4, 'a'); R(x + 2, 33 - i * 7, 2, 1, 'g'); R(x + 5, 33 - i * 7, 2, 1, i % 2 ? 'r' : 'g'); R(x + 9, 34 - i * 7, 3, 1, 'k'); }
+    for (const [x, y] of [[8, 24], [70, 30], [16, 40]]) { R(x, y, 12, 1, 'o'); R(x + 11, y - 2, 1, 2, 'o'); R(x + 9, y - 2, 2, 1, 'o'); }
+  },
+  tramvaiul(g, R, put) {
+    R(0, 0, 96, 72, '#59638f'); R(0, 0, 96, 12, 't'); R(0, 60, 96, 12, 't'); for (let x = 0; x < 96; x += 10) { R(x, 5, 5, 1, 'a'); R(x + 5, 66, 5, 1, 'a'); }
+    for (const y of [13, 29, 45]) { for (let x = 0; x < 96; x += 6) R(x, y, 2, 14, 'u'); R(0, y + 3, 96, 1, 'a'); R(0, y + 10, 96, 1, 'a'); }
+    parked(R, 58, 30, 'y'); parked(R, 70, 46, 'g'); R(0, 31, 44, 10, 'm'); R(0, 35, 44, 2, 'o'); R(38, 32, 5, 8, 's'); R(43, 32, 1, 2, 'y'); R(43, 38, 1, 2, 'y'); R(10, 33, 12, 6, 'a'); R(15, 30, 2, 12, 'k');
+    write(g, 'DING', 48, 21, colour('w')); put(SPRITE.bunica, 60, -4); put(SPRITE.gamer, 73, -4);
+  },
+  facui(g, R) {
+    R(0, 0, 96, 72, 'm'); for (let x = 0; x < 96; x += 3) R(x, 0, 1, 72, '#c4405a');
+    [['AM REPARAT', 8, 8, 'o'], ['AM FĂCUT', 48, 22, 'w'], ['AM ȘTERS', 12, 36, 'o']].forEach(([s, x, y, c]) => { R(x - 3, y - 4, width(s) + 6, 13, 'k'); write(g, s, x, y, colour(c)); });
+    R(0, 52, 96, 20, 'k'); R(0, 50, 96, 2, 'y'); write(g, '>FĂCUI', 6, 58, colour('y'), 2); R(58, 57, 6, 12, 'o');
+  },
+  monolitul(g, R) {
+    R(0, 0, 96, 72, 'n'); [['AUTH', 'SOAP', 'XML', 'PHP', 'CRON'], ['PDF', 'OLD', 'V2', 'TEMP', 'CSV'], ['JAR', '', 'ERP', 'FTP', 'PERL'], ['', '', 'BASH', '', 'SMS']].forEach((r, j) => r.forEach((t, i) => { if (!t) return; const c = 'amyr'[j]; R(3 + i * 18, 5 + j * 9, 17, 8, c); R(3 + i * 18, 12 + j * 9, 17, 1, 'k'); write(g, t, 3 + i * 18 + Math.round((17 - width(t)) / 2), 6 + j * 9, colour('ay'.includes(c) ? 'k' : 'o')); }));
+    R(34, 46, 4, 3, 'o'); R(35, 45, 2, 5, 'o'); for (const [x, y] of [[28, 40], [44, 38], [40, 31]]) R(x, y, 2, 2, 'm'); R(24, 62, 30, 4, 'u'); R(24, 62, 4, 4, 'y'); R(50, 62, 4, 4, 'y');
+  },
+  rush(g, R, put) {
+    R(0, 0, 96, 72, '#8a5238'); R(0, 0, 96, 10, 'i'); write(g, 'HARVEST', 4, 3, colour('w')); for (let i = 0; i < 3; i++) { R(68 + i * 9, 3, 5, 5, 'o'); R(73 + i * 9, 4, 1, 3, 'o'); }
+    [15, 34, 53].forEach((y, i) => { put(SPRITE[['student', 'bunica', 'gamer'][i]], [22, 8, 30][i], y - 3); R(0, y + 12, 78, 5, 'u'); R(0, y + 11, 78, 2, 'y'); R(86, y + 1, 9, 12, 'a'); R(87, y + 3, 7, 3, 'k'); R([46, 52, 58][i], y + 6, 6, 5, 'o'); R([52, 58, 64][i], y + 7, 1, 3, 'o'); }); put(SPRITE.robert, 76, 30, true);
+  },
+  blocul(g, R) {
+    R(0, 0, 96, 72, 's'); for (let i = 0; i < 5; i++) { R(i * 21, 40 - (i * 13) % 17, 17, 40, '#86a5e2'); } R(0, 66, 96, 6, 'g'); [[26, 44, 't'], [28, 44, 'y'], [28, 40, 's'], [31, 37, 'p'], [31, 34, 'l']].forEach(([x, w, c], i) => { const y = 55 - i * 11; R(x, y, w, 11, c === 's' ? 'b' : c); R(x, y + 10, w, 1, 'k'); for (let k = x + 3; k + 8 < x + w; k += 11) { R(k, y + 2, 7, 6, 'o'); R(k + 1, y + 3, 5, 4, (k + i) % 3 ? 'w' : 'n'); } }); R(48, 0, 1, 2, 'k'); R(38, 1, 32, 9, 'r'); R(38, 9, 32, 1, 'k'); for (let k = 41; k < 66; k += 11) { R(k, 3, 7, 5, 'o'); R(k + 1, 4, 5, 3, 'w'); }
+  },
+  pisica(g, R, put) {
+    R(0, 0, 96, 72, '#59638f'); R(0, 0, 96, 12, 't'); R(0, 60, 96, 12, 't'); for (let x = 0; x < 96; x += 14) { R(x, 27, 7, 1, 'o'); R(x, 44, 7, 1, 'o'); } R(42, 4, 12, 5, 'm'); R(44, 3, 8, 2, 'u'); R(45, 2, 2, 1, 'p'); R(49, 2, 2, 1, 'p'); parked(R, 6, 15, 'y'); parked(R, 62, 15, 'g'); parked(R, 34, 47, 'r'); parked(R, 74, 47, 'b'); put(SPRITE.cat, 40, 31, true); write(g, 'MIAU', 56, 31, colour('w'));
+  },
+  harvest(g, R, put) {
+    R(0, 0, 96, 60, 's'); for (let y = 0; y < 48; y += 6) R(0, y, 96, 1, '#8aa9df'); R(0, 48, 96, 12, 't'); for (let x = 0; x < 96; x += 10) R(x, 53, 5, 1, 'a');
+    R(8, 12, 80, 36, 'k'); R(9, 13, 78, 34, 'w'); R(48, 13, 1, 34, 'k'); for (let i = 0; i < 96; i += 6) { R(i, 0, 6, 9, (i / 6) % 2 ? 'o' : 'i'); R(i + 1, 9, 4, 2, (i / 6) % 2 ? 'o' : 'i'); }
+    write(g, 'HARVEST', 14, 16, colour('m')); write(g, 'COFFEE', 54, 16, colour('m'));
+    // an old radio on the shelf, the machine, and Robert
+    R(12, 25, 32, 1, 'u'); R(14, 26 - 9, 0, 0, 'u'); R(52, 34, 34, 14, 'u'); R(52, 33, 34, 2, '#8a5238'); R(68, 24, 14, 9, 'a'); R(69, 25, 12, 3, 'k'); R(71, 28, 2, 2, 'k'); R(77, 28, 2, 2, 'k'); R(71, 31, 3, 2, 'o'); put(SPRITE.robert, 54, 23); R(52, 35, 14, 13, 'u'); R(52, 33, 16, 2, '#8a5238');
+    R(14, 26, 0, 0, 'k'); R(30, 40, 14, 2, 'u'); R(36, 42, 2, 12, 'k'); R(33, 34, 8, 5, 'n'); R(34, 35, 6, 3, 'l'); R(31, 39, 11, 1, 'a'); put(SPRITE.dev.idle, 16, 38); R(42, 37, 3, 3, 'o'); for (let i = 0; i < 3; i++) R(43 + (i % 2), 35 - i * 2, 1, 1, 'o');
+  },
+};
+for (const c of document.querySelectorAll('[data-poster]')) {
+  const g = c.getContext('2d'), k = 4, w = c.width, h = c.height, small = document.createElement('canvas'); small.width = w; small.height = h;
+  const s = small.getContext('2d');
+  POSTER[c.dataset.poster]?.(s, (x, y, a, b, col) => { s.fillStyle = colour(col); s.fillRect(x, y, a, b); }, (rows, x, y, f) => s.drawImage(sprite(rows, f), x, y));
+  c.width = w * k; c.height = h * k; g.imageSmoothingEnabled = false; g.drawImage(small, 0, 0, w * k, h * k);
+  g.fillStyle = 'rgba(8,10,40,.2)'; for (let y = 1; y <= h; y++) g.fillRect(0, y * k - 1, w * k, 1); g.fillStyle = 'rgba(8,10,40,.1)'; for (let x = 1; x <= w; x++) g.fillRect(x * k - 1, 0, 1, h * k);
+}

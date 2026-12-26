@@ -1,0 +1,212 @@
+{
+  "updated": "2026-12-26",
+  "kinds": [
+    {"id": "learn", "en": "Learn", "ro": "Învață"},
+    {"id": "meet", "en": "Meet", "ro": "Întâlniri"},
+    {"id": "work", "en": "Companies", "ro": "Firme"},
+    {"id": "place", "en": "Places", "ro": "Locuri"},
+    {"id": "compute", "en": "Compute", "ro": "Calcul"},
+    {"id": "made", "en": "Made by people from here", "ro": "Făcute de oameni de aici"}
+  ],
+  "entries": [
+    {
+      "id": "ace", "kind": "learn",
+      "name": "Faculty of Automation, Computers and Electronics", "name_ro": "Facultatea de Automatică, Calculatoare și Electronică",
+      "url": "https://ace.ucv.ro/",
+      "where": "Bd. Decebal 107",
+      "en": "The University of Craiova's computing faculty, known as ACE. Bachelor's, master's and doctoral programmes, with a course taught in English. Its news page is also where local internships get posted.",
+      "ro": "Facultatea de calculatoare a Universității din Craiova, căreia toată lumea îi zice ACE. Licență, master și doctorat, cu o specializare în engleză. Pe pagina de anunțuri apar și stagiile de practică din oraș.",
+      "source": "https://www.ace.ucv.ro/media/det.php?id=2072", "checked": "2026-12-26"
+    },
+    {
+      "id": "hella-practice", "kind": "learn",
+      "name": "Summer practice at FORVIA HELLA", "name_ro": "Practică de vară la FORVIA HELLA",
+      "url": "https://www.ace.ucv.ro/media/det.php?id=2072",
+      "where": "Calea București 78A",
+      "en": "Practice projects for students at the technical centre. The 2026 round ran from 1 July to 30 September, and I haven't seen dates for 2027.",
+      "ro": "Proiecte de practică pentru studenți la centrul tehnic. În 2026 au fost între 1 iulie și 30 septembrie, iar pentru 2027 n-am văzut încă date.",
+      "source": "https://www.ace.ucv.ro/media/det.php?id=2072", "checked": "2026-12-26"
+    },
+    {
+      "id": "hackathon", "kind": "meet",
+      "name": "Craiova Hackathon",
+      "url": "https://www.craiovahackathon.ro/",
+      "where": "Craiova Airport in 2026", "where_ro": "la aeroport în 2026",
+      "en": "A 48-hour hackathon run by SmartWave Hub. The first one, in November 2025, had 140 people taking part. The second was at the airport from 30 October to 1 November 2026, on security, defence and airport services.",
+      "ro": "Hackathon de 48 de ore organizat de SmartWave Hub. La prima ediție, în noiembrie 2025, au fost 140 de participanți. A doua a fost la aeroport, între 30 octombrie și 1 noiembrie 2026, pe securitate, apărare și servicii aeroportuare.",
+      "source": "https://jurnalulolteniei.ro/craiova-hackathon-revine-cu-trei-zile-de-inovatie-la-aeroport/", "checked": "2026-12-26"
+    },
+    {
+      "id": "zfm", "kind": "meet",
+      "name": "ZFM AI",
+      "url": "https://zfm.ro/",
+      "where": "Voila Premium in 2026", "where_ro": "Voila Premium în 2026",
+      "en": "An evening AI conference by Oryntech and Concept Agency, announced for 28 May 2026. Free, by invitation, with a form on the site. No date for the next one yet.",
+      "ro": "Conferință de AI, seara, făcută de Oryntech și Concept Agency și anunțată pentru 28 mai 2026. Gratuită, pe bază de invitație, cu formular pe site. Încă n-are dată pentru ediția următoare.",
+      "source": "https://zfm.ro/", "checked": "2026-12-26"
+    },
+    {
+      "id": "syncro", "kind": "work",
+      "name": "Syncro Soft",
+      "url": "https://www.oxygenxml.com/",
+      "where": "Str. Remus 5A",
+      "en": "Makes Oxygen XML Editor, here, since 1998. It's what a lot of technical writers work in. In August 2026 they became a CVE numbering authority.",
+      "ro": "Fac Oxygen XML Editor, aici, din 1998. Lucrează în el mulți oameni care scriu documentație tehnică. Din august 2026 pot emite și coduri CVE.",
+      "source": "https://www.oxygenxml.com/rss.xml", "checked": "2026-12-26"
+    },
+    {
+      "id": "caphyon", "kind": "work",
+      "name": "Caphyon",
+      "url": "https://caphyon.ro/",
+      "en": "Independent product company started in 2002 by ACE graduates, known for Advanced Installer. They have internships and private scholarships.",
+      "ro": "Firmă independentă de produs, pornită în 2002 de absolvenți de ACE, cunoscută pentru Advanced Installer. Au internshipuri și burse private.",
+      "source": "https://caphyon.ro/", "checked": "2026-12-26"
+    },
+    {
+      "id": "netrom", "kind": "work",
+      "name": "NetRom Software",
+      "url": "https://www.netromsoftware.com/",
+      "where": "Str. Caracal 178",
+      "en": "Dutch-Romanian software company, founded in 1999, with its development centre here.",
+      "ro": "Firmă olandezo-română de software, fondată în 1999, cu centrul de dezvoltare aici.",
+      "source": "https://clutch.co/profile/netrom-software-bv", "checked": "2026-12-26"
+    },
+    {
+      "id": "hella", "kind": "work",
+      "name": "FORVIA HELLA",
+      "url": "https://www.hella.com/",
+      "where": "Calea București 78A",
+      "en": "Car electronics. Control units and the software in them, developed here since 2007. If you like C and hardware you can touch, start here.",
+      "ro": "Electronică auto. Unități de control și softul din ele, dezvoltate aici din 2007. Dacă îți plac C-ul și hardware-ul pe care poți pune mâna, începe de aici.",
+      "source": "https://www.hella.com/press/en/Company-10-03-2021-19405.html", "checked": "2026-12-26"
+    },
+    {
+      "id": "ubisoft", "kind": "work",
+      "name": "Ubisoft Craiova",
+      "url": "https://www.ubisoft.com/en-us/company/careers/locations/craiova",
+      "where": "ElectroPutere Parc",
+      "en": "Game development and testing, opened in 2008. The whole group has been restructuring through 2026, and as of September nothing had been announced about closing the Romanian studios.",
+      "ro": "Dezvoltare și testare de jocuri, deschis în 2008. Tot grupul s-a restructurat în 2026, iar până în septembrie nu se anunțase nimic despre închiderea studiourilor din România.",
+      "source": "https://www.dcbusiness.ro/ubisoft-se-destrama-bucata-cu-bucata-ce-se-intampla-cu-studioul-din-romania_698148.html", "checked": "2026-12-26"
+    },
+    {
+      "id": "endava", "kind": "work",
+      "name": "Endava",
+      "url": "https://www.endava.com/",
+      "where": "ElectroPutere Parc",
+      "en": "British software services group, in Craiova since April 2021 and in its current office since March 2023.",
+      "ro": "Grup britanic de servicii software, în Craiova din aprilie 2021 și în sediul actual din martie 2023.",
+      "source": "https://www.romania-insider.com/endava-new-office-craiova-romania-2023", "checked": "2026-12-26"
+    },
+    {
+      "id": "avapro", "kind": "work",
+      "name": "AvaPro",
+      "url": "http://avaproeconomics.com/",
+      "en": "Small studio started by informatics olympiad competitors. Websites, apps and AI agents to order.",
+      "ro": "Studio mic, pornit de olimpici la informatică. Site-uri, aplicații și agenți AI la comandă.",
+      "source": "http://avaproeconomics.com/", "checked": "2026-12-26"
+    },
+    {
+      "id": "aicraiova", "kind": "work",
+      "name": "AI Craiova",
+      "url": "https://www.aicraiova.ro/",
+      "en": "Agency that builds AI automations for local businesses, from clinics to garages.",
+      "ro": "Agenție care face automatizări cu AI pentru afaceri locale, de la clinici la service-uri auto.",
+      "source": "https://www.aicraiova.ro/", "checked": "2026-12-26"
+    },
+    {
+      "id": "harvest", "kind": "place", "pick": true,
+      "name": "Harvest Coffee",
+      "url": "https://www.harvestcoffee.ro/",
+      "where": "Str. Câmpia Islaz 29",
+      "en": "The best place to code in Craiova, and Robert makes the best coffee. Laptops are welcome, there's wifi and tables outside. Usually open from 9 to 17 on weekdays and from 10 on Saturdays, closed on Sundays.",
+      "ro": "Cel mai bun loc din Craiova în care să scrii cod, iar Robert face cea mai bună cafea. Laptopurile sunt binevenite, au wifi și mese afară. De obicei e deschis de la 9 la 17 în timpul săptămânii și de la 10 sâmbăta, iar duminica e închis.",
+      "source": "https://europeancoffeetrip.com/cafe/harvestspecialtycoffee-craiova/", "checked": "2026-12-26"
+    },
+    {
+      "id": "epparc", "kind": "place",
+      "name": "ElectroPutere Parc",
+      "url": "https://www.bursa.ro/endava-deschide-un-nou-birou-in-craiova-si-consolideaza-electroputere-parc-drept-cel-mai-mare-hub-it-din-oltenia-07942945",
+      "where": "Calea București 80",
+      "en": "The office park with most of the big names, next to the mall. The Electroputere works used to build locomotives and trams around here. The link is a 2023 article, since I couldn't find a site of its own.",
+      "ro": "Parcul de birouri cu cele mai multe nume mari, lângă mall. Pe aici uzina Electroputere făcea locomotive și tramvaie. Linkul e un articol din 2023, că site propriu n-am găsit.",
+      "source": "https://www.bursa.ro/endava-deschide-un-nou-birou-in-craiova-si-consolideaza-electroputere-parc-drept-cel-mai-mare-hub-it-din-oltenia-07942945", "checked": "2026-12-26"
+    },
+    {
+      "id": "royalhub", "kind": "place",
+      "name": "Royal Hub",
+      "url": "https://pluria.co/coworking-spaces/romania/craiova/630--royal-hub",
+      "where": "Str. Împăratul Traian 29",
+      "en": "Coworking with eight desks and one room, plus a conference room. Listed as open until 18:00.",
+      "ro": "Coworking cu opt birouri și o sală, plus sală de conferințe. Apare cu program până la 18:00.",
+      "source": "https://pluria.co/coworking-spaces/romania/craiova/630--royal-hub", "checked": "2026-12-26"
+    },
+    {
+      "id": "regus", "kind": "place",
+      "name": "Regus",
+      "url": "https://www.regus.com/en/ro/craiova/coworking",
+      "en": "The chain option. One location, with day passes and monthly plans.",
+      "ro": "Varianta de lanț. O singură locație, cu acces pe zi sau abonament lunar.",
+      "source": "https://www.regus.com/en/ro/craiova/coworking", "checked": "2026-12-26"
+    },
+    {
+      "id": "clusterpower", "kind": "compute",
+      "name": "ClusterPower",
+      "url": "https://www.datacenterdynamics.com/en/news/accelerated-infrastructure-capital-partners-with-romanias-clusterpower-on-800mw-data-center-build-out/",
+      "where": "Mischii, Dolj",
+      "en": "A data centre a few kilometres out of town, running since April 2022 with about 10 MW. In December 2025 they announced a plan to grow the site to 512 MW for AI by 2029. The link is to the coverage.",
+      "ro": "Un centru de date la câțiva kilometri de oraș, pornit în aprilie 2022, cu vreo 10 MW. În decembrie 2025 au anunțat că vor să ajungă la 512 MW pentru AI până în 2029. Linkul e către articol.",
+      "source": "https://lew.am/top-10-data-center-investments-romania/", "checked": "2026-12-26"
+    },
+    {
+      "id": "oltenia-team", "kind": "made",
+      "name": "Food, Please!",
+      "url": "https://www.thewoman.ro/castigatorii-primei-editii-hackstage-ai-2026-proiecte-entertainment-bucuresti/",
+      "en": "Order from your phone and skip the festival queue. Made in 24 hours by OltenIA, three students from Craiova, who came third at HACKSTAGE.AI in Bucharest in December 2026.",
+      "ro": "Comanzi de pe telefon și sari peste coadă la festival. Făcută în 24 de ore de OltenIA, trei studenți din Craiova, locul trei la HACKSTAGE.AI, la București, în decembrie 2026.",
+      "source": "https://www.thewoman.ro/castigatorii-primei-editii-hackstage-ai-2026-proiecte-entertainment-bucuresti/", "checked": "2026-12-26"
+    },
+    {
+      "id": "localghost", "kind": "made", "mine": true,
+      "name": "LocalGhost",
+      "url": "https://www.localghost.ai/",
+      "en": "A private AI that runs on a box in your house, with no cloud behind it. Go, open source, MIT.",
+      "ro": "Un AI privat care rulează pe o cutie din casa ta, fără cloud în spate. Go, open source, MIT.",
+      "source": "https://github.com/LocalGhostDao/localghost", "checked": "2026-12-26"
+    },
+    {
+      "id": "anchor", "kind": "made", "mine": true,
+      "name": "Anchor Terminal",
+      "url": "https://www.anchorterminal.com/",
+      "en": "Reviews and benchmarks of the tools AI agents use. The lab that does the testing is open source.",
+      "ro": "Recenzii și teste pentru uneltele folosite de agenții AI. Laboratorul care le testează e open source.",
+      "source": "https://github.com/Anchor-Terminal/anchorlab", "checked": "2026-12-26"
+    },
+    {
+      "id": "layer8", "kind": "made", "mine": true,
+      "name": "Layer 8 Report",
+      "url": "https://www.layer8report.com/",
+      "en": "Ask your agent to review you. It signs what it thinks and files it.",
+      "ro": "Cere-i agentului tău să te evalueze. Semnează ce crede despre tine și depune raportul.",
+      "source": "https://github.com/vcealicu/layer8report", "checked": "2026-12-26"
+    }
+  ],
+  "gaps": [
+    {
+      "en": "A regular meetup. The old Craiova group on meetup.com now says \"group not found\".",
+      "ro": "Un meetup care se ține regulat. Vechiul grup de pe meetup.com dă acum „group not found”."
+    },
+    {
+      "en": "A chat for local developers, on Discord, Matrix or anything with a link that works.",
+      "ro": "Un chat pentru programatorii de aici, pe Discord, Matrix sau orice are un link care merge."
+    },
+    {
+      "en": "Teachers and school clubs doing informatics or robotics.",
+      "ro": "Profesori și cluburi din licee care fac informatică sau robotică."
+    },
+    {
+      "en": "Your side project.",
+      "ro": "Proiectul tău de weekend."
+    }
+  ]
+}

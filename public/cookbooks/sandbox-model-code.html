@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run code a model wrote | craiova.dev</title>
+<meta name="author" content="Vlad Cealicu">
+<meta name="description" content="One systemd unit gives a program its own user, no network and a time limit. No Docker, no VM.">
+<link rel="canonical" href="https://www.craiova.dev/cookbooks/sandbox-model-code">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="craiova.dev">
+<meta property="og:title" content="Run code a model wrote">
+<meta property="og:description" content="One systemd unit gives a program its own user, no network and a time limit. No Docker, no VM.">
+<meta property="og:url" content="https://www.craiova.dev/cookbooks/sandbox-model-code">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://www.craiova.dev/img/og/cookbooks-sandbox-model-code.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The page&#39;s title beside a piece of Oltenian weaving">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Run code a model wrote">
+<meta name="twitter:description" content="One systemd unit gives a program its own user, no network and a time limit. No Docker, no VM.">
+<meta name="twitter:image" content="https://www.craiova.dev/img/og/cookbooks-sandbox-model-code.png">
+<meta property="article:modified_time" content="2026-12-26">
+<meta name="theme-color" content="#141a4a">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="text/markdown" href="/cookbooks/sandbox-model-code.md">
+
+<link rel="preload" href="/v/5257761bee/fonts/handjet-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/v/5257761bee/css/site.css">
+<script type="module" src="/v/5257761bee/js/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.craiova.dev/#site","@type":"WebSite","about":{"@type":"City","name":"Craiova","sameAs":"https://en.wikipedia.org/wiki/Craiova"},"description":"The developer and AI directory for Craiova, Romania.","image":"https://www.craiova.dev/img/icon-512.png","inLanguage":["en","ro"],"name":"craiova.dev","publisher":{"@id":"https://www.craiova.dev/#vlad"},"url":"https://www.craiova.dev/"},{"@id":"https://www.craiova.dev/#vlad","@type":"Person","name":"Vlad Cealicu","sameAs":["https://github.com/vcealicu","https://www.linkedin.com/in/vcealicu/"],"url":"https://github.com/vcealicu"},{"@type":"TechArticle","author":{"@id":"https://www.craiova.dev/#vlad"},"dateModified":"2026-12-26","description":"One systemd unit gives a program its own user, no network and a time limit. No Docker, no VM.","headline":"Run code a model wrote","image":"https://www.craiova.dev/img/og/cookbooks-sandbox-model-code.png","inLanguage":"en","isPartOf":{"@id":"https://www.craiova.dev/#site"},"license":"https://opensource.org/license/mit","name":"Run code a model wrote","url":"https://www.craiova.dev/cookbooks/sandbox-model-code"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.craiova.dev/","name":"craiova.dev","position":1},{"@type":"ListItem","item":"https://www.craiova.dev/cookbooks","name":"Cookbooks","position":2},{"@type":"ListItem","item":"https://www.craiova.dev/cookbooks/sandbox-model-code","name":"Run code a model wrote","position":3}]}]}</script>
+</head>
+<body class="" data-v="5257761bee">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+  <a class="mark" href="/"><img src="/v/5257761bee/img/logo.svg" width="186" height="30" alt="craiova.dev"></a>
+  <nav aria-label="Main">
+    <a href="/skills">Skills</a>
+    <a href="/cookbooks" aria-current="page">Cookbooks</a>
+    <a href="/directory">Directory</a>
+    <a href="/games">Games</a>
+    <a href="/chat">#craiova</a>
+  </nav>
+  <div class="tools">
+    
+    <button class="shell-open" type="button" hidden title="Open the shell (~)">~$</button>
+  </div>
+</header>
+
+<main id="main" class="bg-paper">
+  <article class="wrap doc">
+    <header>
+      <canvas class="glyph" data-seed="sandbox-model-code" width="15" height="15" aria-hidden="true"></canvas>
+      <div><p class="up"><a href="/cookbooks">Cookbooks</a></p>
+      <h1>Run code a model wrote</h1></div>
+      <p class="desc">One systemd unit gives a program its own user, no network and a time limit. No Docker, no VM.</p>
+      
+      <dl><div><dt>You need</dt><dd>Linux with systemd 252 or later, root once to install the unit</dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-26">2026-12-26</time></dd></div></dl>
+    </header>
+    <aside class="toc"><nav aria-label="On this page"><ul><li><a href="#try-it-by-hand-first">Try it by hand first</a></li><li><a href="#the-real-unit">The real unit</a></li><li><a href="#the-program-inside">The program inside</a></li><li><a href="#giving-it-one-tool">Giving it one tool</a></li><li><a href="#check-it">Check it</a></li><li><a href="#what-this-doesn-t-do">What this doesn&#39;t do</a></li></ul>
+      <p><a href="/cookbooks/sandbox-model-code.md">Markdown</a> <a href="https://github.com/vcealicu/craiova.dev/blob/main/cookbooks/sandbox-model-code.md">GitHub</a></p></nav></aside>
+    <div class="prose">
+<p>If an agent writes a program and you run it, you&#39;re running a stranger&#39;s program. The <a href="https://github.com/Anchor-Terminal/anchorlab">Anchor lab</a> does this all day, so each program gets a cell. A cell is a systemd unit started for one job, as a user made for that job, with no network, and gone afterwards.</p>
+<h2 id="try-it-by-hand-first">Try it by hand first</h2>
+<p><code>systemd-run</code> makes a throwaway unit, so you can see what each option takes away before you write any file. As root, this opens a shell inside one.</p>
+<div class="code" data-lang="sh"><pre tabindex="0"><code>systemd-run --pty --wait --collect \
+  -p DynamicUser=yes -p PrivateNetwork=yes -p PrivateTmp=yes \
+  -p ProtectSystem=strict -p ProtectHome=yes -p NoNewPrivileges=yes \
+  -p MemoryMax=<span class="n">512M</span> -p TasksMax=<span class="n">64</span> -p RuntimeMaxSec=<span class="n">60</span> \
+  /bin/bash</code></pre></div>
+<p>Then look around. <code>ping 1.1.1.1</code> has no route, <code>ls /home</code> is empty, <code>touch /etc/x</code> is refused, and a minute later you&#39;re thrown out.</p>
+<h2 id="the-real-unit">The real unit</h2>
+<p>A socket starts one copy of the service for each connection. Your harness connects, sends the program down the socket and reads the output back. The harness can&#39;t pass the cell any options, so a harness that has been talked into something can&#39;t weaken one.</p>
+<div class="code" data-lang="ini"><pre tabindex="0"><code><span class="c"># /etc/systemd/system/cell.socket</span>
+<span class="k">[Socket]</span>
+ListenStream=/run/cell.sock
+SocketUser=harness
+SocketMode=<span class="n">0600</span>
+Accept=yes
+MaxConnections=<span class="n">4</span>
+
+<span class="k">[Install]</span>
+WantedBy=sockets.target</code></pre></div>
+<div class="code" data-lang="ini"><pre tabindex="0"><code><span class="c"># /etc/systemd/system/cell@.service</span>
+<span class="k">[Unit]</span>
+Description=Cell %i
+CollectMode=inactive-or-failed
+
+<span class="k">[Service]</span>
+ExecStart=/usr/local/bin/cell
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+Environment=HOME=/tmp
+
+DynamicUser=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=none
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateUsers=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallErrorNumber=EPERM
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+
+MemoryMax=<span class="n">1G</span>
+MemorySwapMax=<span class="n">0</span>
+TasksMax=<span class="n">128</span>
+LimitFSIZE=<span class="n">256M</span>
+RuntimeMaxSec=<span class="n">120</span>
+KillMode=control-group
+OOMPolicy=kill</code></pre></div>
+<h2 id="the-program-inside">The program inside</h2>
+<p>This is all <code>/usr/local/bin/cell</code> has to do. It reads a shell script until the client closes its side, runs it and writes back whatever it printed.</p>
+<div class="code" data-lang="go"><pre tabindex="0"><code><span class="k">package</span> main
+
+<span class="k">import</span> (
+	<span class="s">&#34;fmt&#34;</span>
+	<span class="s">&#34;io&#34;</span>
+	<span class="s">&#34;os&#34;</span>
+	<span class="s">&#34;os/exec&#34;</span>
+)
+
+<span class="k">const</span> maxProgram = <span class="n">256</span> &lt;&lt; <span class="n">10</span>
+
+<span class="k">func</span> <span class="f">main</span>() {
+	src, err := io.<span class="f">ReadAll</span>(io.<span class="f">LimitReader</span>(os.Stdin, maxProgram+<span class="n">1</span>))
+	<span class="k">if</span> err != <span class="k">nil</span> || <span class="f">len</span>(src) &gt; maxProgram {
+		fmt.<span class="f">Println</span>(<span class="s">&#34;program too large or unreadable&#34;</span>)
+		os.<span class="f">Exit</span>(<span class="n">1</span>)
+	}
+	<span class="k">if</span> err := os.<span class="f">WriteFile</span>(<span class="s">&#34;/tmp/program.sh&#34;</span>, src, <span class="n">0o600</span>); err != <span class="k">nil</span> {
+		fmt.<span class="f">Println</span>(<span class="s">&#34;no room in /tmp:&#34;</span>, err)
+		os.<span class="f">Exit</span>(<span class="n">1</span>)
+	}
+	cmd := exec.<span class="f">Command</span>(<span class="s">&#34;/bin/sh&#34;</span>, <span class="s">&#34;/tmp/program.sh&#34;</span>)
+	cmd.Dir = <span class="s">&#34;/tmp&#34;</span>
+	cmd.Stdout, cmd.Stderr = os.Stdout, os.Stdout
+	<span class="k">if</span> err := cmd.<span class="f">Run</span>(); err != <span class="k">nil</span> {
+		fmt.<span class="f">Println</span>(<span class="s">&#34;\nexit:&#34;</span>, err)
+	}
+}</code></pre></div>
+<p>And from the harness, with <code>socat</code>.</p>
+<div class="code" data-lang="sh"><pre tabindex="0"><code><span class="k">echo</span> <span class="s">&#39;id; ls /home; wget -T 2 -O- http://example.com&#39;</span> | socat -t <span class="n">120</span> - UNIX-CONNECT:/run/cell.sock</code></pre></div>
+<h2 id="giving-it-one-tool">Giving it one tool</h2>
+<p>A program with no network can&#39;t do much, which is the idea. When it does need something from outside, let it ask the harness over the same socket (a line of JSON out, a line of JSON back) and have the harness decide. The program never holds a key, the harness counts and times every call, and a call you don&#39;t like is refused in one place.</p>
+<h2 id="check-it">Check it</h2>
+<div class="code" data-lang="sh"><pre tabindex="0"><code>systemd-analyze verify /etc/systemd/system/cell@.service
+systemd-analyze security cell@test.service</code></pre></div>
+<p>The second one scores the unit and lists what&#39;s still open. If the program dies with &#34;operation not permitted&#34;, suspect the system call filter first.</p>
+<h2 id="what-this-doesn-t-do">What this doesn&#39;t do</h2>
+<p>It&#39;s a Linux process on your kernel. A kernel bug gets out of it, and a VM would be harder to leave. I&#39;m comfortable with it on a box that has nothing else on it and can&#39;t reach the rest of the network. I wouldn&#39;t put it on the machine with the family photos.</p>
+
+    </div>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Made by <a href="https://github.com/vcealicu">Vlad Cealicu</a>, MIT licence. The code, the skills and the directory are all in <a href="https://github.com/vcealicu/craiova.dev">one repository</a>.</p>
+    <p>Works from a terminal too. <code>curl craiova.dev</code></p>
+    <p class="also"><a href="/contribute">Contribute with your agent</a> <a href="/llms.txt">llms.txt</a> <a href="/directory.json">directory.json</a> <a href="/loom">The loom</a> <a href="/oltean">Commit like an Oltean</a></p>
+  </div>
+  <div class="fringe" aria-hidden="true"></div>
+</footer>
+</body>
+</html>

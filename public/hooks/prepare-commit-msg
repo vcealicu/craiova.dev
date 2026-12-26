@@ -1,0 +1,84 @@
+#!/usr/bin/env perl
+# prepare-commit-msg: rewrites "am reparat bug-ul" as "reparai bug-ul", as it's said in Craiova.
+# https://www.craiova.dev/oltean
+#
+#   curl -fsSL -o .git/hooks/prepare-commit-msg https://www.craiova.dev/hooks/prepare-commit-msg
+#   chmod +x .git/hooks/prepare-commit-msg
+#
+# It runs on your machine and calls nothing. Lines starting with # are left alone, and so are
+# merges and squashes. To test it: echo "am reparat bug-ul" | perl prepare-commit-msg -
+use strict;
+use warnings;
+use utf8;
+use open qw(:std :encoding(UTF-8));
+
+my %irregular = (
+    'fost' => ['fu', 's'], 'dat' => ['dăd', 'u'], 'stat' => ['stăt', 'u'], 'fiert' => ['fier', 's'], 'frânt' => ['frân', 's'],
+    'spart' => ['spăr', 's', 'spar'], 'ras' => ['ră', 's', 'ra'], 'rămas' => ['rămă', 's', 'răma'],
+    map { ($_ . 'tras' => [$_ . 'tră', 's', $_ . 'tra']) } ('', 'a', 'ex', 're', 'dis', 'sus'),
+);
+my %endings = (
+    'a' => [qw(ai ași ă arăm arăți ară)], 'i' => [qw(ii iși i irăm irăți iră)], 'u' => [qw(ui uși u urăm urăți ură)],
+    'â' => [qw(âi âși î ârăm ârăți âră)], 's' => [qw(sei seși se serăm serăți seră)],
+);
+my %aux     = ('am' => 1, 'ai' => 2, 'a' => 3, 'ați' => 5, 'au' => 6);
+my %clitic  = ('m' => 'mă', 'te' => 'te', 's' => 'se', 'ne' => 'ne', 'v' => 'vă', 'l' => 'îl', 'i' => 'îi', 'le' => 'le', 'mi' => 'îmi', 'ți' => 'îți', 'și' => 'își', 'n' => 'nu');
+my %between = map { $_ => 1 } qw(mai tot și cam prea doar chiar iar);
+my %noun    = map { $_ => 1 } qw(pat sat lat cat scut but cuțit permis acces proces succes vis nas pas ceas glas autobus plus minus sens interes);
+
+sub conjugate {
+    my ($p, $person) = @_;
+    return '' if $noun{$p};
+    my ($stem, $set);
+    if (my $i = $irregular{$p}) { ($stem, $set) = ($person > 2 && $i->[2] ? $i->[2] : $i->[0], $i->[1]) }
+    elsif (length($p) < 3) { return '' }
+    elsif ($p =~ /^(.*[pb])t$/) { ($stem, $set) = ($1, 's') }
+    elsif ($p =~ /^(.*)([aiuâ])t$/) { ($stem, $set) = ($1, $2) }
+    elsif ($p =~ /^(.*[aeiouăâînr])s$/) { ($stem, $set) = ($1, 's') }
+    else { return '' }
+    return '' if $p !~ /[aeiouăâî]/;
+    return $stem . 'e' if $set eq 'a' && $person == 3 && $stem =~ /i$/;
+    return $stem . $endings{$set}[$person - 1];
+}
+
+sub oltean {
+    my ($text) = @_;
+    $text =~ tr/şţŞŢ/șțȘȚ/;
+    my @t = split /([\p{L}\p{M}]+(?:[-’'][\p{L}\p{M}]+)*)/, $text;
+    for (my $i = 1; $i < @t; $i += 2) {
+        my @parts = split /[-’']/, lc $t[$i];
+        my $a = pop @parts;
+        next if !$aux{$a} || @parts > 1;
+        my $c = @parts ? $clitic{ $parts[0] } : '';
+        next if !defined $c;
+        my ($j, @mid) = ($i + 2);
+        while (@mid < 2 && defined $t[$j] && $between{ lc $t[$j] } && $t[$j - 1] eq ' ') { push @mid, lc $t[$j]; $j += 2 }
+        next if !defined $t[$j] || $t[$j - 1] ne ' ';
+        my $word = $t[$j];
+        my $obj = $word =~ s/-o$// ? 'o' : '';
+        next if $word =~ /[^\p{L}\p{M}]/ || $word ne lc $word;
+        my $verb = conjugate($word, $a eq 'am' && @parts && $parts[0] eq 'ne' ? 4 : $aux{$a});
+        next if $verb eq '';
+        my $from = $i;
+        my $out = join ' ', grep { $_ ne '' } $c, $obj, @mid, $verb;
+        if ($c =~ /^î/ && $i >= 3 && $t[$i - 2] =~ /^(nu|să|că)$/i && $t[$i - 1] eq ' ') {
+            $out = $t[$i - 2] . '-' . substr($out, 1);
+            $from = $i - 2;
+        }
+        $out = ucfirst $out if substr($t[$from], 0, 1) ne lc substr($t[$from], 0, 1);
+        splice @t, $from, $j - $from + 1, $out;
+        $i = $from;
+    }
+    return join '', @t;
+}
+
+my ($file, $kind) = @ARGV;
+die "usage: prepare-commit-msg FILE [message|template|merge|squash|commit]\n" if !defined $file;
+if ($file eq '-') { print oltean($_) while <STDIN>; exit }
+exit if ($kind // '') =~ /^(merge|squash)$/;
+open my $in, '<', $file or die "$file: $!\n";
+my @lines = map { /^#/ ? $_ : oltean($_) } <$in>;
+close $in;
+open my $out, '>', $file or die "$file: $!\n";
+print {$out} @lines;
+close $out or die "$file: $!\n";

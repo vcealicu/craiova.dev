@@ -1,0 +1,10 @@
+# Sala de net
+
+- [The Leek](https://www.craiova.dev/games/prazul): You're a leek in the market and you eat bugs. Every bug makes you longer, and every fifth one brings a crate.
+- [Friday Deploy](https://www.craiova.dev/games/podul): Carry the servers over the suspension bridge in Romanescu Park. It's Friday, it's windy, and the stack gets taller.
+- [Clear the Line](https://www.craiova.dev/games/tramvaiul): Drive the tram. A tram can't go round a car parked on the tracks, but it does have a bell.
+- [Făcui!](https://www.craiova.dev/games/facui): Commits come down the loom in standard Romanian. Type them back the way we say it here, before they reach the floor.
+- [Rush Hour at Harvest](https://www.craiova.dev/games/harvest): Four counters, a lot of developers and one barista. Slide everyone a coffee before they reach the end of the bar.
+- [Break the Monolith](https://www.craiova.dev/games/monolitul): Somebody wrote it in 2009 and everybody's afraid of it. Take it apart one module at a time.
+- [Block of Flats](https://www.craiova.dev/games/blocul): Drop each floor on the one below. Whatever sticks out gets cut off, and the next floor has to fit on what's left.
+- [Calea București](https://www.craiova.dev/games/pisica): You're a cat and dinner is across the road. When you get there, dinner is on the other side.

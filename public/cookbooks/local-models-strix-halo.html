@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thirty local models on one 128 GB box | craiova.dev</title>
+<meta name="author" content="Vlad Cealicu">
+<meta name="description" content="llama.cpp over Vulkan on a Ryzen AI Max&#43; 395, one server that loads whichever model you ask for.">
+<link rel="canonical" href="https://www.craiova.dev/cookbooks/local-models-strix-halo">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="craiova.dev">
+<meta property="og:title" content="Thirty local models on one 128 GB box">
+<meta property="og:description" content="llama.cpp over Vulkan on a Ryzen AI Max&#43; 395, one server that loads whichever model you ask for.">
+<meta property="og:url" content="https://www.craiova.dev/cookbooks/local-models-strix-halo">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://www.craiova.dev/img/og/cookbooks-local-models-strix-halo.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The page&#39;s title beside a piece of Oltenian weaving">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Thirty local models on one 128 GB box">
+<meta name="twitter:description" content="llama.cpp over Vulkan on a Ryzen AI Max&#43; 395, one server that loads whichever model you ask for.">
+<meta name="twitter:image" content="https://www.craiova.dev/img/og/cookbooks-local-models-strix-halo.png">
+<meta property="article:modified_time" content="2026-12-26">
+<meta name="theme-color" content="#141a4a">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="text/markdown" href="/cookbooks/local-models-strix-halo.md">
+
+<link rel="preload" href="/v/5257761bee/fonts/handjet-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/v/5257761bee/css/site.css">
+<script type="module" src="/v/5257761bee/js/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.craiova.dev/#site","@type":"WebSite","about":{"@type":"City","name":"Craiova","sameAs":"https://en.wikipedia.org/wiki/Craiova"},"description":"The developer and AI directory for Craiova, Romania.","image":"https://www.craiova.dev/img/icon-512.png","inLanguage":["en","ro"],"name":"craiova.dev","publisher":{"@id":"https://www.craiova.dev/#vlad"},"url":"https://www.craiova.dev/"},{"@id":"https://www.craiova.dev/#vlad","@type":"Person","name":"Vlad Cealicu","sameAs":["https://github.com/vcealicu","https://www.linkedin.com/in/vcealicu/"],"url":"https://github.com/vcealicu"},{"@type":"TechArticle","author":{"@id":"https://www.craiova.dev/#vlad"},"dateModified":"2026-12-26","description":"llama.cpp over Vulkan on a Ryzen AI Max+ 395, one server that loads whichever model you ask for.","headline":"Thirty local models on one 128 GB box","image":"https://www.craiova.dev/img/og/cookbooks-local-models-strix-halo.png","inLanguage":"en","isPartOf":{"@id":"https://www.craiova.dev/#site"},"license":"https://opensource.org/license/mit","name":"Thirty local models on one 128 GB box","url":"https://www.craiova.dev/cookbooks/local-models-strix-halo"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.craiova.dev/","name":"craiova.dev","position":1},{"@type":"ListItem","item":"https://www.craiova.dev/cookbooks","name":"Cookbooks","position":2},{"@type":"ListItem","item":"https://www.craiova.dev/cookbooks/local-models-strix-halo","name":"Thirty local models on one 128 GB box","position":3}]}]}</script>
+</head>
+<body class="" data-v="5257761bee">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+  <a class="mark" href="/"><img src="/v/5257761bee/img/logo.svg" width="186" height="30" alt="craiova.dev"></a>
+  <nav aria-label="Main">
+    <a href="/skills">Skills</a>
+    <a href="/cookbooks" aria-current="page">Cookbooks</a>
+    <a href="/directory">Directory</a>
+    <a href="/games">Games</a>
+    <a href="/chat">#craiova</a>
+  </nav>
+  <div class="tools">
+    
+    <button class="shell-open" type="button" hidden title="Open the shell (~)">~$</button>
+  </div>
+</header>
+
+<main id="main" class="bg-paper">
+  <article class="wrap doc">
+    <header>
+      <canvas class="glyph" data-seed="local-models-strix-halo" width="15" height="15" aria-hidden="true"></canvas>
+      <div><p class="up"><a href="/cookbooks">Cookbooks</a></p>
+      <h1>Thirty local models on one 128 GB box</h1></div>
+      <p class="desc">llama.cpp over Vulkan on a Ryzen AI Max&#43; 395, one server that loads whichever model you ask for.</p>
+      
+      <dl><div><dt>You need</dt><dd>A Strix Halo machine with 128 GB, Debian 13, a free weekend and about 1 TB for the lot</dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-26">2026-12-26</time></dd></div></dl>
+    </header>
+    <aside class="toc"><nav aria-label="On this page"><ul><li><a href="#what-to-expect">What to expect</a></li><li><a href="#give-the-gpu-the-memory">Give the GPU the memory</a></li><li><a href="#build-llama-cpp">Build llama.cpp</a></li><li><a href="#one-server-many-models">One server, many models</a></li><li><a href="#run-it-as-a-service-that-can-t-phone-home">Run it as a service that can&#39;t phone home</a></li><li><a href="#before-you-download-1-tb">Before you download 1 TB</a></li></ul>
+      <p><a href="/cookbooks/local-models-strix-halo.md">Markdown</a> <a href="https://github.com/vcealicu/craiova.dev/blob/main/cookbooks/local-models-strix-halo.md">GitHub</a></p></nav></aside>
+    <div class="prose">
+<p>What decides which models a machine can run is how much memory its GPU can reach, and with unified memory that&#39;s most of the machine. The box here is a Minisforum MS-S1 Max with 128 GB and about 100 GB of it given to the GPU. This is the setup from the <a href="https://github.com/Anchor-Terminal/anchorlab/blob/main/MODELS.md">Anchor lab</a>, shortened.</p>
+<h2 id="what-to-expect">What to expect</h2>
+<p>Memory bandwidth is 256 GB/s and a dense model reads all of itself for every token, so big dense models are slow here. Mixture-of-experts models only read their active part, and those are the ones to run. These are estimates for one stream worked out from the bandwidth, not measurements.</p>
+<div class="table" tabindex="0"><table>
+<thead><tr><th>Model</th><th>File</th><th>Estimate</th></tr></thead>
+<tbody>
+<tr><td>gpt-oss-120b, MXFP4</td><td>63.4 GB</td><td>58 tokens/s</td></tr>
+<tr><td>Gemma 4 26B A4B, Q4_0 QAT</td><td>14.4 GB</td><td>58 tokens/s</td></tr>
+<tr><td>GLM-4.7-Flash, Q8_0</td><td>31.8 GB</td><td>52 tokens/s</td></tr>
+<tr><td>Qwen3.6-35B-A3B, Q8_0</td><td>36.9 GB</td><td>52 tokens/s</td></tr>
+<tr><td>Qwen3.5-122B-A10B, Q4_K_M</td><td>74.2 GB</td><td>27 tokens/s</td></tr>
+<tr><td>Gemma 4 31B (dense), Q4_0 QAT</td><td>17.7 GB</td><td>8 tokens/s</td></tr>
+</tbody></table></div>
+<p>The last two lines are the whole argument. The 31B dense model is a quarter of the size of the 122B and about three times slower.</p>
+<h2 id="give-the-gpu-the-memory">Give the GPU the memory</h2>
+<p>In <code>/etc/default/grub</code>, add this to <code>GRUB_CMDLINE_LINUX_DEFAULT</code>, then run <code>update-grub</code> and reboot.</p>
+<div class="code" data-lang=""><pre tabindex="0"><code>amdgpu.gttsize=102400 ttm.pages_limit=26214400 ttm.page_pool_size=26214400</code></pre></div>
+<p>Debian 13&#39;s own kernel and Mesa are too old for the chip, so take both from backports.</p>
+<div class="code" data-lang="sh"><pre tabindex="0"><code>apt install -t trixie-backports linux-image-amd64 firmware-amd-graphics
+apt install -t trixie-backports mesa-vulkan-drivers vulkan-tools
+vulkaninfo --summary    <span class="c"># look for AMD Radeon (RADV ...)</span></code></pre></div>
+<h2 id="build-llama-cpp">Build llama.cpp</h2>
+<div class="code" data-lang="sh"><pre tabindex="0"><code>apt install build-essential cmake git libssl-dev libvulkan-dev glslc spirv-headers
+git clone --depth <span class="n">1</span> https://github.com/ggml-org/llama.cpp
+<span class="k">cd</span> llama.cpp
+cmake -B build -DGGML_VULKAN=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j<span class="s">&#34;$(nproc)&#34;</span>
+cmake --install build --prefix /usr/local
+ldconfig
+llama-server --list-devices    <span class="c"># Vulkan0, with about 100 GB</span></code></pre></div>
+<h2 id="one-server-many-models">One server, many models</h2>
+<p>Router mode is one <code>llama-server</code> that loads the model a request names and unloads the one before. The models live in an ini file.</p>
+<div class="code" data-lang="ini"><pre tabindex="0"><code><span class="c">; /etc/llama/models.ini</span>
+version = <span class="n">1</span>
+
+<span class="k">[*]</span>
+np = <span class="n">1</span>
+ngl = all
+jinja = true
+fit-ctx = <span class="n">65536</span>
+
+<span class="k">[gpt-oss-120b]</span>
+model = /srv/models/openai/gpt-oss-<span class="n">120b</span>/gpt-oss-<span class="n">120b</span>-mxfp4.gguf
+
+<span class="k">[gemma-4-26b-a4b]</span>
+model = /srv/models/google/gemma-<span class="n">4</span>-<span class="n">26b</span>-a4b/gemma-<span class="n">4</span>-<span class="n">26b</span>-a4b-q4_0.gguf</code></pre></div>
+<p>The keys are <code>llama-server</code> flags without the dashes, and <code>[*]</code> applies to every model. <code>fit-ctx</code> is the smallest context a model may get. Above that, llama.cpp gives each one what fits.</p>
+<div class="code" data-lang="sh"><pre tabindex="0"><code>llama-server --models-preset /etc/llama/models.ini --models-max <span class="n">1</span> --host <span class="n">127</span>.<span class="n">0</span>.<span class="n">0</span>.<span class="n">1</span> --port <span class="n">8080</span></code></pre></div>
+<p>Change the paths to the files you downloaded. Then ask for one by name and it&#39;s there after the load.</p>
+<div class="code" data-lang="sh"><pre tabindex="0"><code>curl -s http://<span class="n">127</span>.<span class="n">0</span>.<span class="n">0</span>.<span class="n">1</span>:<span class="n">8080</span>/v1/chat/completions \
+  -H <span class="s">&#39;Content-Type: application/json&#39;</span> \
+  -d <span class="s">&#39;{&#34;model&#34;:&#34;gpt-oss-120b&#34;,&#34;messages&#34;:[{&#34;role&#34;:&#34;user&#34;,&#34;content&#34;:&#34;Ce făcuși azi?&#34;}]}&#39;</span></code></pre></div>
+<h2 id="run-it-as-a-service-that-can-t-phone-home">Run it as a service that can&#39;t phone home</h2>
+<p>Its own user, this machine only, nothing writable but its state directory. Models are downloaded beforehand by a person.</p>
+<div class="code" data-lang="ini"><pre tabindex="0"><code><span class="k">[Service]</span>
+User=llama
+SupplementaryGroups=render video
+ExecStart=/usr/local/bin/llama-server --models-preset /etc/llama/models.ini --models-max <span class="n">1</span> --host <span class="n">127</span>.<span class="n">0</span>.<span class="n">0</span>.<span class="n">1</span> --port <span class="n">8080</span>
+StateDirectory=llama
+Restart=on-failure
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+IPAddressDeny=any
+IPAddressAllow=localhost
+LimitMEMLOCK=infinity</code></pre></div>
+<h2 id="before-you-download-1-tb">Before you download 1 TB</h2>
+<ul>
+<li>Put the models on their own volume. A full <code>/var</code> takes the machine down with it.</li>
+<li>Check every file against its SHA-256. A truncated GGUF loads often enough to waste an afternoon.</li>
+<li>Write your own ten test questions with known answers and run every model through them three times. A model that&#39;s right once in three is the expensive kind of wrong.</li>
+</ul>
+
+    </div>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Made by <a href="https://github.com/vcealicu">Vlad Cealicu</a>, MIT licence. The code, the skills and the directory are all in <a href="https://github.com/vcealicu/craiova.dev">one repository</a>.</p>
+    <p>Works from a terminal too. <code>curl craiova.dev</code></p>
+    <p class="also"><a href="/contribute">Contribute with your agent</a> <a href="/llms.txt">llms.txt</a> <a href="/directory.json">directory.json</a> <a href="/loom">The loom</a> <a href="/oltean">Commit like an Oltean</a></p>
+  </div>
+  <div class="fringe" aria-hidden="true"></div>
+</footer>
+</body>
+</html>

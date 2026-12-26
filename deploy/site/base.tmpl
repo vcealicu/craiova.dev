@@ -1,0 +1,163 @@
+{{define "head"}}<!DOCTYPE html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}{{if ne .Path "/"}} | craiova.dev{{end}}</title>
+<meta name="author" content="Vlad Cealicu">
+<meta name="description" content="{{.Description}}">
+{{if .NoIndex}}<meta name="robots" content="noindex">
+{{else}}<link rel="canonical" href="{{.Self}}">
+{{if not .OnlyEN}}<link rel="alternate" hreflang="en" href="https://www.craiova.dev{{.EN}}">
+<link rel="alternate" hreflang="ro" href="https://www.craiova.dev{{.ROPath}}">
+<link rel="alternate" hreflang="x-default" href="https://www.craiova.dev{{.EN}}">
+{{end}}{{end}}<meta property="og:type" content="{{if .Doc}}article{{else}}website{{end}}">
+<meta property="og:site_name" content="craiova.dev">
+<meta property="og:title" content="{{.Title}}">
+<meta property="og:description" content="{{.Description}}">
+<meta property="og:url" content="{{.Self}}">
+<meta property="og:locale" content="{{if .RO}}ro_RO{{else}}en_GB{{end}}">
+{{if not .OnlyEN}}<meta property="og:locale:alternate" content="{{if .RO}}en_GB{{else}}ro_RO{{end}}">
+{{end}}<meta property="og:image" content="{{.OG}}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{.Alt}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{.Title}}">
+<meta name="twitter:description" content="{{.Description}}">
+<meta name="twitter:image" content="{{.OG}}">{{with .Doc}}{{with .Updated}}
+<meta property="article:modified_time" content="{{.}}">{{end}}{{end}}
+<meta name="theme-color" content="#141a4a">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+{{if not .NoIndex}}{{if not .Game}}{{if ne .Path "/loom"}}{{if ne .Path "/oltean"}}{{if ne .Path "/chat"}}<link rel="alternate" type="text/markdown" href="{{.TwinURL}}">
+{{end}}{{end}}{{end}}{{end}}{{end}}
+<link rel="preload" href="{{.Asset "/fonts/handjet-latin-full-normal.woff2"}}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{.Asset "/css/site.css"}}">
+<script type="module" src="{{.Asset "/js/site.js"}}"></script>
+{{if .Script}}<script type="module" src="{{.Asset (printf "/js/%s.js" .Script)}}"></script>
+{{end}}<script type="application/ld+json">{{.LD}}</script>
+</head>
+<body class="{{.BodyClass}}" data-v="{{.AssetV}}">
+<a class="skip" href="#main">{{.L "Skip to the text" "Sari la text"}}</a>
+<header class="top">
+  <a class="mark" href="{{.U "/"}}"><img src="{{.Asset "/img/logo.svg"}}" width="186" height="30" alt="craiova.dev"></a>
+  <nav aria-label="{{.L "Main" "Principal"}}">
+    <a href="{{.U "/skills"}}"{{if .Here "/skills"}} aria-current="page"{{end}}>{{.L "Skills" "Skill-uri"}}</a>
+    <a href="{{.U "/cookbooks"}}"{{if .Here "/cookbooks"}} aria-current="page"{{end}}>{{.L "Cookbooks" "Rețete"}}</a>
+    <a href="{{.U "/directory"}}"{{if .Here "/directory"}} aria-current="page"{{end}}>{{.L "Directory" "Director"}}</a>
+    <a href="{{.U "/games"}}"{{if .Here "/games"}} aria-current="page"{{end}}>{{.L "Games" "Jocuri"}}</a>
+    <a href="{{.U "/chat"}}"{{if .Here "/chat"}} aria-current="page"{{end}}>#craiova</a>
+  </nav>
+  <div class="tools">
+    {{if not .OnlyEN}}<a class="lang" href="{{if .RO}}{{.EN}}{{else}}{{.ROPath}}{{end}}" lang="{{if .RO}}en{{else}}ro{{end}}" hreflang="{{if .RO}}en{{else}}ro{{end}}">{{if .RO}}English{{else}}Română{{end}}</a>{{end}}
+    <button class="shell-open" type="button" hidden title="{{.L "Open the shell" "Deschide shell-ul"}} (~)">~$</button>
+  </div>
+</header>
+{{end}}
+
+{{define "foot"}}
+<footer class="foot">
+  <div class="wrap">
+    <p>{{.L "Made by" "Făcut de"}} <a href="https://github.com/vcealicu">Vlad Cealicu</a>{{.L ", MIT licence. The code, the skills and the directory are all in " ", licență MIT. Codul, skill-urile și directorul sunt toate în "}}<a href="{{.Repo}}">{{.L "one repository" "același repo"}}</a>.</p>
+    <p>{{.L "Works from a terminal too." "Merge și din terminal."}} <code>curl craiova.dev</code></p>
+    <p class="also"><a href="{{.U "/contribute"}}">{{.L "Contribute with your agent" "Contribuie cu agentul tău"}}</a> <a href="/llms.txt">llms.txt</a> <a href="/directory.json">directory.json</a> <a href="{{.U "/loom"}}">{{.L "The loom" "Războiul"}}</a> <a href="{{.U "/oltean"}}">{{.L "Commit like an Oltean" "Commit ca-n Oltenia"}}</a></p>
+  </div>
+  <div class="fringe" aria-hidden="true"></div>
+</footer>
+</body>
+</html>
+{{end}}
+
+{{define "skillrows"}}<ul class="rows">
+{{range .Skills}}  <li>
+    <canvas class="glyph" data-seed="{{.Slug}}" width="15" height="15" aria-hidden="true"></canvas>
+    <div>
+      <h3><a href="/skills/{{.Slug}}">{{.Slug}}</a></h3>
+      <p>{{.Description}}</p>
+    </div>
+    <button class="copy" type="button" data-copy="curl -fsSL --create-dirs -o ~/.claude/skills/{{.Slug}}/SKILL.md https://www.craiova.dev/skills/{{.Slug}}/SKILL.md">{{$.L "Copy install" "Copiază comanda"}}</button>
+  </li>
+{{end}}</ul>{{end}}
+
+{{define "cookrows"}}<ul class="recipes">
+{{range .Cookbooks}}  <li><a href="/cookbooks/{{.Slug}}">
+    <canvas class="glyph" data-seed="{{.Slug}}" width="15" height="15" aria-hidden="true"></canvas>
+    <h3>{{.Title}}</h3>
+    <p>{{.Description}}</p>
+  </a></li>
+{{end}}</ul>{{end}}
+
+{{define "cabinets"}}<ul class="cabinets">
+{{range slice .Games 0 4}}  <li><a href="{{$.U "/games"}}/{{.ID}}">
+    <span class="screen"><canvas data-poster="{{.ID}}" width="96" height="72" aria-hidden="true"></canvas></span>
+    <h3>{{$.L .EN .RO}}</h3>
+    <p>{{$.L .BlurbEN .BlurbRO}}</p>
+  </a></li>
+{{end}}</ul>{{end}}
+
+{{define "loombox"}}<form class="loombox">
+  <div class="loomform">
+    <label for="loom-in">{{.L "Your name, or any words" "Numele tău sau orice cuvinte"}}</label>
+    <input id="loom-in" type="text" maxlength="60" autocomplete="off" spellcheck="false" value="Craiova">
+    <div class="buttons">
+      <button type="button" class="btn" data-loom="save">{{.L "Download PNG" "Descarcă PNG"}}</button>
+      <button type="button" class="btn quiet" data-loom="random">{{.L "Surprise me" "Una la întâmplare"}}</button>
+    </div>
+    <p class="note" data-loom="note" aria-live="polite"></p>
+  </div>
+  <div class="hang"><canvas class="carpet" data-loom="canvas" role="img" aria-label="{{.L "The woven carpet" "Scoarța țesută"}}"></canvas><div class="fringe" aria-hidden="true"></div></div>
+</form>{{end}}
+
+{{define "olteanbox"}}<div class="oltean">
+  <label for="olt-in">{{.L "A commit message in standard Romanian" "Un mesaj de commit, în româna standard"}}</label>
+  <input id="olt-in" type="text" maxlength="200" autocomplete="off" spellcheck="false" lang="ro" value="am reparat bug-ul și am șters node_modules">
+  <output for="olt-in" class="olt-out" lang="ro">reparai bug-ul și ștersei node_modules</output>
+  <p class="chips"><span>{{.L "Try" "Încearcă"}}</span>
+    <button type="button" data-olt="n-am testat, dar a mers la mine">n-am testat, dar a mers la mine</button>
+    <button type="button" data-olt="am dat deploy vineri și s-a stricat tot">am dat deploy vineri și s-a stricat tot</button>
+    <button type="button" data-olt="l-am rescris în Go">l-am rescris în Go</button>
+  </p>
+</div>{{end}}
+
+{{define "pick"}}{{with .Pick}}<div class="pick">
+  <canvas data-poster="harvest" width="96" height="60" aria-hidden="true"></canvas>
+  <div><h3>{{$.L "The best place to code is" "Cel mai bun loc în care să scrii cod e"}} <a href="{{.URL}}">{{.Name}}</a></h3>
+  <p>{{$.L "Robert makes the best coffee in Craiova." "Robert face cea mai bună cafea din Craiova."}} {{.Where}}.</p></div>
+</div>{{end}}{{end}}
+
+{{define "sendbox"}}<div class="sendbox">
+  <p>{{.L "Paste this into your agent" "Lipește asta în agentul tău"}}</p>
+  <blockquote>{{.Prompt}}</blockquote>
+  <button class="btn copy-big" type="button" data-copy="{{.Prompt}}">{{.L "Copy the prompt" "Copiază promptul"}}</button>
+</div>{{end}}
+
+{{define "chatbox"}}<div class="irc" data-chat hidden>
+  <div class="bar"><span>mPRAZ32 - [#craiova<span class="count"></span>]</span><span class="deco" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+  <p class="topic"></p>
+  <div class="ircbody">
+    <div class="log" role="log" tabindex="0" aria-label="{{.L "Messages in #craiova" "Mesajele de pe #craiova"}}"></div>
+    <ul class="nicks" aria-label="{{.L "Who's here" "Cine e aici"}}"></ul>
+  </div>
+  <form class="enter">
+    <label>Nick <input name="nick" maxlength="16" required autocomplete="off" spellcheck="false"></label>
+    <label><abbr title="{{.L "Years of code, stack, Linux" "Ani de cod, stack, Linux"}}">A/S/L pls</abbr> <input name="asl" maxlength="40" autocomplete="off" placeholder="12 / Go / Debian"></label>
+    <button type="submit">/join #craiova</button>
+    <label class="keyfile">{{.L "Load a key file" "Încarcă o cheie"}}<input type="file" accept=".json,application/json"></label>
+  </form>
+  <form class="line" hidden><label class="me" for="chat-line"></label><input id="chat-line" maxlength="300" autocomplete="off"><button type="submit">{{.L "Send" "Trimite"}}</button></form>
+  <div class="yours" hidden><span></span><button type="button">/register</button><button type="button">{{.L "Save the key file" "Salvează cheia"}}</button></div>
+  <p class="said" role="status"></p>
+</div>
+<p class="note chatdown" hidden>{{.L "The chat isn't answering right now. Try again in a minute." "Chatul nu răspunde acum. Mai încearcă într-un minut."}}</p>{{end}}
+
+{{define "crts"}}<ol class="crts">
+{{range .Games}}  <li><a href="{{$.U "/games"}}/{{.ID}}">
+    <span class="crt"><span class="tube"><canvas data-poster="{{if eq .ID "harvest"}}rush{{else}}{{.ID}}{{end}}" data-demo="{{.ID}}" width="96" height="72" aria-hidden="true"></canvas></span><span class="led" aria-hidden="true"></span></span>
+    <h2>{{$.L .EN .RO}}</h2>
+    <p>{{$.L .BlurbEN .BlurbRO}}</p>
+  </a></li>
+{{end}}</ol>{{end}}
