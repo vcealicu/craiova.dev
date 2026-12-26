@@ -11,6 +11,7 @@ SRC_DIR="$PROJECT_DIR/public"
 DEST_DIR="/var/www/craiova.dev/public"
 NGINX_SRC="$DEPLOY_DIR/nginx.conf"
 NGINX_DEST="/etc/nginx/sites-available/www.craiova.dev"
+NGINX_BAK="$NGINX_DEST.bak"
 SITE_URL="https://www.craiova.dev"
 
 echo ""
@@ -69,12 +70,25 @@ if [ -f "$NGINX_SRC" ]; then
     if ! cmp -s "$NGINX_SRC" "$NGINX_DEST" 2>/dev/null; then
         echo ""
         echo "> NGINX CONFIG..."
+        if [ -f "$NGINX_DEST" ]; then
+            sudo cp "$NGINX_DEST" "$NGINX_BAK"
+        fi
         sudo cp "$NGINX_SRC" "$NGINX_DEST"
-        if sudo nginx -t 2>&1 | grep -q "successful"; then
+        if nginx_out=$(sudo nginx -t 2>&1); then
             sudo systemctl reload nginx
+            sudo rm -f "$NGINX_BAK"
             echo "  [⚡] nginx deployed & reloaded"
         else
-            echo "  [✗] nginx config invalid — not reloaded"
+            # Put the old config back so a later nginx restart still works
+            # and the next deploy doesn't report "unchanged"
+            if [ -f "$NGINX_BAK" ]; then
+                sudo mv "$NGINX_BAK" "$NGINX_DEST"
+            else
+                sudo rm -f "$NGINX_DEST"
+            fi
+            echo "$nginx_out"
+            echo "  [✗] nginx config invalid — previous config restored, not reloaded"
+            exit 1
         fi
     else
         echo ""
