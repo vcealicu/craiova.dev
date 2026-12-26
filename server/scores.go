@@ -21,8 +21,8 @@ import (
 
 const keepScores = 50
 
-// The most a person could plausibly get. Past it the score is refused, politely.
-var maxScore = map[string]int{"suveica": 30000, "gropi": 1000, "bugs": 1500, "cobilita": 1500, "perechi": 2000, "prazul": 370, "podul": 5000, "tramvaiul": 3000, "facui": 1000, "monolitul": 20000, "harvest": 2000, "blocul": 500, "pisica": 500}
+// More than a person could get, with room to spare, because refusing a real score is worse than keeping a silly one.
+var maxScore = map[string]int{"suveica": 30000, "gropi": 3000, "bugs": 5000, "cobilita": 5000, "perechi": 5000, "prazul": 370, "podul": 20000, "tramvaiul": 5000, "facui": 3000, "monolitul": 20000, "harvest": 5000, "blocul": 1000, "pisica": 1000}
 
 type score struct {
 	Game  string `json:"game"`
@@ -127,6 +127,10 @@ func (b *board) add(s score) (int, error) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	t := b.tables[s.Game]
+	// The page sends again when it didn't get an answer, and the first one may have been saved.
+	if i := slices.IndexFunc(t, func(o score) bool { return o.Name == s.Name && o.Score == s.Score && o.At == s.At }); i >= 0 {
+		return i + 1, nil
+	}
 	if len(t) == keepScores && t[len(t)-1].Score >= s.Score {
 		return 0, nil
 	}
