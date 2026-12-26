@@ -32,7 +32,7 @@ Every page has a Markdown twin at the same address with .md on the end, and answ
 
 ## For people
 
-- [Games](https://www.craiova.dev/games): twelve of them
+- [Games](https://www.craiova.dev/games): thirteen of them
 - [Chat](https://www.craiova.dev/chat): one public channel, #craiova
 - [The loom](https://www.craiova.dev/loom): a carpet from any words
 - [Repository](https://github.com/vcealicu/craiova.dev): add an entry with a pull request

@@ -33,6 +33,17 @@
   ],
   "games": [
     {
+      "id": "suveica",
+      "en": "Suveica",
+      "ro": "Suveica",
+      "blurb_en": "You're the shuttle on a loom. Make up a pattern, then weave its opposite, row after row. Your pattern is also the tune.",
+      "blurb_ro": "Ești suveica de la război. Faci un model, apoi îl țeși invers, rând după rând. Modelul tău e și melodia.",
+      "how_en": "Tap or Space changes the thread. The first row is yours. After that every stitch has to be the other colour from the one under it. More changes pay more, and moths eat stitches.",
+      "how_ro": "Atinge sau apasă Space ca să schimbi firul. Primul rând e al tău. Apoi fiecare ochi trebuie să aibă cealaltă culoare față de cel de sub el. Cu mai multe schimbări iei mai multe puncte, iar moliile mai mănâncă din ochiuri.",
+      "unit_en": "points",
+      "unit_ro": "puncte"
+    },
+    {
       "id": "gropi",
       "en": "Potholes",
       "ro": "Gropi",

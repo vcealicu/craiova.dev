@@ -23,6 +23,7 @@ Cine face software în Craiova, unde înveți și unde te întâlnești cu alți
 
 ## Jocuri
 
+- [Suveica](https://www.craiova.dev/ro/games/suveica): Ești suveica de la război. Faci un model, apoi îl țeși invers, rând după rând. Modelul tău e și melodia.
 - [Gropi](https://www.craiova.dev/ro/games/gropi): Strada fu reparată săptămâna trecută. Fugi pe ea și sari ce uitară.
 - [Bug-uri în producție](https://www.craiova.dev/ro/games/bugs): Ies din servere și le atingi până nu ajung la client. De pisică nu te lega.
 - [Cobilița](https://www.craiova.dev/ro/games/cobilita): Două coșuri la cobiliță și toată grădina pică deodată. Praji, gutui, ardei, prinde ce poți.
