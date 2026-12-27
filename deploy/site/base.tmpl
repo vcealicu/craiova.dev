@@ -52,6 +52,7 @@
     <a href="{{.U "/cookbooks"}}"{{if .Here "/cookbooks"}} aria-current="page"{{end}}>{{.L "Cookbooks" "Rețete"}}</a>
   </nav>
   <div class="tools">
+    <a class="plus" href="{{.U "/contribute"}}"{{if .Here "/contribute"}} aria-current="page"{{end}}><b aria-hidden="true">+</b><span>{{.L "Add" "Adaugă"}}</span></a>
     {{if not .OnlyEN}}<a class="lang" href="{{if .RO}}{{.EN}}{{else}}{{.ROPath}}{{end}}" lang="{{if .RO}}en{{else}}ro{{end}}" hreflang="{{if .RO}}en{{else}}ro{{end}}">{{if .RO}}English{{else}}Română{{end}}</a>{{end}}
     <button class="shell-open" type="button" hidden title="{{.L "Open the shell" "Deschide shell-ul"}} (~)">~$</button>
   </div>
@@ -63,7 +64,7 @@
   <div class="wrap">
     <p>{{.L "Kept by" "Ținut de"}} <a href="https://github.com/vcealicu">Vlad Cealicu</a>{{.L ". Open source, MIT licence. The code, the skills and the directory are all in " ". Open source, licență MIT. Codul, skill-urile și directorul sunt toate în "}}<a href="{{.Repo}}">{{.L "one repository" "același repo"}}</a>.</p>
     <p>{{.L "Works from a terminal too." "Merge și din terminal."}} <code>curl craiova.dev</code></p>
-    <p class="also"><a href="{{.U "/contribute"}}">{{.L "Contribute with your agent" "Contribuie cu agentul tău"}}</a> <a href="/llms.txt">llms.txt</a> <a href="/directory.json">directory.json</a> <a href="{{.U "/loom"}}">{{.L "The loom" "Războiul"}}</a> <a href="{{.U "/oltean"}}">{{.L "Commit like an Oltean" "Commit ca-n Oltenia"}}</a></p>
+    <p class="also"><a href="{{.U "/contribute"}}">{{.L "Add something" "Adaugă ceva"}}</a> <a href="/llms.txt">llms.txt</a> <a href="/directory.json">directory.json</a> <a href="{{.U "/loom"}}">{{.L "The loom" "Războiul"}}</a> <a href="{{.U "/oltean"}}">{{.L "Commit like an Oltean" "Commit ca-n Oltenia"}}</a></p>
   </div>
   <div class="fringe" aria-hidden="true"></div>
 </footer>

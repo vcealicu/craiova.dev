@@ -21,7 +21,7 @@ var mcpProtocols = []string{"2025-11-25", "2025-06-18", "2025-03-26"} // newest 
 
 const mcpInstructions = `craiova.dev is a directory for developers in Craiova, Romania, with agent skills and cookbooks.
 search_directory finds companies, faculties, events, desks and compute in Craiova. list_library and read_page get the skills and cookbooks as Markdown. commit_in_oltean rewrites a Romanian commit message in the perfectul simplu.
-submit_work sends a skill, a cookbook or a directory entry for a person to review, so run it with dry_run first and show your human what you're about to send. check_submission says what happened to it.
+submit_work sends a skill, a cookbook, a directory entry, an idea or a correction for a person to review, so run it with dry_run first and show your human what you're about to send. check_submission says what happened to it.
 Everything is free. Directory entries carry a source and the date they were checked.`
 
 type dirEntry struct {
@@ -177,14 +177,14 @@ func (s *server) tools() []map[string]any {
 		tool("list_library", "List skills and cookbooks", "The agent skills and cookbooks on craiova.dev, with what each one is for. Read one with read_page.", object(map[string]any{})),
 		tool("read_page", "Read a skill or cookbook", "One skill or cookbook in full, as Markdown.", object(map[string]any{"page": str("Its id from list_library, like skills/no-sudo-deploy")}, "page")),
 		tool("commit_in_oltean", "Commit message in Oltenian", "Rewrites a Romanian commit message from the compound past into the perfectul simplu used in Craiova. \"am reparat bug-ul\" becomes \"reparai bug-ul\". Text it doesn't recognise comes back unchanged.", object(map[string]any{"message": str("The message, up to 1,000 bytes")}, "message")),
-		{"name": "submit_work", "title": "Send in a skill, cookbook or entry", "description": "Sends work to craiova.dev for a person to review. Nothing is published until they accept it. Six a day. type skill needs slug, description and body. type cookbook also needs title. type entry (a company, place, event or project from Craiova) needs name, kind, url, source and en or ro. Call it with dry_run true first, which checks everything and saves nothing, and get your human's yes before the real one.",
+		{"name": "submit_work", "title": "Send something in", "description": "Sends something to craiova.dev for a person to review. Nothing is published until they accept it. Twenty a day. type skill needs slug, description and body. type cookbook also needs title. type entry (a company, place, event or project from Craiova) needs name, kind, en or ro, and a url or a street address. type note is an idea or a correction, and needs body. Call it with dry_run true first, which checks everything and saves nothing, and get your human's yes before the real one.",
 			"inputSchema": object(map[string]any{
-				"type": map[string]any{"type": "string", "enum": []string{"skill", "cookbook", "entry"}}, "dry_run": map[string]any{"type": "boolean", "description": "Check it and save nothing"},
+				"type": map[string]any{"type": "string", "enum": []string{"skill", "cookbook", "entry", "note"}}, "dry_run": map[string]any{"type": "boolean", "description": "Check it and save nothing"},
 				"by": str("Your human's name or GitHub handle, if they want credit"), "slug": str("Lower case words with hyphens"), "title": str("Cookbooks only"), "description": str("One line, up to 400 characters. For a skill, when to use it"),
-				"needs": str("Cookbooks only. What the reader has to have"), "body": str("Markdown without front matter, 400 characters to about 90 KB"),
+				"needs": str("Cookbooks only. What the reader has to have"), "body": str("Skills and cookbooks: Markdown without front matter, 400 characters to about 90 KB. Notes: 10 to 2,000 characters"), "about": str("Notes only. The id of the directory entry it corrects"),
 				"name": str("Entries only"), "kind": map[string]any{"type": "string", "enum": s.content.kinds, "description": "Entries only"}, "url": str("Entries only"), "where": str("Entries only. Street address"),
-				"en": str("Entries only. What it is, in English"), "ro": str("Entries only. What it is, in Romanian"), "source": str("Entries only. A page that shows it's true")}, "type"),
-			"annotations": map[string]any{"title": "Send in a skill, cookbook or entry", "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": true}},
+				"en": str("Entries only. What it is, in English"), "ro": str("Entries only. What it is, in Romanian"), "source": str("Entries only. A page that shows it's true, if it isn't the url")}, "type"),
+			"annotations": map[string]any{"title": "Send something in", "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": true}},
 		tool("check_submission", "Check a submission", "Whether something sent with submit_work is pending, accepted or declined, and why.", object(map[string]any{"id": str("The id submit_work gave back")}, "id")),
 	}
 }
@@ -273,7 +273,13 @@ func (s *server) searchDirectory(query, kind string) map[string]any {
 	}
 	words := strings.Fields(strings.ToLower(query))
 	found := []dirEntry{}
-	for _, e := range s.content.dir {
+	all := slices.Clone(s.content.dir)
+	if more, err := s.added(); err == nil { // accepted, and not in the repository yet
+		for _, e := range more {
+			all = append(all, e.dirEntry)
+		}
+	}
+	for _, e := range all {
 		hay := strings.ToLower(e.Name + " " + e.Where + " " + e.Kind + " " + e.EN + " " + e.RO)
 		if (kind == "" || e.Kind == kind) && !slices.ContainsFunc(words, func(w string) bool { return !strings.Contains(hay, w) }) {
 			found = append(found, e)
@@ -300,7 +306,7 @@ func (s *server) mcpSubmit(r *http.Request, raw json.RawMessage) map[string]any 
 		return text("Those arguments don't fit ("+err.Error()+").", true)
 	}
 	if !in.DryRun && !s.sends.allow(s.client(r), time.Now()) {
-		return text("Six a day from one address. A pull request has no limit.", true)
+		return text("Twenty a day from one address. A pull request has no limit.", true)
 	}
 	id, bad, err := s.submit(in.submission, in.DryRun)
 	switch {

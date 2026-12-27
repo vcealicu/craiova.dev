@@ -95,6 +95,12 @@ var games = []game{
 		"Tap or Space changes the thread. The first row is yours. After that every stitch has to be the other colour from the one under it. More changes pay more, and moths eat stitches.",
 		"Atinge sau apasă Space ca să schimbi firul. Primul rând e al tău. Apoi fiecare ochi trebuie să aibă cealaltă culoare față de cel de sub el. Cu mai multe schimbări iei mai multe puncte, iar moliile mai mănâncă din ochiuri.",
 		"points", "puncte"},
+	{"tiramisu", "Tiramisarie", "Tiramisarie",
+		"Alin has a queue at the counter. Dunk the biscuits, spread the cream, dust the cocoa, and don't let anything fall into the coffee.",
+		"Alin are coadă la tejghea. Înmoaie pișcoturile, întinde crema, dă cu cacao și vezi să nu-ți cadă ceva în cafea.",
+		"Hold your finger, the mouse or Space to dunk, and let go while the coffee is between the marks. Hold for cream, tap for cocoa and salt. A clean tray pays more every time and gives you a life back.",
+		"Ține apăsat cu degetul, cu mouse-ul sau pe Space ca să înmoi și dă drumul cât e cafeaua între semne. La cremă ții apăsat, la cacao și la sare atingi. O tavă fără greșeală aduce tot mai mult și îți dă o viață înapoi.",
+		"points", "puncte"},
 	// the next four are the easy ones, and the site says so
 	{"gropi", "Potholes", "Gropi",
 		"The road was fixed last week. Run down it and jump whatever wasn't.",
@@ -516,7 +522,7 @@ func build(root, out string) (int, error) {
 
 	home := page{site: s, Path: "/", BodyClass: "home", Script: "home",
 		Title:       "craiova.dev, the developer and AI directory for Craiova || craiova.dev, directorul de programatori și AI din Craiova",
-		Description: "Who builds software in Craiova, Romania, where to learn, meet and sit with a laptop, a bit of history, a chat, thirteen games and skills for your AI agent. || Cine face software în Craiova, unde înveți, unde te întâlnești cu alții și unde stai cu laptopul. Plus istorie, chat, 13 jocuri și skill-uri pentru agentul tău."}
+		Description: "Who builds software in Craiova, Romania, where to learn, meet and sit with a laptop, a bit of history, a chat, fourteen games and skills for your AI agent. || Cine face software în Craiova, unde înveți, unde te întâlnești cu alții și unde stai cu laptopul. Plus istorie, chat, 14 jocuri și skill-uri pentru agentul tău."}
 	if err := w.page("home", home, twinHome); err != nil {
 		return 0, err
 	}
@@ -559,8 +565,8 @@ func build(root, out string) (int, error) {
 		}
 	}
 
-	dir := page{site: s, Path: "/directory", Title: "Who builds software in Craiova || Cine face software în Craiova",
-		Description: "IT companies, computing courses, robotics teams, hackathons, coworking and cafés for laptops in Craiova, each with a source and the date it was checked. || Firme IT, facultăți, echipe de robotică, hackathoane, coworking și cafenele cu laptop în Craiova, fiecare cu sursă și data verificării.", Script: "directory"}
+	dir := page{site: s, Path: "/directory", Title: "What's in Craiova || Ce găsești în Craiova",
+		Description: "IT companies, computing courses, robotics teams, hackathons, coworking, coffee and cakes in Craiova, each with a source and the date it was checked. || Firme IT, facultăți, echipe de robotică, hackathoane, coworking, cafea și prăjituri în Craiova, fiecare cu sursă și data verificării.", Script: "directory"}
 	var items []any
 	for i, e := range s.Dir.Entries {
 		thing := map[string]any{"@type": map[string]string{"learn": "EducationalOrganization", "work": "Organization", "place": "LocalBusiness", "compute": "Organization", "made": "CreativeWork"}[e.Kind], "name": e.Name, "url": e.URL, "description": e.EN}
@@ -582,8 +588,8 @@ func build(root, out string) (int, error) {
 		return 0, err
 	}
 
-	hall := page{site: s, Path: "/games", Title: "Sala de net, thirteen browser games and a chat || Sala de net, 13 jocuri în browser și un chat",
-		Description: "An internet café from Craiova in 1999, with thirteen arcade games, leaderboards and the #craiova chat channel. Free, no account. || O sală de net din Craiova anului 1999, cu 13 jocuri arcade, clasamente și canalul #craiova. Gratis și fără cont.", Script: "games", BodyClass: "arcade"}
+	hall := page{site: s, Path: "/games", Title: "Sala de net, fourteen browser games and a chat || Sala de net, 14 jocuri în browser și un chat",
+		Description: "An internet café from Craiova in 1999, with fourteen arcade games, leaderboards and the #craiova chat channel. Free, no account. || O sală de net din Craiova anului 1999, cu 14 jocuri arcade, clasamente și canalul #craiova. Gratis și fără cont.", Script: "games", BodyClass: "arcade"}
 	hall.JSONLD = ld("CollectionPage")
 	if err := w.page("games", hall, twinGames); err != nil {
 		return 0, err
@@ -605,10 +611,16 @@ func build(root, out string) (int, error) {
 	if err := w.page("chat", talk, nil); err != nil {
 		return 0, err
 	}
-	send := page{site: s, Path: "/contribute", Title: "Contribute with your agent || Contribuie cu agentul tău", Script: "contribute",
-		Description: "Send a skill, a cookbook or a place in Craiova to craiova.dev. Your agent can write it up and submit it, and a person reviews it. || Trimite un skill, o rețetă sau un loc din Craiova pe craiova.dev. Agentul tău le poate scrie și trimite, iar un om le verifică."}
+	send := page{site: s, Path: "/contribute", Title: "Add something || Adaugă ceva", Script: "contribute",
+		Description: "Add a place, a company, an event, your project or an idea to craiova.dev. No account, and it takes a minute. || Adaugă pe craiova.dev un loc, o firmă, un eveniment, proiectul tău sau o idee. Fără cont, într-un minut."}
 	send.JSONLD = ld("WebPage")
 	if err := w.page("contribute", send, twinContribute); err != nil {
+		return 0, err
+	}
+
+	desk := page{site: s, Path: "/review", Title: "To review || De citit", Description: "For whoever has the key.", NoIndex: true, Script: "review"}
+	desk.JSONLD = ld("WebPage")
+	if err := w.page("review", desk, nil); err != nil {
 		return 0, err
 	}
 

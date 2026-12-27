@@ -1,6 +1,7 @@
 # Sala de net
 
 - [Suveica](https://www.craiova.dev/games/suveica): You're the shuttle on a loom. Make up a pattern, then weave its opposite, row after row. Your pattern is also the tune.
+- [Tiramisarie](https://www.craiova.dev/games/tiramisu): Alin has a queue at the counter. Dunk the biscuits, spread the cream, dust the cocoa, and don't let anything fall into the coffee.
 - [Potholes](https://www.craiova.dev/games/gropi): The road was fixed last week. Run down it and jump whatever wasn't.
 - [Bugs in Production](https://www.craiova.dev/games/bugs): They climb out of the servers and you tap them before they reach the client. Leave the cat alone.
 - [The Cobiliță](https://www.craiova.dev/games/cobilita): Two baskets on a wooden yoke, and the whole garden is falling. Leeks, quinces, peppers, catch what you can.

@@ -13,6 +13,7 @@ export const SPRITE = {
   student: ['...kkkkk...', '..kkkkkkk..', '..kcccccc..', '..koocoo...', '..kcccccc..', '....ccc....', '..lllllll..', '.lllollllll', '.ll.lll.cc.', '.cc.lllaaa.', '....lllaaa.', '...bbbbb...', '...bb.bb...', '...bb.bb...', '...bb.bb...', '...oo.oo...'],
   worker: ['...yyyyy...', '..yyyyyyy..', '..ccccccc..', '..ckccckc..', '..cccccc...', '...ukkkc...', '..bbybybb..', '.bbbybybbb.', '.bbbbbbbbb.', '.cc.bbb.cc.', '....bbb....', '...bbbbb...', '...bb.bb...', '...bb.bb...', '...bb.bb...', '...kk.kk...'],
   robert: ['...uuuuu...', '..uuuuuuu..', '..ucccccu..', '..ckccckc..', '..uccccuu..', '...uuuuu...', '..ooooooo..', '.ooonnnooo.', '.ooonnnoooy', '.cc.nnn.cwo', '....nnn..oo', '...nnnnn...', '...nn.nn...', '...ii.ii...', '...ii.ii...', '...kk.kk...'],
+  alin: ['...ooooo...', '..ooooooo..', '..ooooooo..', '...ooooo...', '..ccccccc..', '..ckccckc..', '..ccccccc..', '...ccrcc...', '..ooooooo..', '.oommmmmoo.', '.oommmmmoo.', '.cc.mmm.cc.', '....mmm....', '...nn.nn...', '...nn.nn...', '...kk.kk...'],
   gamer: ['..kkkkkkk..', '.kkkkkkkkk.', '.kkcccccck.', '.kckccckck.', '..ccccccc..', '....ccc....', '..kkkkkkk..', '.kkkmmmkkk.', '.kkkmmmkkk.', '.kk.kkk.kk.', '.cc.kkk.cc.', '...bbbbb...', '...bb.bb...', '...bb.bb...', '...bb.bb...', '...oo.oo...'],
   cat: ['w...w......w', 'wwwww......w', 'wkwkw......w', 'wwpww.....ww', '.wwwwwwwwww.', '..wyywyyww..', '..wwwwwwww..', '..w.w..w.w..', '..w.w..w.w..'],
   catSit: ['w...w.....', 'wwwww.....', 'wkwkw.....', 'wwpww.....', '.wwww....w', '.wyyww...w', '.wwwyww.ww', '.wwwwwwww.', '.ww.wwww..'],

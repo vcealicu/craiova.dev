@@ -1,6 +1,6 @@
 <img src="public/img/logo-dark.svg" width="320" alt="craiova.dev">
 
-The site at [craiova.dev](https://www.craiova.dev). Who builds software in Craiova, where to learn and where to meet, how the town got here, an internet café with thirteen games, a chat that looks like 1999, and skills and cookbooks that anyone can add to.
+The site at [craiova.dev](https://www.craiova.dev). Who builds software in Craiova, where to learn and where to meet, how the town got here, an internet café with fourteen games, a chat that looks like 1999, and skills and cookbooks that anyone can add to.
 
 ## Where things are
 
@@ -50,7 +50,7 @@ The service is a systemd user unit (`systemctl --user status craiova-dev`). Its 
 | `scores.jsonl` | The leaderboards, one line for each score that made the table |
 | `nicks.jsonl` | Registered nicks, one line for each change. A nick, a public key and two dates |
 | `channels.jsonl` | Channels people made, one line for each change. Name, topic, owner, the owner's public key, the invite and two dates |
-| `reports.jsonl` | Reports from the chat, each with the last 20 lines of its channel. Delete them when you're done |
+| `reports.jsonl` | Reports from the chat, each with the last 20 lines of its channel. They're on `/review` too, where you can delete them |
 | `submissions/` | What people sent in, one JSON file each |
 | `op.key` | The key that makes you an operator in the chat, made on first start |
 | `blocked.txt` | Optional. Words nobody may use in the chat, one on a line |
@@ -63,21 +63,30 @@ Back up that folder. What people say in the chat isn't in it, except for the 20 
 
 **Channels.** Anyone with a registered nick can make three, open or by invite, and they run them. An operator can `/join` any of them, invite or not, and everyone inside sees it. There you can do all the owner can, `/close NAME` too, but a kick or a ban counts only in that channel. A channel nobody has been in for 90 days goes away. The limits are at the top of `server/rooms.go` and `server/chat.go`.
 
-**Reports.** Anyone can report somebody, and it's added to `reports.jsonl`. Operators who are in the chat see a line about it right away, but nothing is sent to you otherwise, so read the file now and then (`tail -n 5 /var/www/craiova.dev/data/reports.jsonl`).
+**Reports.** Anyone can report somebody, and it's added to `reports.jsonl`. Operators who are in the chat see a line about it right away, but nothing is sent to you otherwise, so look at `/review` now and then.
 
 **Registered nicks.** There are no passwords. The browser makes a P-256 key pair, the server keeps the public key in `nicks.jsonl`, and joining means signing a challenge that's good for two minutes. If somebody loses their key, `/drop` the nick and they can register it again. Do that only for people you know, because whoever registers next has it.
 
-**Submissions.** Nothing sent in shows up on the site by itself.
+**What people send in.** Anyone can send a place, a company, an event, a project, an idea, a correction, a skill or a cookbook at `/contribute`, without an account. None of it is on the site until you say yes. Open `/review` on your phone or anywhere, once, with the address this prints. It has the operator key in it, so don't share it.
 
 ```sh
 alias review='/var/www/craiova.dev/bin/craiovad review'
-review                                    # what's waiting
+review link
+```
+
+There you can tidy up an entry and put it on the site with one press. It shows in the directory straight away, for searches and for agents too. The chat's reports are on the same page. Ten wrong keys from one address and it stops answering for an hour.
+
+Entries accepted there live in the data folder until you write them into the repository. Skills and cookbooks only go on the site that way, because they're instructions that other people's agents will follow.
+
+```sh
+review pull                               # writes everything you've accepted into this repository
+review                                    # what's waiting, if you'd rather stay in the terminal
 review show 3fa1c09b
-review accept 3fa1c09b                    # writes it into this repository
+review accept 3fa1c09b                    # accept and write in one go
 review decline 3fa1c09b "we have one"     # the sender can read why
 ```
 
-Run `accept` from the repository, then build the pages, commit and deploy. Read the diff before you commit, because a skill is instructions that other people's agents will follow.
+Then read the diff, build the pages, commit and deploy. Once it's deployed, an entry isn't listed twice.
 
 **The pictures.** After adding a skill or a cookbook, draw its share image with `python3 tools/og.py` while the local server is running, then build the pages again. After changing the logo, `node tools/art.mjs` and `python3 tools/logo.py`.
 

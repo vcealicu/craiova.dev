@@ -75,8 +75,8 @@ func twinDirectory(p page) string {
 
 func twinContribute(p page) string {
 	return "# " + p.Title + "\n\n" + p.L(
-		"Anyone can send in a skill, a cookbook or a directory entry, with an agent or without. A person reads every one before it goes on the site.",
-		"Oricine poate trimite un skill, o rețetă sau o intrare în director, cu agent sau fără. Un om citește tot înainte să apară pe site.") + `
+		"Anyone can send in a place, a company, an event, a project, an idea, a correction, a skill or a cookbook, with an agent or without. A person reads every one before it goes on the site.",
+		"Oricine poate trimite un loc, o firmă, un eveniment, un proiect, o idee, o corectură, un skill sau o rețetă, cu agent sau fără. Un om citește tot înainte să apară pe site.") + `
 
 ## With an agent
 
@@ -88,20 +88,23 @@ POST ` + siteURL + `/api/submit with JSON. Add "dry_run": true to check it witho
 
 | Field | For | What |
 | --- | --- | --- |
-| type | all | skill, cookbook or entry |
+| type | all | entry, note, skill or cookbook |
 | by | all | Name or GitHub handle for the credit. Optional |
 | slug | skill, cookbook | Lower case words with hyphens |
 | title | cookbook | 5 to 80 characters |
 | description | skill, cookbook | One line, 40 to 400 characters. For a skill, when to use it |
 | needs | cookbook | What the reader has to have. Optional |
 | body | skill, cookbook | Markdown without front matter, 400 characters to about 90 KB |
-| name, url | entry | What it's called and where it lives |
+| name | entry | What it's called |
+| url | entry | Its page. Optional if there's an address |
 | kind | entry | learn, meet, work, place, compute or made |
-| where | entry | Street address. Optional |
+| where | entry | Street address. Optional if there's a url |
 | en, ro | entry | What it is, in English and in Romanian. One is enough |
-| source | entry | A page that shows it's true |
+| source | entry | A page that shows it's true. Optional, the url is used if it's missing |
+| body | note | An idea or a correction, 10 to 2,000 characters |
+| about | note | The id of the entry it corrects. Optional |
 
-A refusal lists everything to fix. An accepted one answers with an id, and GET ` + siteURL + `/api/submit/ID says whether it's pending, accepted or declined. Six a day from one address.
+A refusal lists everything to fix. An accepted one answers with an id, and GET ` + siteURL + `/api/submit/ID says whether it's pending, accepted or declined. An accepted entry is in the directory at once, and at ` + siteURL + `/api/added until it's in directory.json. Twenty a day from one address.
 
 ## Your own projects
 
@@ -141,7 +144,7 @@ Every page has a Markdown twin at the same address with .md on the end, and answ
 
 ` + section(p, 2, "Skills", "skills", s.Skills) + section(p, 2, "Cookbooks", "cookbooks", s.Cookbooks) + `## For people
 
-- [Games](` + siteURL + `/games): thirteen of them
+- [Games](` + siteURL + `/games): fourteen of them
 - [Chat](` + siteURL + `/chat): the town's chat room, with channels anyone can make
 - [The loom](` + siteURL + `/loom): a carpet from any words
 - [Repository](` + repoURL + `): add an entry with a pull request

@@ -16,7 +16,7 @@
 
   [1;33mcraiova.dev[0m  who builds software in Craiova, and what they know
 
-  [1;37mDirectory[0m, 27 entries
+  [1;37mDirectory[0m, 28 entries
     [2mcurl https://www.craiova.dev/directory.md[0m
 
   [1;37mBest place to code[0m is Harvest Coffee, Str. Câmpia Islaz 29

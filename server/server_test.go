@@ -34,7 +34,7 @@ func testServer(t *testing.T) (*server, *httptest.Server) {
 		t.Fatal(err)
 	}
 	s := &server{board: b, content: c, chat: room, data: dir, build: "test", quit: make(chan struct{}),
-		limit: newLimiter(5, 100, time.Hour), joins: newLimiter(100, 100, time.Hour), regs: newLimiter(100, 100, time.Hour), makes: newLimiter(100, 100, time.Hour), reports: newLimiter(100, 100, time.Hour), sends: newLimiter(3, 100, time.Hour)}
+		limit: newLimiter(5, 100, time.Hour), joins: newLimiter(100, 100, time.Hour), regs: newLimiter(100, 100, time.Hour), makes: newLimiter(100, 100, time.Hour), reports: newLimiter(100, 100, time.Hour), sends: newLimiter(3, 100, time.Hour), wrong: newLimiter(3, 100, time.Hour)}
 	ts := httptest.NewServer(s.routes(public))
 	t.Cleanup(func() { close(s.quit); ts.Close(); b.close(); room.close() })
 	return s, ts

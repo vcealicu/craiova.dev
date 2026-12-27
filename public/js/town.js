@@ -32,6 +32,7 @@ export const PLACES = [
   { id: 'ace', x: 392, at: 392, top: 100, href: '/skills', en: 'Skills', ro: 'Skill-uri', en2: 'at ACE, the computing faculty', ro2: 'la ACE' },
   { id: 'stop', x: 512, at: 512, top: 40, href: '/games/tramvaiul', en: 'Clear the Line', ro: 'Eliberați linia', en2: 'a game about the tram', ro2: 'un joc cu tramvaiul' },
   { id: 'loom', x: 640, at: 640, top: 82, href: '/loom', en: 'The loom', ro: 'Războiul de țesut', en2: 'in Casa Băniei', ro2: 'la Casa Băniei' },
+  { id: 'tiramisarie', x: 810, at: 814, top: 44, href: '/games/tiramisu', en: 'Tiramisarie', ro: 'Tiramisarie', en2: 'a game, at Alin\'s', ro2: 'un joc, la Alin' },
   { id: 'harvest', x: 868, at: 868, top: 86, href: '/directory#harvest', en: 'Harvest Coffee', ro: 'Harvest Coffee', en2: 'the best place to code', ro2: 'cel mai bun loc în care să scrii cod' },
   { id: 'centre', x: 964, at: 964, top: 86, href: '/directory', en: 'Directory', ro: 'Director', en2: 'on the old streets', ro2: 'în Centrul Vechi' },
   { id: 'market', x: 1072, at: 1062, top: 52, href: '/games/prazul', en: 'The Leek', ro: 'Prazul', en2: 'a game, in the market', ro2: 'un joc, în piață' },
@@ -43,6 +44,7 @@ export const FOLK = [
   { who: 'worker', x: 232, en: 'We deployed on a Friday. It worked.', ro: 'Făcurăm deploy vineri. Merse.' },
   { who: 'student', x: 338, en: 'It compiled first time. Now I trust it less.', ro: 'Compilă din prima. Acum am și mai puțină încredere.' },
   { who: 'cat', x: 722, en: 'Miau.', ro: 'Miau.' },
+  { who: 'alin', x: 792, tell: true, en: 'Alin makes the best cakes in Craiova.', ro: 'Alin face cele mai bune prăjituri din Craiova.' },
   { who: 'robert', x: 893, tell: true, en: 'Robert makes the best coffee in Craiova.', ro: 'Robert face cea mai bună cafea din Craiova.' },
   { who: 'bunica', x: 1024, en: 'Did you buy leeks, dear? You did not.', ro: 'Luași praz, mamă? Nu luași.' },
   { who: 'gamer', x: 1262, en: 'One more hour. I said that yesterday.', ro: 'Încă o oră. Așa zisei și ieri.' },
@@ -171,7 +173,7 @@ function paintWorld(h, G, clock) {
   };
   const shop = (x, w, a, b, sign) => { R(x + 3, -17, w - 6, 17, 'k'); R(x + 4, -16, w - 7 - 9, 14, dark ? 'w' : 's'); R(x + w - 11, -16, 7, 16, 'u'); for (let i = 0; i < w; i += 4) R(x + i, -21, Math.min(4, w - i), 5, (i >> 2) % 2 ? a : b); for (let i = 0; i < w; i += 4) R(x + i + 1, -16, 2, 1, (i >> 2) % 2 ? a : b); T(sign, x + 7, -13, dark ? 'm' : 'n'); };
   house(752, 46, 62, 'y', 'o', 2, 'gable'); shop(752, 46, 'm', 'o', 'GO');
-  house(800, 38, 74, 'r', 'w', 2, 'flat'); shop(800, 38, 'y', 'm', 'AI');
+  house(800, 38, 74, 'r', 'w', 2, 'flat'); shop(800, 38, 'o', 'p', 'ALIN');
   house(840, 56, 66, 's', 'o', 2, 'dome'); shop(840, 56, 'i', 'o', 'HARVEST');
   house(898, 40, 58, 'p', 'o', 1, 'steps'); shop(898, 40, 'g', 'o', 'C++');
   house(940, 48, 70, 'l', 'o', 2, 'gable'); shop(940, 48, 'r', 'w', 'PHP 5');

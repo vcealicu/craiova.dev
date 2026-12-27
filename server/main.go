@@ -28,20 +28,23 @@ import (
 )
 
 type server struct {
-	board   *board
-	limit   *limiter
-	content *content
-	build   string
-	proxied bool
-	chat    *chat
-	joins   *limiter
-	regs    *limiter
-	makes   *limiter
-	reports *limiter
-	subs    sync.Mutex // one submission is saved at a time
-	sends   *limiter
-	data    string
-	quit    chan struct{} // closed on the way out, so open streams let go
+	board     *board
+	limit     *limiter
+	content   *content
+	build     string
+	proxied   bool
+	chat      *chat
+	joins     *limiter
+	regs      *limiter
+	makes     *limiter
+	reports   *limiter
+	wrong     *limiter      // operator keys that weren't. Only by address, or strangers could lock the operator out
+	subs      sync.Mutex    // one submission is saved at a time
+	addedList []publicEntry // accepted entries, and when they were read. subs guards both
+	addedAt   time.Time
+	sends     *limiter
+	data      string
+	quit      chan struct{} // closed on the way out, so open streams let go
 }
 
 func main() {
@@ -84,7 +87,7 @@ func run(addr, data, public, static string, proxied bool) error {
 	if err != nil {
 		return err
 	}
-	s := &server{chat: room, joins: newLimiter(60, 1000, 10*time.Minute), regs: newLimiter(5, 200, 24*time.Hour), makes: newLimiter(6, 100, 24*time.Hour), reports: newLimiter(6, 100, 24*time.Hour), data: data, sends: newLimiter(6, 100, 24*time.Hour), quit: make(chan struct{}), board: b, content: c, build: buildID(), proxied: proxied, limit: newLimiter(60, 3000, time.Hour)}
+	s := &server{chat: room, joins: newLimiter(60, 1000, 10*time.Minute), regs: newLimiter(5, 200, 24*time.Hour), makes: newLimiter(6, 100, 24*time.Hour), reports: newLimiter(6, 100, 24*time.Hour), data: data, sends: newLimiter(20, 200, 24*time.Hour), wrong: newLimiter(10, 1<<30, time.Hour), quit: make(chan struct{}), board: b, content: c, build: buildID(), proxied: proxied, limit: newLimiter(60, 3000, time.Hour)}
 	srv := &http.Server{
 		Addr:              addr,
 		Handler:           s.routes(static),
@@ -158,6 +161,7 @@ func (s *server) routes(static string) http.Handler {
 	s.nickRoutes(mux)
 	s.roomRoutes(mux)
 	s.submitRoutes(mux)
+	s.reviewRoutes(mux)
 	if static != "" {
 		mux.Handle("/", devSite(static))
 	}
