@@ -49,15 +49,21 @@ The service is a systemd user unit (`systemctl --user status craiova-dev`). Its 
 | --- | --- |
 | `scores.jsonl` | The leaderboards, one line for each score that made the table |
 | `nicks.jsonl` | Registered nicks, one line for each change. A nick, a public key and two dates |
+| `channels.jsonl` | Channels people made, one line for each change. Name, topic, owner, the owner's public key, the invite and two dates |
+| `reports.jsonl` | Reports from the chat, each with the last 20 lines of its channel. Delete them when you're done |
 | `submissions/` | What people sent in, one JSON file each |
 | `op.key` | The key that makes you an operator in the chat, made on first start |
 | `blocked.txt` | Optional. Words nobody may use in the chat, one on a line |
 
-Back up that folder. What people say in the chat isn't in it, because that's never saved.
+Back up that folder. What people say in the chat isn't in it, except for the 20 lines that go with a report.
 
 ## Look after it
 
-**The chat.** Join, then `/op` and the contents of `op.key`. After that you have `/kick NICK why`, `/ban NICK why` (24 hours, and it takes down what they wrote), `/topic TEXT`, `/drop NICK` (frees a registered nick) and `/clear`. A few nicks are reserved, `admin` and `robert` among them. As an operator you can take one with `/nick robert` and then `/register` it, and from then on only your key opens it. It's a public room on the internet, so somebody has to look in on it.
+**The chat.** Join, then `/op` and the contents of `op.key`. In `#craiova`, `#dev` and `#jocuri`, `/kick NICK why` and `/ban NICK why` then put somebody out of the whole chat (a ban is 24 hours and takes down what they wrote). You also have `/topic TEXT`, `/clear` and `/drop NICK` (frees a registered nick). A few nicks are reserved, `admin` and `robert` among them. As an operator you can take one with `/nick robert` and then `/register` it, and from then on only your key opens it. It's a public room on the internet, so somebody has to look in on it.
+
+**Channels.** Anyone with a registered nick can make three, open or by invite, and they run them. An operator can `/join` any of them, invite or not, and everyone inside sees it. There you can do all the owner can, `/close NAME` too, but a kick or a ban counts only in that channel. A channel nobody has been in for 90 days goes away. The limits are at the top of `server/rooms.go` and `server/chat.go`.
+
+**Reports.** Anyone can report somebody, and it's added to `reports.jsonl`. Operators who are in the chat see a line about it right away, but nothing is sent to you otherwise, so read the file now and then (`tail -n 5 /var/www/craiova.dev/data/reports.jsonl`).
 
 **Registered nicks.** There are no passwords. The browser makes a P-256 key pair, the server keeps the public key in `nicks.jsonl`, and joining means signing a challenge that's good for two minutes. If somebody loses their key, `/drop` the nick and they can register it again. Do that only for people you know, because whoever registers next has it.
 

@@ -47,10 +47,11 @@ type content struct {
 	kinds []string
 	lib   map[string][]libItem
 	pages map[string]string // "skills/no-sudo-deploy" to its Markdown
+	games map[string]string // id to its Romanian title
 }
 
 func loadContent(public string) (*content, error) {
-	c := &content{pages: map[string]string{}, lib: map[string][]libItem{}}
+	c := &content{pages: map[string]string{}, lib: map[string][]libItem{}, games: map[string]string{}}
 	var d struct {
 		Kinds []struct {
 			ID string `json:"id"`
@@ -65,11 +66,15 @@ func loadContent(public string) (*content, error) {
 		c.kinds = append(c.kinds, k.ID)
 	}
 	var idx struct {
-		Skills    []libItem `json:"skills"`
-		Cookbooks []libItem `json:"cookbooks"`
+		Skills    []libItem                 `json:"skills"`
+		Cookbooks []libItem                 `json:"cookbooks"`
+		Games     []struct{ ID, RO string } `json:"games"`
 	}
 	if err := readJSON(filepath.Join(public, "index.json"), &idx); err != nil {
 		return nil, err
+	}
+	for _, g := range idx.Games {
+		c.games[g.ID] = g.RO
 	}
 	c.lib["skills"], c.lib["cookbooks"] = idx.Skills, idx.Cookbooks
 	for kind, items := range c.lib {

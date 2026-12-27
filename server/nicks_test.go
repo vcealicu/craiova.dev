@@ -62,7 +62,7 @@ func testChat(t *testing.T) (*chat, string) {
 
 func mustJoin(t *testing.T, c *chat, nick, addr string, p proof) string {
 	t.Helper()
-	tok, err := c.join(nick, "", addr, p)
+	tok, _, err := c.join(joining{Nick: nick, addr: addr, proof: p})
 	if err != nil {
 		t.Fatalf("%s can't join: %v", nick, err)
 	}
@@ -167,12 +167,12 @@ func TestReservedNicks(t *testing.T) {
 	c, _ := testChat(t)
 	k := newKey(t)
 	tok := mustJoin(t, c, "boss", "10.0.0.1", proof{})
-	c.say(tok, "/op "+c.opKey, proof{})
-	c.say(tok, "/nick vlad", proof{})
+	c.say(tok, "", "/op "+c.opKey, proof{})
+	c.say(tok, "", "/nick vlad", proof{})
 	if _, err := c.register(tok, k.pub, k.sign(t, "register", "vlad", c.challenge(time.Now()))); err != nil {
 		t.Fatal(err)
 	}
-	c.say(tok, "/quit", proof{})
+	c.say(tok, "", "/quit", proof{})
 	mustJoin(t, c, "vlad", "10.0.0.1", k.sign(t, "join", "vlad", c.challenge(time.Now())))
 }
 
@@ -187,22 +187,22 @@ func TestDropAndBan(t *testing.T) {
 	}
 	ana, dan := mustJoin(t, c, "ana", "10.0.0.1", proof{}), mustJoin(t, c, "dan", "10.0.0.2", proof{})
 	reg(ana, "ana")
-	if n, _ := c.say(dan, "/drop ana", proof{}); n == "" || len(c.nicks.recs) != 1 {
+	if n, _ := c.say(dan, "", "/drop ana", proof{}); n == "" || len(c.nicks.recs) != 1 {
 		t.Error("somebody dropped a nick that isn't theirs")
 	}
-	if n, _ := c.say(ana, "/drop", proof{}); n == "" || len(c.nicks.recs) != 1 {
+	if n, _ := c.say(ana, "", "/drop", proof{}); n == "" || len(c.nicks.recs) != 1 {
 		t.Error("/drop with no nick dropped it")
 	}
-	if n, _ := c.say(ana, "/drop ana", proof{}); n != "" || len(c.nicks.recs) != 0 {
+	if n, _ := c.say(ana, "", "/drop ana", proof{}); n != "" || len(c.nicks.recs) != 0 {
 		t.Errorf("the owner can't drop it: %q", n)
 	}
 	reg(ana, "ana")
-	c.say(dan, "/op "+c.opKey, proof{})
-	c.say(dan, "/ban ana spam", proof{})
-	if _, err := c.join("ana", "", "10.9.9.9", k.sign(t, "join", "ana", c.challenge(time.Now()))); err != errBanned {
+	c.say(dan, "", "/op "+c.opKey, proof{})
+	c.say(dan, "", "/ban ana spam", proof{})
+	if _, _, err := c.join(joining{Nick: "ana", addr: "10.9.9.9", proof: k.sign(t, "join", "ana", c.challenge(time.Now()))}); err != errBanned {
 		t.Errorf("a banned owner came back from another address: %v", err)
 	}
-	if n, _ := c.say(dan, "/drop ana", proof{}); n != "" || len(c.nicks.recs) != 0 {
+	if n, _ := c.say(dan, "", "/drop ana", proof{}); n != "" || len(c.nicks.recs) != 0 {
 		t.Errorf("an operator can't free a nick: %q", n)
 	}
 }

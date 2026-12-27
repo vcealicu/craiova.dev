@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -33,7 +34,7 @@ func testServer(t *testing.T) (*server, *httptest.Server) {
 		t.Fatal(err)
 	}
 	s := &server{board: b, content: c, chat: room, data: dir, build: "test", quit: make(chan struct{}),
-		limit: newLimiter(5, 100, time.Hour), joins: newLimiter(100, 100, time.Hour), regs: newLimiter(100, 100, time.Hour), sends: newLimiter(3, 100, time.Hour)}
+		limit: newLimiter(5, 100, time.Hour), joins: newLimiter(100, 100, time.Hour), regs: newLimiter(100, 100, time.Hour), makes: newLimiter(100, 100, time.Hour), reports: newLimiter(100, 100, time.Hour), sends: newLimiter(3, 100, time.Hour)}
 	ts := httptest.NewServer(s.routes(public))
 	t.Cleanup(func() { close(s.quit); ts.Close(); b.close(); room.close() })
 	return s, ts
@@ -249,7 +250,7 @@ func TestChat(t *testing.T) {
 	if e := next("msg"); e.Nick != "ana" || e.Text != "salut" {
 		t.Errorf("got %+v", e)
 	}
-	for _, bad := range []string{"16/f/craiova", "sună la 0744 123 456", "scrie-mi la a@b.ro", strings.Repeat("a", 301)} {
+	for _, bad := range []string{"16/f/craiova", "sună la 0744 123 456", "scrie-mi la a@b.ro", strings.Repeat("a", 401)} {
 		s.chat.mu.Lock()
 		s.chat.users[ana].credit = 5
 		s.chat.mu.Unlock()
@@ -266,7 +267,7 @@ func TestChat(t *testing.T) {
 		t.Errorf("got %+v", e)
 	}
 	s.chat.mu.Lock()
-	for _, e := range s.chat.history {
+	for _, e := range s.chat.open[home].history {
 		if e.Kind == "msg" && e.Nick == "ana" {
 			t.Error("what a banned person said is still there")
 		}
@@ -292,21 +293,21 @@ func TestChatFlood(t *testing.T) {
 
 func TestChatLetsGo(t *testing.T) {
 	s, _ := testServer(t)
-	if _, err := s.chat.join("gone", "", "10.0.0.1", proof{}); err != nil {
+	if _, _, err := s.chat.join(joining{Nick: "gone", addr: "10.0.0.1"}); err != nil {
 		t.Fatal(err)
 	}
-	s.chat.now = func() time.Time { return time.Now().Add(time.Minute) }
+	s.chat.now = func() time.Time { return time.Now().Add(3 * time.Minute) }
 	s.chat.sweep()
 	if len(s.chat.users) != 0 {
 		t.Error("somebody with no connection is still listed")
 	}
 	for i := 0; i < chatPerIP; i++ {
-		if _, err := s.chat.join("n"+strings.Repeat("a", i+1), "", "10.0.0.2", proof{}); err != nil {
+		if _, _, err := s.chat.join(joining{Nick: "n" + strconv.Itoa(i), addr: "10.0.0.2"}); err != nil {
 			t.Fatal(err)
 		}
 	}
-	if _, err := s.chat.join("one_more", "", "10.0.0.2", proof{}); err != errMany {
-		t.Errorf("a fifth person from one address got %v", err)
+	if _, _, err := s.chat.join(joining{Nick: "one_more", addr: "10.0.0.2"}); err != errMany {
+		t.Errorf("one too many people from one address got %v", err)
 	}
 }
 

@@ -1,8 +1,6 @@
 package main
 
 import (
-	"bufio"
-	"bytes"
 	"crypto/ecdsa"
 	"crypto/hmac"
 	"crypto/rand"
@@ -12,13 +10,9 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
-	"fmt"
-	"io"
-	"io/fs"
 	"log"
 	"math/big"
 	"net/http"
-	"os"
 	"strconv"
 	"strings"
 	"time"
@@ -46,100 +40,33 @@ type nickRec struct {
 	Gone bool   `json:"gone,omitempty"` // given up or released
 }
 
-// nicks has no lock of its own. The chat's lock covers it.
-type nicks struct {
-	f    *os.File
-	size int64
-	recs map[string]nickRec // by lower-case nick
+func (r nickRec) id() string                 { return strings.ToLower(r.Nick) }
+func (r nickRec) gone() bool                 { return r.Gone }
+func (r nickRec) expired(now time.Time) bool { return longAgo(r.Seen, now, nickExpiry) }
+func (r nickRec) check() error {
+	if !reNick.MatchString(r.Nick) {
+		return errNick
+	}
+	if r.Gone {
+		return nil
+	}
+	_, err := parseKey(r.Key)
+	return err
 }
 
+type nicks struct{ *journal[nickRec] }
+
 var (
-	errHeld      = errors.New("that nick is registered. Load its key file, or pick another nick")
-	errProof     = errors.New("that isn't the key this nick was registered with")
-	errStale     = errors.New("that took too long, try again")
-	errKey       = errors.New("send a P-256 public key, SPKI in base64")
-	errNicksFull = errors.New("no room for more registered nicks right now")
+	errHeld      = oops("that nick is registered. Load its key file, or pick another nick", "nick-ul ăsta e înregistrat. Încarcă fișierul cu cheia sau alege altul")
+	errProof     = oops("that isn't the key this nick was registered with", "asta nu e cheia cu care e înregistrat nick-ul")
+	errStale     = oops("that took too long, try again", "a durat prea mult, mai încearcă")
+	errKey       = oops("send a P-256 public key, SPKI in base64", "trimite o cheie publică P-256, SPKI în base64")
+	errNicksFull = oops("no room for more registered nicks right now", "momentan nu mai e loc de nick-uri înregistrate")
 )
 
 func openNicks(path string, now time.Time) (*nicks, error) {
-	n := &nicks{recs: map[string]nickRec{}}
-	b, err := os.ReadFile(path)
-	if err != nil && !errors.Is(err, fs.ErrNotExist) {
-		return nil, fmt.Errorf("read nicks: %w", err)
-	}
-	lines, bad := 0, 0
-	for r := bufio.NewReader(bytes.NewReader(b)); ; {
-		line, err := r.ReadBytes('\n')
-		if err == io.EOF {
-			break // a line with no newline was cut short by a crash
-		}
-		n.size += int64(len(line))
-		lines++
-		var rec nickRec
-		if json.Unmarshal(line, &rec) != nil || !reNick.MatchString(rec.Nick) {
-			bad++
-			log.Printf("nicks: line %d makes no sense, leaving it there", lines)
-			continue
-		}
-		if rec.Gone {
-			delete(n.recs, strings.ToLower(rec.Nick))
-		} else if _, err := parseKey(rec.Key); err == nil {
-			n.recs[strings.ToLower(rec.Nick)] = rec
-		} else {
-			bad++
-			log.Printf("nicks: line %d has a bad key, leaving it there", lines)
-		}
-	}
-	n.expire(now)
-	// With a bad line in there the file stays as it is, so a person can still repair it.
-	if bad == 0 && lines > len(n.recs) {
-		var out bytes.Buffer
-		for _, rec := range n.recs {
-			line, err := json.Marshal(rec)
-			if err != nil {
-				return nil, err
-			}
-			out.Write(append(line, '\n'))
-		}
-		if err := os.WriteFile(path+".tmp", out.Bytes(), 0o600); err != nil {
-			return nil, fmt.Errorf("rewrite nicks: %w", err)
-		}
-		if err := os.Rename(path+".tmp", path); err != nil {
-			return nil, fmt.Errorf("rewrite nicks: %w", err)
-		}
-		n.size = int64(out.Len())
-	}
-	if n.f, err = os.OpenFile(path, os.O_RDWR|os.O_CREATE, 0o600); err != nil {
-		return nil, fmt.Errorf("open nicks: %w", err)
-	}
-	if err := n.f.Truncate(n.size); err != nil {
-		n.f.Close()
-		return nil, fmt.Errorf("drop half line: %w", err)
-	}
-	return n, nil
-}
-
-// put writes a line and only then changes what's in memory. A write that fails is undone, so the
-// next one starts on a fresh line.
-func (n *nicks) put(rec nickRec) error {
-	line, err := json.Marshal(rec)
-	if err != nil {
-		return err
-	}
-	line = append(line, '\n')
-	if _, err = n.f.WriteAt(line, n.size); err == nil {
-		err = n.f.Sync()
-	}
-	if err != nil {
-		return errors.Join(fmt.Errorf("save nick: %w", err), n.f.Truncate(n.size))
-	}
-	n.size += int64(len(line))
-	if rec.Gone {
-		delete(n.recs, strings.ToLower(rec.Nick))
-	} else {
-		n.recs[strings.ToLower(rec.Nick)] = rec
-	}
-	return nil
+	j, err := openJournal[nickRec]("nicks", path, now)
+	return &nicks{j}, err
 }
 
 func (n *nicks) get(nick string, now time.Time) (nickRec, bool) {
@@ -147,22 +74,9 @@ func (n *nicks) get(nick string, now time.Time) (nickRec, bool) {
 	return rec, ok && !rec.expired(now)
 }
 
-func (r nickRec) expired(now time.Time) bool {
-	seen, err := time.Parse(time.DateOnly, r.Seen)
-	return err == nil && now.Sub(seen) > nickExpiry
-}
-
-func (n *nicks) expire(now time.Time) {
-	for k, rec := range n.recs {
-		if rec.expired(now) {
-			delete(n.recs, k)
-		}
-	}
-}
-
 // used notes that the owner was here.
 func (n *nicks) used(rec nickRec, now time.Time) {
-	if seen, err := time.Parse(time.DateOnly, rec.Seen); err == nil && now.Sub(seen) < nickSeen {
+	if !longAgo(rec.Seen, now, nickSeen) {
 		return
 	}
 	rec.Seen = now.UTC().Format(time.DateOnly)
@@ -278,35 +192,40 @@ func (c *chat) register(token, key string, p proof) (string, error) {
 	if err := c.nicks.put(nickRec{Nick: u.nick, Key: key, At: day, Seen: day}); err != nil {
 		return "", err
 	}
-	c.send(chatEvent{Kind: "reg", Nick: u.nick})
-	c.send(c.names())
+	c.everywhere(u, chatEvent{Kind: "reg", Nick: u.nick})
+	c.refresh(u)
 	return u.nick, nil
 }
 
 // release is /drop. The owner can give up a nick, and an operator can free anyone's.
-func (c *chat) release(u *chatUser, nick string) string {
+func (c *chat) release(u *chatUser, in *room, nick string) string {
 	rec, ok := c.nicks.get(nick, c.now())
 	switch {
 	case nick == "":
-		return "/drop " + u.nick + " gives your nick up for good"
+		return u.t("/drop "+u.nick+" gives your nick up for good", "/drop "+u.nick+" renunță de tot la nick")
 	case !u.op && !strings.EqualFold(nick, u.nick):
-		return "you can only drop the nick you're using"
+		return u.t("you can only drop the nick you're using", "poți renunța doar la nick-ul pe care îl folosești")
 	case !ok:
-		return nick + " isn't registered"
+		return u.t(nick+" isn't registered", nick+" nu e înregistrat")
 	}
 	if err := c.nicks.put(nickRec{Nick: rec.Nick, Gone: true}); err != nil {
 		log.Print(err)
-		return "couldn't save that, try again"
+		return u.t("couldn't save that, try again", "nu s-a salvat, mai încearcă")
 	}
-	c.send(chatEvent{Kind: "drop", Nick: rec.Nick})
-	c.send(c.names())
+	e := chatEvent{Kind: "drop", Nick: rec.Nick}
+	if _, who := c.find(rec.Nick); who != nil {
+		c.everywhere(who, e)
+		c.refresh(who)
+	} else if in != nil {
+		c.send(in, e)
+	}
 	return ""
 }
 
 func (c *chat) close() error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	return c.nicks.f.Close()
+	return errors.Join(c.nicks.f.Close(), c.rooms.f.Close())
 }
 
 func newSecret() []byte {
@@ -333,20 +252,20 @@ func (s *server) nickRoutes(mux *http.ServeMux) {
 			return
 		}
 		if !s.regs.allow(s.client(r), time.Now()) {
-			fail(w, http.StatusTooManyRequests, "enough nicks from your address for today")
+			fail(w, http.StatusTooManyRequests, words(r, oops("enough nicks from your address for today", "ajung nick-urile de la adresa ta pentru azi")))
 			return
 		}
 		nick, err := s.chat.register(r.Header.Get("X-Chat-Token"), in.Key, in.proof)
 		switch {
 		case errors.Is(err, errJoin):
-			fail(w, http.StatusForbidden, err.Error())
+			fail(w, http.StatusForbidden, words(r, err))
 		case errors.Is(err, errHeld), errors.Is(err, errNicksFull):
-			fail(w, http.StatusConflict, err.Error())
+			fail(w, http.StatusConflict, words(r, err))
 		case errors.Is(err, errKey), errors.Is(err, errProof), errors.Is(err, errStale):
-			fail(w, http.StatusBadRequest, err.Error())
+			fail(w, http.StatusBadRequest, words(r, err))
 		case err != nil:
 			log.Print(err)
-			fail(w, http.StatusInternalServerError, "couldn't save the nick, try again")
+			fail(w, http.StatusInternalServerError, words(r, oops("couldn't save the nick, try again", "nick-ul nu s-a salvat, mai încearcă")))
 		default:
 			reply(w, http.StatusOK, map[string]string{"nick": nick})
 		}
