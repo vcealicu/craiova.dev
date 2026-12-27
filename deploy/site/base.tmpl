@@ -142,20 +142,22 @@
 </div>{{end}}
 
 {{define "chatbox"}}<div class="irc" data-chat hidden>
-  <div class="bar"><span>mPRAZ32 - [#craiova<span class="count"></span>]</span><span class="deco" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="bar"><span>mPRAZ32 - [<b class="where">#craiova</b>]</span><button type="button" class="max" aria-label="{{.L "Full screen" "Ecran complet"}}">□</button></div>
+  <div class="menu"><button type="button" data-do="list">{{.L "Channels" "Canale"}}</button><button type="button" data-do="make">{{.L "New channel" "Canal nou"}}</button><button type="button" data-do="invite">{{.L "Invite" "Invită"}}</button><button type="button" data-do="me" hidden></button><button type="button" data-do="who"></button></div>
   <p class="topic"></p>
   <div class="ircbody">
-    <div class="log" role="log" tabindex="0" aria-label="{{.L "Messages in #craiova" "Mesajele de pe #craiova"}}"></div>
+    <nav class="chans" aria-label="{{.L "Your channels" "Canalele tale"}}"></nav>
+    <div class="logs"></div>
     <ul class="nicks" aria-label="{{.L "Who's here" "Cine e aici"}}"></ul>
+    <div class="sheet" hidden></div>
   </div>
   <form class="enter">
-    <label>Nick <input name="nick" maxlength="16" required autocomplete="off" spellcheck="false"></label>
-    <label><abbr title="{{.L "Years of code, stack, Linux" "Ani de cod, stack, Linux"}}">A/S/L pls</abbr> <input name="asl" maxlength="40" autocomplete="off" placeholder="12 / Go / Debian"></label>
+    <label>Nick <input name="nick" maxlength="16" required autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label><abbr title="{{.L "What you're good at, what you can't resist, favourite place" "Atuu, slăbiciune, loc preferat"}}">A/S/L pls</abbr> <input name="asl" maxlength="40" autocomplete="off" placeholder="{{.L "Go / coffee / Parcul Romanescu" "Go / cafea / Parcul Romanescu"}}"></label>
     <button type="submit">/join #craiova</button>
     <label class="keyfile">{{.L "Load a key file" "Încarcă o cheie"}}<input type="file" accept=".json,application/json"></label>
   </form>
-  <form class="line" hidden><label class="me" for="chat-line"></label><input id="chat-line" maxlength="300" autocomplete="off"><button type="submit">{{.L "Send" "Trimite"}}</button></form>
-  <div class="yours" hidden><span></span><button type="button">/register</button><button type="button">{{.L "Save the key file" "Salvează cheia"}}</button></div>
+  <form class="line" hidden><label class="me" for="chat-line"></label><input id="chat-line" maxlength="400" autocomplete="off" enterkeyhint="send"><button type="submit">{{.L "Send" "Trimite"}}</button></form>
   <p class="said" role="status"></p>
 </div>
 <p class="note chatdown" hidden>{{.L "The chat isn't answering right now. Try again in a minute." "Chatul nu răspunde acum. Mai încearcă într-un minut."}}</p>{{end}}

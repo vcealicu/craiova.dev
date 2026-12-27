@@ -89,24 +89,33 @@
 
 {{define "chat"}}{{template "head" .}}
 <main id="main" class="bg-room">
-  <div class="wrap">
-    <div class="title"><h1>#craiova</h1>
-    <p>{{.L "One public channel for people who write code in Craiova, or did, or are thinking about moving back. You don't need an account, there are no private messages and what you say isn't saved. The last hundred lines stay in memory so you can see what you walked into." "Un canal public pentru cine scrie cod în Craiova, a scris sau se gândește să se întoarcă. Nu-ți trebuie cont, nu există mesaje private și ce scrii nu se salvează. Ultimele o sută de rânduri stau în memorie, ca să vezi peste ce dai."}}</p></div>
-    {{template "chatbox" .}}
+  <div class="hall">{{template "chatbox" .}}</div>
+  <div class="wrap below">
+    <div class="title"><h1>{{.L "Craiova's chat room" "Chatul Craiovei"}}</h1>
+    <p>{{.L "Talk about anything. The derby, a flat, what's on tonight, a bug that won't go away. You need a nick and nothing else, there's no account." "Vorbești despre orice. Meciul, chirii, ce mai e diseară, un bug care nu trece. Îți trebuie doar un nick, fără cont."}}</p></div>
     <div class="prose onroom">
+      <h2>{{.L "Channels" "Canale"}}</h2>
+      <p>{{.L "#craiova is for everyone. #dev is for code and AI, and in #jocuri PrazServ shouts when somebody takes first place in a game. You can be in twelve at once." "#craiova e pentru toată lumea. #dev e pentru cod și AI, iar pe #jocuri PrazServ strigă când ia cineva locul întâi la un joc. Poți fi pe douăsprezece deodată."}}</p>
+      <h2 id="canal">{{.L "Make your own" "Fă-ți canalul tău"}}</h2>
+      <p>{{.L "Press New channel and give it a name. An open one is in the list and anyone can walk in. One by invite isn't in the list, and whoever has its link gets in, so it's good for a team, a class or your block. You can have three, and you can kick, ban, change the topic and make a new link in them." "Apasă pe Canal nou și dă-i un nume. Unul deschis apare în listă și intră oricine. Unul cu invitație nu apare, iar pe el intră cine are linkul, deci e bun pentru o echipă, o clasă sau scara blocului. Poți avea trei, iar pe ele dai afară, dai ban, schimbi topicul și faci alt link."}}</p>
+      <p>{{.L "The channel belongs to your nick, so making one also registers it. If nobody comes in for 90 days, it's gone." "Canalul ține de nick-ul tău, deci se înregistrează și el odată cu canalul. Dacă nu intră nimeni 90 de zile, dispare."}}</p>
       <h2>{{.L "The rules on the wall" "Regulamentul de pe perete"}}</h2>
       <ul>
-        <li>{{.L "A/S/L is years of code, stack and Linux. Don't post your real age, address or phone number, or ask anyone for theirs." "A/S/L înseamnă ani de cod, stack și Linux. Nu-ți scrie vârsta reală, adresa sau telefonul și nu le cere altora."}}</li>
-        <li>{{.L "Everyone can read this, so talk like it." "Citește toată lumea, deci vorbește ca atare."}}</li>
+        <li>{{.L "Don't post your address, phone number or real age, or ask anyone for theirs. A/S/L here means what you're good at, what you can't resist and your favourite place." "Nu-ți scrie adresa, telefonul sau vârsta reală și nu le cere altora. Aici A/S/L înseamnă atuu, slăbiciune și loc preferat."}}</li>
+        <li>{{.L "If somebody you only know from here asks you for photos, money or to meet alone, say no and report them. Press their nick, then report. If you're in danger, call 112." "Dacă cineva pe care îl știi doar de aici îți cere poze, bani sau să vă vedeți singuri, zi nu și raportează-l. Apasă pe nick-ul lui, apoi raportează. Dacă ești în pericol, sună la 112."}}</li>
         <li>{{.L "Insults, hate and spam get you banned, and what you wrote is taken down with you." "Insultele, ura și spamul se lasă cu ban, iar ce-ai scris dispare odată cu tine."}}</li>
-        <li>{{.L "If somebody's making trouble and no operator is around," "Dacă face cineva probleme și nu e niciun operator prin zonă,"}} <a href="{{.Repo}}/issues">{{.L "say so on GitHub" "scrie pe GitHub"}}</a>.</li>
+        <li>{{.L "You can ignore anyone. Press their nick." "Poți ignora pe oricine. Apasă pe nick-ul lui."}}</li>
       </ul>
+      <h2>{{.L "What's kept" "Ce se păstrează"}}</h2>
+      <p>{{.L "What you say isn't written down. The last hundred lines of a channel stay in memory until the next restart, so you can see what you walked into. The one exception is a report, which goes to the operators with the last 20 lines of that channel." "Ce scrii nu se salvează. Ultimele o sută de rânduri de pe un canal stau în memorie până la următoarea repornire, ca să vezi peste ce dai. Singura excepție e un raport, care ajunge la operatori cu ultimele 20 de rânduri de pe canalul acela."}}</p>
+      <p>{{.L "An invite-only channel isn't a secret one. Its link can be passed on, and the site's operators can come in, though everyone sees them when they do. For a registered nick the server keeps the nick, the public half of its key and two dates. For a channel it keeps the name, topic, owner, invite and two dates." "Un canal cu invitație nu e secret. Linkul poate ajunge la oricine, iar operatorii site-ului pot intra, dar îi vede toată lumea când o fac. Pentru un nick înregistrat serverul ține nick-ul, partea publică a cheii și două date. Pentru un canal ține numele, topicul, proprietarul, invitația și două date."}}</p>
       <h2 id="register">{{.L "Keep your nick" "Păstrează-ți nick-ul"}}</h2>
-      <p>{{.L "Join, then type" "Intră, apoi scrie"}} <code>/register</code>{{.L " or press the button. Your browser makes a key and the nick only opens with that key from then on. There's no password and no email, so there's nothing to forget or leak." " sau apasă butonul. Browserul îți face o cheie, iar de atunci nick-ul merge doar cu ea. N-ai parolă și nici email de dat, deci n-ai ce uita și n-are ce să se scurgă."}}</p>
+      <p>{{.L "Join, then type" "Intră, apoi scrie"}} <code>/register</code>{{.L " or press your nick at the top. Your browser makes a key and the nick only opens with that key from then on. There's no password and no email, so there's nothing to forget or leak." " sau apasă pe nick-ul tău, sus. Browserul îți face o cheie, iar de atunci nick-ul merge doar cu ea. N-ai parolă și nici email de dat, deci n-ai ce uita și n-are ce să se scurgă."}}</p>
       <p>{{.L "Save the key file and keep it somewhere safe, because it's the only copy outside your browser and nobody can make you another. Load it to use the same nick on your phone. A registered nick has a + in the list, and it's free again after a year without you." "Salvează fișierul cu cheia și ține-l bine, că e singura copie din afara browserului și nu-ți poate face nimeni alta. Îl încarci pe telefon și ai același nick. Un nick înregistrat are + în listă și se eliberează după un an în care n-ai mai trecut pe aici."}}</p>
-      <p>{{.L "The server keeps the nick, the public half of the key and two dates, when you registered and the month you were last here." "Serverul ține nick-ul, partea publică a cheii și două date, când te-ai înregistrat și cam când ai fost ultima oară."}} <code>/drop NICK</code> {{.L "deletes all of it." "șterge tot."}}</p>
       <h2>{{.L "Commands" "Comenzi"}}</h2>
-      <p><code>/me</code> <code>/slap NICK</code> <code>/asl</code> <code>/nick</code> <code>/register</code> <code>/drop NICK</code> <code>/quit</code>{{.L ", and PrazServ answers to " ", iar PrazServ răspunde la "}}<code>!ajutor</code> <code>!cafea</code> <code>!oltean</code> <code>!ora</code>.</p>
+      <p>{{.L "Everything has a button, but if you miss typing" "Toate au butoane, dar dacă ți-e dor să le scrii"}}<br><code>/join #canal</code> <code>/part</code> <code>/list</code> <code>/me</code> <code>/slap NICK</code> <code>/asl</code> <code>/nick</code> <code>/register</code> <code>/drop NICK</code> <code>/ignore NICK</code> <code>/report NICK</code> <code>/quit</code></p>
+      <p>{{.L "In your own channel" "Pe canalul tău"}}<br><code>/topic</code> <code>/kick NICK</code> <code>/ban NICK</code> <code>/unban NICK</code> <code>/clear</code> <code>/private</code> <code>/public</code> <code>/invite new</code> <code>/close CANAL</code></p>
+      <p>{{.L "PrazServ answers to" "PrazServ răspunde la"}} <code>!ajutor</code> <code>!cafea</code> <code>!oltean</code> <code>!ora</code>.</p>
     </div>
   </div>
 </main>

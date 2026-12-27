@@ -13,6 +13,7 @@ import (
 	"encoding/json"
 	"errors"
 	"flag"
+	"fmt"
 	"io"
 	"log"
 	"net"
@@ -35,6 +36,8 @@ type server struct {
 	chat    *chat
 	joins   *limiter
 	regs    *limiter
+	makes   *limiter
+	reports *limiter
 	subs    sync.Mutex // one submission is saved at a time
 	sends   *limiter
 	data    string
@@ -81,7 +84,7 @@ func run(addr, data, public, static string, proxied bool) error {
 	if err != nil {
 		return err
 	}
-	s := &server{chat: room, joins: newLimiter(12, 1000, 10*time.Minute), regs: newLimiter(5, 200, 24*time.Hour), data: data, sends: newLimiter(6, 100, 24*time.Hour), quit: make(chan struct{}), board: b, content: c, build: buildID(), proxied: proxied, limit: newLimiter(60, 3000, time.Hour)}
+	s := &server{chat: room, joins: newLimiter(60, 1000, 10*time.Minute), regs: newLimiter(5, 200, 24*time.Hour), makes: newLimiter(6, 100, 24*time.Hour), reports: newLimiter(6, 100, 24*time.Hour), data: data, sends: newLimiter(6, 100, 24*time.Hour), quit: make(chan struct{}), board: b, content: c, build: buildID(), proxied: proxied, limit: newLimiter(60, 3000, time.Hour)}
 	srv := &http.Server{
 		Addr:              addr,
 		Handler:           s.routes(static),
@@ -153,6 +156,7 @@ func (s *server) routes(static string) http.Handler {
 	mux.HandleFunc("/mcp", s.mcp)
 	s.chatRoutes(mux)
 	s.nickRoutes(mux)
+	s.roomRoutes(mux)
 	s.submitRoutes(mux)
 	if static != "" {
 		mux.Handle("/", devSite(static))
@@ -189,6 +193,7 @@ func (s *server) postScore(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, `send {"game":"prazul","name":"ABC","score":12}`)
 		return
 	}
+	was := s.board.top(in.Game, 1)
 	rank, err := s.board.add(in)
 	switch {
 	case errors.Is(err, errGame), errors.Is(err, errName), errors.Is(err, errPick), errors.Is(err, errScore):
@@ -198,6 +203,9 @@ func (s *server) postScore(w http.ResponseWriter, r *http.Request) {
 		log.Print(err)
 		fail(w, http.StatusInternalServerError, "couldn't save the score")
 		return
+	}
+	if rank == 1 && (len(was) == 0 || was[0].Name != in.Name || was[0].Score != in.Score) {
+		s.chat.announce("jocuri", fmt.Sprintf("%s luă locul întâi la %s cu %d.", in.Name, s.content.games[in.Game], in.Score))
 	}
 	reply(w, http.StatusOK, map[string]any{"rank": rank, "top": s.board.top(in.Game, 10)})
 }

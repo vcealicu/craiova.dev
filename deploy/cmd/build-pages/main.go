@@ -599,8 +599,8 @@ func build(root, out string) (int, error) {
 		}
 	}
 
-	talk := page{site: s, Path: "/chat", Title: "#craiova, the chat for Craiova developers || #craiova, chatul programatorilor din Craiova", Script: "chat", BodyClass: "arcade",
-		Description: "One public channel that looks like 1999, for people who write code in Craiova or miss it. Pick a nick and say hello, there's no account. || Un canal public ca în 1999, pentru cine scrie cod în Craiova sau îi e dor de ea. Alegi un nick și saluți, fără cont."}
+	talk := page{site: s, Path: "/chat", Title: "Craiova's chat room || Chatul Craiovei", Script: "chat", BodyClass: "arcade talk",
+		Description: "The town's chat room, and it looks like 1999. Pick a nick, talk about anything, or make a channel of your own and send people the link. No account. || Chatul orașului, ca în 1999. Alegi un nick, vorbești despre orice sau îți faci canalul tău și trimiți linkul. Fără cont."}
 	talk.JSONLD = ld("WebPage")
 	if err := w.page("chat", talk, nil); err != nil {
 		return 0, err

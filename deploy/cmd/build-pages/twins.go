@@ -142,7 +142,7 @@ Every page has a Markdown twin at the same address with .md on the end, and answ
 ` + section(p, 2, "Skills", "skills", s.Skills) + section(p, 2, "Cookbooks", "cookbooks", s.Cookbooks) + `## For people
 
 - [Games](` + siteURL + `/games): thirteen of them
-- [Chat](` + siteURL + `/chat): one public channel, #craiova
+- [Chat](` + siteURL + `/chat): the town's chat room, with channels anyone can make
 - [The loom](` + siteURL + `/loom): a carpet from any words
 - [Repository](` + repoURL + `): add an entry with a pull request
 `
