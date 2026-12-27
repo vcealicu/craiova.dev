@@ -141,6 +141,54 @@
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-tiramisu.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.craiova.dev/games/ortodox</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/ortodox"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/ortodox"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-ortodox.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/ortodox</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/ortodox"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/ortodox"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-ortodox.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/games/toni</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/toni"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/toni"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-toni.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/toni</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/toni"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/toni"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-toni.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/games/garda</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/garda"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/garda"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-garda.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/garda</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/garda"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/garda"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-garda.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/games/pilot</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/pilot"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/pilot"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-pilot.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/pilot</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/pilot"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/pilot"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-pilot.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.craiova.dev/games/gropi</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/gropi"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/gropi"/>

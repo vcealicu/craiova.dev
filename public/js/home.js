@@ -33,7 +33,7 @@ const plates = PLACES.map((p) => {
 });
 const say = document.createElement('p'), bubble = label(say, 'say'); bubble.hidden = true; say.lang = 'ro';
 function place() {
-  const door = town.door();
+  const door = town.door(); box.classList.toggle('away', Math.abs(town.x - 868) > 45); // the introduction steps aside when you walk off
   for (const { p, el } of plates) {
     el.style.transform = `translate3d(${Math.round((p.x - town.cam) * s)}px, ${Math.round((town.G - p.top - 4) * s)}px, 0)`;
     el.classList.toggle('here', p === door);

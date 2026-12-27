@@ -8,6 +8,7 @@ const cab = document.querySelector('.cabinet'), id = cab.dataset.game, stage = c
 const panel = stage.querySelector('.panel'), out = cab.querySelector('.score output'), board = cab.querySelector('.board'), g = canvas.getContext('2d');
 const game = await import(`./games/${id}.js`);
 
+const touch = matchMedia('(pointer: coarse)').matches;
 let m, wide = 0, result = false; // wide is the window the stage was fitted to
 let audio, muted = store.get('muted', false);
 function beep(notes, len = .07, type = 'square') {
@@ -43,13 +44,12 @@ function scale(w, h) {
 function stretch() { const s = scale(m.w, m.h); m.s = s; stage.style.width = m.w * s + 'px'; stage.style.height = m.h * s + 'px'; stage.style.setProperty('--s', s + 'px'); }
 function fit() {
   wide = innerWidth;
-  const [w, h] = game.size(cab.querySelector('.play').clientWidth < 620);
+  const [w, h] = game.size(cab.querySelector('.play').clientWidth < 620, touch);
   m = machine(g, [w, h], { stage, beep, onScore: (n) => { out.textContent = n; }, onOver: () => { beep([220, 165, 110], .13); setTimeout(finish, 700); } });
   for (const key of Object.keys(game.switches || {})) m[key] = store.get(key, false);
   canvas.width = w; canvas.height = h; stretch();
 }
 
-const touch = matchMedia('(pointer: coarse)').matches;
 let from = null, play, running = false, acc = 0, last = 0;
 function tick(now) {
   if (!running) return;
@@ -61,7 +61,7 @@ function tick(now) {
 function begin() {
   if (innerWidth !== wide) fit(); // the phone was turned while the score was up
   result = false; panel.hidden = true; stage.classList.add('live'); m.ended = false; m.t = 0; m.score = 0; out.textContent = 0; m.keys.clear(); m.mx = null;
-  play = game.make(m); running = true; if (play.typing) stretch(); play.start(); last = performance.now(); acc = 0; if (!play.typing) canvas.focus({ preventScroll: true });
+  play = game.make(m); running = true; if (play.typing) stretch(); play.start(); last = performance.now(); acc = 0; if (!play.typing) canvas.focus({ preventScroll: true }); if (touch && !play.typing) stage.scrollIntoView({ block: 'nearest', behavior: 'instant' }); // on a short phone the buttons would be off the screen
   beep([330, 440, 660]); requestAnimationFrame(tick);
 }
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -108,7 +108,7 @@ async function finish() {
 // Leaving the tab, a call or Esc stops the clock until you say so.
 let paused = false;
 function pause() {
-  if (!running || m.ended) return; running = false; paused = true; stage.classList.remove('live'); m.keys.clear(); from = null;
+  if (!running || m.ended) return; running = false; paused = true; stage.classList.remove('live'); m.keys.clear(); from = null; play.touch?.('off');
   const go = el('button', { type: 'button', className: 'btn', textContent: L('Carry on', 'Mai departe') });
   go.addEventListener('click', () => { paused = false; panel.hidden = true; stage.classList.add('live'); running = true; last = performance.now(); acc = 0; (stage.querySelector('.typing input') || canvas).focus({ preventScroll: true }); requestAnimationFrame(tick); });
   panel.replaceChildren(el('p', { className: 'big', textContent: L('Paused', 'Pauză') }), go); panel.hidden = false; if (!document.hidden) go.focus({ preventScroll: true });
@@ -140,20 +140,22 @@ async function refresh() {
 const owed = store.get('owed', []); if (owed.length) { store.set('owed', []); for (const row of owed) await post(row, 1).catch(() => {}); }
 refresh(); setInterval(() => { if (!running && !document.hidden) refresh(); }, 20000);
 
-const NAMES = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', a: 'left', d: 'right', w: 'up', s: 'down', ' ': 'fire', Enter: 'fire' };
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && running) { pause(); return; } if (!running || play.typing || e.ctrlKey || e.metaKey || /^(INPUT|BUTTON)$/.test(e.target.tagName) || e.target.closest('dialog')) return; const k = NAMES[e.key]; if (!k) return; e.preventDefault(); if (!e.repeat) { m.keys.add(k); play.press?.(k); } });
+const NAMES = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', a: 'left', d: 'right', w: 'up', s: 'down', ' ': 'fire', Enter: 'fire' }, MORE = { x: 'one', c: 'two', j: 'fire', k: 'one', l: 'two' }; // the second lot is for games with more to press
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && running) { pause(); return; } if (!running || play.typing || e.ctrlKey || e.metaKey || /^(INPUT|BUTTON)$/.test(e.target.tagName) || e.target.closest('dialog')) return; const k = NAMES[e.key] || play.more && MORE[e.key.toLowerCase()]; if (!k) return; e.preventDefault(); if (!e.repeat) { m.keys.add(k); play.press?.(k); } });
 addEventListener('keyup', (e) => m.keys.delete(NAMES[e.key]));
 addEventListener('blur', () => m.keys.clear());
+function finger(kind, e) { const r = canvas.getBoundingClientRect(); play.touch(kind, e.pointerId, (e.clientX - r.left) / m.s, (e.clientY - r.top) / m.s, e.pointerType); }
 stage.addEventListener('pointerdown', (e) => {
   if (!running || e.target.closest('input')) return;
+  if (play.touch) { e.preventDefault(); finger('down', e); return; } // a game that follows every finger by itself
   if (play.hold) { e.preventDefault(); m.keys.add('fire'); play.press('fire'); return; } // some things only happen while you hold
   if (play.tap) { const r = canvas.getBoundingClientRect(); play.tap((e.clientX - r.left) / m.s, (e.clientY - r.top) / m.s); return; }
   const r = canvas.getBoundingClientRect(); from = { x: e.clientX, y: e.clientY, used: false }; m.mx = (e.clientX - r.left) / m.s; if (play.lean) { m.keys.clear(); m.keys.add(e.clientX - r.left < r.width / 2 ? 'left' : 'right'); }
 });
-addEventListener('pointermove', (e) => { if (running && play.drag && (from || e.pointerType === 'mouse')) m.mx = (e.clientX - canvas.getBoundingClientRect().left) / m.s; if (running && from && play.lean) { const r = canvas.getBoundingClientRect(); m.keys.clear(); m.keys.add(e.clientX - r.left < r.width / 2 ? 'left' : 'right'); } if (!from || play.drag || from.used || !running) return; const dx = e.clientX - from.x, dy = e.clientY - from.y; if (Math.max(Math.abs(dx), Math.abs(dy)) > 22 && !play.lean) { play.press?.(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up'); from = { x: e.clientX, y: e.clientY, used: false, moved: true }; } });
-addEventListener('pointerup', () => { if (play?.hold) m.keys.delete('fire'); if (from && running && !from.moved && !play.lean) play.press?.('fire'); from = null; if (play?.lean) m.keys.clear(); });
-addEventListener('pointercancel', () => { from = null; if (play?.lean || play?.hold) m.keys.clear(); });
-stage.addEventListener('contextmenu', (e) => { if (running && play.hold) e.preventDefault(); }); // a long press on a phone
+addEventListener('pointermove', (e) => { if (running && play.touch) { finger('move', e); return; } if (running && play.drag && (from || e.pointerType === 'mouse')) m.mx = (e.clientX - canvas.getBoundingClientRect().left) / m.s; if (running && from && play.lean) { const r = canvas.getBoundingClientRect(); m.keys.clear(); m.keys.add(e.clientX - r.left < r.width / 2 ? 'left' : 'right'); } if (!from || play.drag || from.used || !running) return; const dx = e.clientX - from.x, dy = e.clientY - from.y; if (Math.max(Math.abs(dx), Math.abs(dy)) > 22 && !play.lean) { play.press?.(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up'); from = { x: e.clientX, y: e.clientY, used: false, moved: true }; } });
+addEventListener('pointerup', (e) => { if (play?.touch) finger('up', e); if (play?.hold) m.keys.delete('fire'); if (from && running && !from.moved && !play.lean) play.press?.('fire'); from = null; if (play?.lean) m.keys.clear(); });
+addEventListener('pointercancel', (e) => { from = null; if (play?.touch) finger('up', e); if (play?.lean || play?.hold) m.keys.clear(); });
+stage.addEventListener('contextmenu', (e) => { if (running && (play.hold || play.touch)) e.preventDefault(); }); // a long press on a phone
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else refresh(); last = performance.now(); });
 // the keyboard came up over the box you type in, so shrink the stage to what's left and bring it into view
 visualViewport?.addEventListener('resize', () => { if (running && play.typing) { stretch(); stage.scrollIntoView({ block: 'start', behavior: 'instant' }); } });

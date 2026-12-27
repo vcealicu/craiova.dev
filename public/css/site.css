@@ -61,7 +61,7 @@ main[class*='bg-'] { padding-top: clamp(2.5rem, 6vw, 4.5rem); min-height: 70vh; 
 .shell-open:hover { background: var(--blue); }
 
 /* the town */
-.town { position: relative; height: calc(var(--rows, 160) * var(--s)); overflow: hidden; background: var(--night); touch-action: pan-y; }
+.town { position: relative; height: calc(var(--rows, 160) * var(--s)); overflow: clip; background: var(--night); touch-action: pan-y; }
 .town .cloth { position: absolute; inset: 0 auto auto 0; width: 100%; height: 100%; display: block; cursor: pointer; }
 .town .cloth:focus-visible { outline-offset: -6px; }
 .weave { position: absolute; inset: 0; pointer-events: none; background:
@@ -69,14 +69,14 @@ main[class*='bg-'] { padding-top: clamp(2.5rem, 6vw, 4.5rem); min-height: 70vh; 
   repeating-linear-gradient(90deg, transparent 0 calc(var(--s) - 1px), rgba(8, 10, 40, .12) calc(var(--s) - 1px) var(--s)); }
 .hello { position: absolute; left: clamp(1.15rem, 3vw, 2.4rem); top: clamp(.9rem, 2vw, 1.6rem); max-width: min(33rem, calc(100% - 2.3rem)); pointer-events: none; }
 .hello h1 { font-size: clamp(3.6rem, 9vw, 7rem); font-weight: 700; color: var(--mustard); }
-.hello p { max-width: 25rem; margin: .5rem 0 0; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.45; font-weight: 500; }
+.hello p { transition: opacity .25s; max-width: 25rem; margin: .5rem 0 0; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.45; font-weight: 500; }
 .town.dark .hello p, .town.light .hello p { text-shadow: 0 0 6px var(--veil), 0 0 14px var(--veil); }
 .town.dark { --veil: var(--night); } .town.light { --veil: #2f55b0; } .town.light .hello h1 { color: var(--straw); }
 .hint { position: absolute; right: clamp(1.15rem, 3vw, 2.4rem); top: clamp(1rem, 2vw, 1.6rem); margin: 0; font-size: .9rem; text-align: right; background: var(--night); padding: .45em .8em; }
 .hint kbd { background: var(--mustard); color: var(--ink); padding: .05em .45em; }
 .hint .touch { display: none; } .hint .leeks { display: block; color: var(--sprout); }
 @media (hover: none) { .hint .touch { display: inline; } .hint .keys { display: none; } }
-.signs { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.town.away .hello p { opacity: 0; } .signs { position: absolute; inset: 0; pointer-events: none; overflow: clip; }
 .sign { position: absolute; left: 0; top: 0; will-change: transform; text-align: center; white-space: nowrap; }
 .sign > a, .sign > p { display: block; transform: translate(-50%, -100%); margin: 0; }
 .sign a { pointer-events: auto; text-decoration: none; background: var(--wool); color: var(--ink); padding: .3rem .7rem .35rem; font: 640 1.45rem/1 var(--display); box-shadow: 0 4px 0 var(--madder); }

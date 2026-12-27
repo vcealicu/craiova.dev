@@ -2,6 +2,10 @@
 
 - [Suveica](https://www.craiova.dev/games/suveica): You're the shuttle on a loom. Make up a pattern, then weave its opposite, row after row. Your pattern is also the tune.
 - [Tiramisarie](https://www.craiova.dev/games/tiramisu): Alin has a queue at the counter. Dunk the biscuits, spread the cream, dust the cocoa, and don't let anything fall into the coffee.
+- [Who's More Orthodox](https://www.craiova.dev/games/ortodox): Robert, Paul and Alin can't agree, so they settle it like in 1992. Coffee, dogs, cakes, and hair from Turkey. Bunica is waiting at the end.
+- [Toni vs. Every Boss](https://www.craiova.dev/games/toni): The pothole, the counter clerk, the actual boss, the heatwave. Toni doesn't hit any of them. He dodges so closely that they get tired.
+- [Night Shift](https://www.craiova.dev/games/garda): Liliana and Costin are both doctors and both on call. Two patients, two heartbeats, and they never agree on the speed.
+- [Ionuț Is Landing](https://www.craiova.dev/games/pilot): Ionuț flies out of Craiova and back. Wait for the sheep to leave the runway, take off, mind the storks and put it down softly.
 - [Potholes](https://www.craiova.dev/games/gropi): The road was fixed last week. Run down it and jump whatever wasn't.
 - [Bugs in Production](https://www.craiova.dev/games/bugs): They climb out of the servers and you tap them before they reach the client. Leave the cat alone.
 - [The Cobiliță](https://www.craiova.dev/games/cobilita): Two baskets on a wooden yoke, and the whole garden is falling. Leeks, quinces, peppers, catch what you can.
