@@ -47,9 +47,10 @@ const POSTER = {
     const X = 14, y = 26; R(X, y, 4, 9, 'm'); R(X + 3, y + 3, 4, 6, 'm'); R(X + 2, y + 8, 44, 7, 'o'); R(X + 44, y + 10, 6, 5, 'o'); R(X + 40, y + 9, 5, 3, 'k'); R(X + 2, y + 13, 47, 1, 'y'); for (let i = 0; i < 9; i++) R(X + 8 + i * 3, y + 10, 1, 1, 'n'); for (let i = 0; i < 8; i++) R(X + 16 - i, y + 14 + i, 12, 1, 'a'); R(X + 20, y + 16, 9, 4, '#7d86ad'); R(X + 10, y + 16, 1, 5, 'k'); R(X + 8, y + 20, 4, 4, 'k'); R(X + 38, y + 15, 1, 5, 'k'); R(X + 36, y + 19, 4, 4, 'k'); write(g, 'CRAIOVA', 34, 67, colour('w'));
   },
   gropi(g, R, put) {
-    R(0, 0, 96, 72, 's'); [['y', 0, 30], ['p', 25, 38], ['l', 50, 28], ['r', 75, 36]].forEach(([c, x, h], i) => { R(x, 44 - h, 24, h, c); R(x - 1, 42 - h, 26, 3, 'u'); for (const k of [4, 14]) for (let y = 6; y < h - 12; y += 11) { R(x + k, 44 - h + y, 6, 7, 'o'); R(x + k + 1, 45 - h + y, 4, 5, (i + k + y) % 3 ? 'n' : 'w'); } });
-    R(0, 40, 96, 7, 't'); R(0, 46, 96, 26, '#59638f'); for (let x = 4; x < 96; x += 24) R(x, 66, 12, 2, 'o'); for (const [x, w] of [[42, 18], [78, 14]]) { R(x - 1, 54, w + 2, 6, 'k'); R(x + 1, 53, w - 2, 8, 'k'); R(x + 1, 56, w - 2, 4, 'b'); R(x + 4, 57, 5, 1, 's'); }
-    put(SPRITE.dev.a, 38, 26); R(10, 26, 21, 11, 'k'); R(11, 27, 19, 9, 'y'); write(g, 'GATA', 13, 29, colour('k')); R(19, 37, 2, 10, 'k');
+    R(0, 0, 96, 72, '#59638f'); R(0, 0, 13, 72, 'g'); R(83, 0, 13, 72, 'm'); for (let y = 2; y < 72; y += 6) R(83, y, 13, 1, 'k'); for (let y = 4; y < 72; y += 9) for (const x of [2, 6, 10]) { R(x, y, 1, 4, 'l'); R(x, y + 4, 1, 2, 'o'); } R(13, 0, 3, 72, '#d9ccba'); R(80, 0, 3, 72, '#d9ccba');
+    for (let y = -3; y < 72; y += 15) { R(47, y, 2, 9, 'o'); R(31, y + 4, 1, 6, 'a'); R(64, y + 4, 1, 6, 'a'); } write(g, 'REPARAT 2026', 25, 5, colour('o'));
+    for (const [x, y, w, h] of [[19, 17, 17, 10], [54, 22, 14, 9], [20, 51, 13, 9], [62, 47, 15, 11]]) { R(x + 1, y - 1, w - 2, h + 2, '#98a0c2'); R(x - 1, y + 2, w + 2, h - 4, '#98a0c2'); R(x + 2, y, w - 4, h, '#1c2246'); R(x, y + 2, w, h - 4, '#1c2246'); R(x + 4, y + h / 2, w - 8, 3, 'b'); R(x + 5, y + h / 2 + 1, 3, 1, 's'); } R(33, 9 + 5, 1, 9, 'u'); R(30, 13, 6, 4, 'l');
+    const c = ['..yyyyyyyyyy..', '.ywyyyyyyyywy.', 'kyyyyyyyyyyyyk', 'kyyyyyyyyyyyyk', '.yyyyyyyyyyyy.', '.ynnnnnnnnnny.', '.ynssnnnnnnny.', '.yyyyyyyyyyyy.', '.nywwwwwwwwyn.', '.nywyyyyyyyyn.', '.nywooooooyyn.', '.yywpppppyyyy.', '.nyypppppyyyn.', '.yynnnnnnnnyy.', 'kyyyyyyyyyyyyk', 'kyyyyyyyyyyyyk', '.yryyyyyyyyry.', '..aaaaaaaaaa..']; R(43, 39, 14, 18, 'rgba(8,10,40,.35)'); put(c, 41, 36);
   },
   bugs(g, R, put) {
     R(0, 0, 96, 72, 'n'); for (let y = 0; y < 72; y += 8) for (let x = ((y >> 3) % 2) * 8; x < 96; x += 16) R(x, y, 8, 8, '#181f55');
