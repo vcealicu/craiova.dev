@@ -110,6 +110,17 @@
       "unit_ro": "puncte"
     },
     {
+      "id": "polo",
+      "en": "Colonel and Morita",
+      "ro": "Colonel și Morita",
+      "blurb_en": "Tea rides Colonel, a dark brown Hungarian sport horse. Ana rides Morita, an almost white polo mare from Singureni. Pick one, and the other plays on your team.",
+      "blurb_ro": "Tea îl călărește pe Colonel, cal de sport unguresc, maro închis. Ana o călărește pe Morita, iapă de polo de la Singureni, aproape albă. Alegi unul, iar celălalt joacă în echipa ta.",
+      "how_en": "Drag your finger and the horse goes that way, then lift it to hit the ball. With a mouse, the horse follows it and a click hits. Arrows and Space work too. Every goal gives you more time, and carrots make horses fast.",
+      "how_ro": "Tragi cu degetul și calul merge într-acolo, apoi îl ridici ca să lovești mingea. Cu mouse-ul, calul vine după el și un click lovește. Merge și cu săgețile și Space. Fiecare gol îți dă timp, iar morcovii dau viteză.",
+      "unit_en": "points",
+      "unit_ro": "puncte"
+    },
+    {
       "id": "gropi",
       "en": "Potholes",
       "ro": "Gropi",
