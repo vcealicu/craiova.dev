@@ -18,6 +18,7 @@ if (box) {
   const btn = (text, go, cls = '') => { const b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', go); return b; };
   const tell = (s) => { said.textContent = s || ''; };
   const clock = (t) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Bucharest', hour: '2-digit', minute: '2-digit' }).format(t);
+  const dayOf = new Intl.DateTimeFormat(L('en-GB', 'ro-RO'), { timeZone: 'Europe/Bucharest', weekday: 'long', day: 'numeric', month: 'long' });
   const link = (name, code) => `${location.origin}${location.pathname.startsWith('/ro/') ? '/ro' : ''}/chat#/${name}${code ? '/' + code : ''}`;
   const words = (text) => { // links are shown as they are, so what you see is where you go. #channels can be pressed
     const f = document.createDocumentFragment(); let at = 0;
@@ -33,13 +34,13 @@ if (box) {
   // ---- channels
   function room(name) {
     let r = rooms.get(name); if (r) return r;
-    r = { name, log: el('div', 'log'), names: [], topic: '', last: 0, unread: 0, hot: false, ready: false }; r.log.hidden = true; r.log.dataset.empty = L('Nobody has said anything yet. Go first.', 'N-a zis nimeni nimic încă. Începe tu.'); r.log.tabIndex = 0; r.log.setAttribute('role', 'log'); r.log.setAttribute('aria-label', L('Messages in #', 'Mesajele de pe #') + name);
+    r = { name, log: el('div', 'log'), names: [], topic: '', last: 0, unread: 0, hot: false, ready: false, stick: true, day: '' }; r.log.hidden = true; r.log.dataset.empty = L('Nobody has said anything yet. Go first.', 'N-a zis nimeni nimic încă. Începe tu.'); r.log.tabIndex = 0; r.log.setAttribute('role', 'log'); r.log.setAttribute('aria-label', L('Messages in #', 'Mesajele de pe #') + name);
     logs.append(r.log); rooms.set(name, r); return r;
   }
   function close(name) { const r = rooms.get(name); if (!r) return; r.log.remove(); rooms.delete(name); if (cur === name) go([...rooms.keys()][0] || ''); tabs(); remember(); if (token && !rooms.size) open('list'); }
   function go(name) {
     cur = name; const r = rooms.get(name); for (const o of rooms.values()) o.log.hidden = o !== r;
-    if (r) { r.unread = 0; r.hot = false; r.log.scrollTop = r.log.scrollHeight; if (token) store.set('room', name); } shut(); box.classList.remove('who'); tabs(); head();
+    if (r) { r.unread = 0; r.hot = false; if (r.stick) r.log.scrollTop = r.log.scrollHeight; if (token) store.set('room', name); } shut(); box.classList.remove('who'); tabs(); head();
   }
   function tabs() {
     chans.replaceChildren(...[...rooms.values()].map((r) => { const b = btn('#' + r.name, () => { go(r.name); if (!touch) typed.focus(); }, (r.unread ? 'new' : '') + (r.hot ? ' hot' : '')); if (r.name === cur) b.setAttribute('aria-current', 'true'); if (r.priv) b.append(el('i', '', L(' invite', ' invitație'))); if (r.unread) b.append(el('em', '', String(r.unread))); return b; }), btn('+', () => open('list'), 'add'));
@@ -56,8 +57,10 @@ if (box) {
   function remember() { if (token) store.set('rooms', [...rooms.values()].map((r) => r.name + (r.inv ? '/' + r.inv : ''))); }
 
   // ---- what happens
+  const ROWS = 1200, low = (r) => r.log.scrollHeight - r.log.scrollTop - r.log.clientHeight < 80; // the server keeps 1,000 messages, and this has comings and goings too
   function put(r, row, counts, hot) {
-    const near = r.log.scrollHeight - r.log.scrollTop - r.log.clientHeight < 80; r.log.append(row); while (r.log.children.length > 400) r.log.firstChild.remove(); if (near) r.log.scrollTop = r.log.scrollHeight;
+    const near = r.ready && low(r); r.log.append(row); while (r.log.children.length > ROWS) r.log.firstChild.remove(); if (!r.ready) return; // what was said before comes all at once, and measuring after each line is slow
+    if (near) r.log.scrollTop = r.log.scrollHeight;
     if (counts && r.ready && (r.name !== cur || document.hidden)) { r.unread++; r.hot ||= hot; tabs(); }
   }
   const star = (r, e, cls, ...kids) => { const p = el('p', cls, el('time', '', `[${clock(e.t || Date.now())}] `), '* ', ...kids); if (e.k === 'me') p.dataset.n = e.n; put(r, p, e.k === 'me'); };
@@ -65,15 +68,16 @@ if (box) {
     if (e.k === 'ping') return;
     if (e.k === 'hi') {
       if (token && e.n) { me = e.n; enter.hidden = true; line.hidden = false; } const now = e.in || [];
-      for (const n of [...rooms.keys()]) if (!now.includes(n)) { rooms.get(n).log.remove(); rooms.delete(n); } for (const n of now) room(n).ready = false;
+      for (const n of [...rooms.keys()]) if (!now.includes(n)) { rooms.get(n).log.remove(); rooms.delete(n); } for (const n of now) { const r = room(n); r.stick = !r.last || n !== cur || low(r); r.ready = false; r.log.setAttribute('aria-busy', 'true'); }
       const next = [want, cur, token && store.get('room', ''), now[0]].find((n) => n && now.includes(n)) || ''; if (next === want) want = ''; go(next); return;
     }
     if (e.k === 'bye') { tab.set(null); left(L('You were put out by ', 'Fuși dat afară de ') + e.x); return; }
     if (e.k === 'note') { tell(e.x); const r = rooms.get(cur); if (r) star(r, e, 'out', L('Report: ', 'Raport: '), e.x); return; }
     if (e.k === 'out') { close(e.c); if (e.x) tell(e.x === 'closed' ? L(`#${e.c} was closed.`, `#${e.c} s-a închis.`) : L(`You were put out of #${e.c} by ${e.x}`, `Fuși dat afară de pe #${e.c} de ${e.x}`)); return; }
     const r = room(e.c);
-    if (e.k === 'names') { Object.assign(r, { names: e.names, topic: e.x || '', inv: e.inv, priv: e.priv, own: e.own, ready: true }); if (want === e.c) { want = ''; go(e.c); } else if (!cur) go(e.c); tabs(); if (cur === e.c) head(); remember(); return; }
+    if (e.k === 'names') { Object.assign(r, { names: e.names, topic: e.x || '', inv: e.inv, priv: e.priv, own: e.own }); if (!r.ready) { r.ready = true; r.log.removeAttribute('aria-busy'); if (r.stick) r.log.scrollTop = r.log.scrollHeight; r.stick = true; } if (want === e.c) { want = ''; go(e.c); } else if (!cur) go(e.c); tabs(); if (cur === e.c) head(); remember(); return; }
     if (e.id && e.id <= r.last) return; r.last = e.id || r.last;
+    const day = dayOf.format(e.t); if (e.t && day !== r.day) { r.day = day; put(r, el('p', 'day', day)); }
     const quiet = ignored.has(e.n?.toLowerCase());
     if (e.k === 'msg' && !quiet) { const hot = !!me && e.n !== me && e.x.toLowerCase().includes(me.toLowerCase()), p = el('p', hot ? 'ping' : '', el('time', '', `[${clock(e.t)}] `), '<', nick(e.n), '> ', words(e.x)); p.dataset.n = e.n; put(r, p, e.n !== me, hot); }
     if (e.k === 'me' && !quiet) star(r, e, 'act', nick(e.n), ' ', words(L(e.x, e.x.replace(/^slaps (\S+) around a bit with a large leek$/, 'îi trage una lui $1 cu un praz mare').replace(/^is /, 'e '))));
@@ -86,7 +90,7 @@ if (box) {
     if (e.k === 'topic') star(r, e, 'in', nick(e.n), L(' changes topic to ', ' schimbă topicul în '), `'${e.x || ''}'`);
     if (e.k === 'ban') wipe(r, e.n);
     if (e.k === 'kick' || e.k === 'ban') star(r, e, 'out', nick(e.n), L(' was kicked by ', ' fu dat afară de '), e.x);
-    if (e.k === 'clear') { r.log.replaceChildren(); star(r, e, 'in', L('The screen was wiped by ', 'Ecranul fu șters de '), nick(e.n)); }
+    if (e.k === 'clear') { r.log.replaceChildren(el('p', 'day', r.day)); star(r, e, 'in', L('The screen was wiped by ', 'Ecranul fu șters de '), nick(e.n)); }
   }
   const wipe = (r, n) => { for (const p of [...r.log.children]) if (p.dataset.n === n) p.remove(); };
 
@@ -127,7 +131,7 @@ if (box) {
       const url = link(r.name, r.inv), i = Object.assign(el('input'), { value: url, readOnly: true }); i.setAttribute('aria-label', L('Invite link', 'Link de invitație')); i.addEventListener('focus', () => i.select());
       const copy = btn(L('Copy the link', 'Copiază linkul'), async () => { try { await navigator.clipboard.writeText(url); copy.textContent = L('Copied', 'Copiat'); } catch { i.focus(); i.select(); } }), row = el('p', 'row', copy);
       if (navigator.share) row.append(btn(L('Share', 'Trimite'), () => navigator.share({ title: '#' + r.name, text: L(`Come to #${r.name} on craiova.dev`, `Hai pe #${r.name}, pe craiova.dev`), url }).catch(() => {})));
-      const out = [el('h3', '', '#' + r.name), i, row, el('p', 'small', r.priv ? L("Whoever has this link gets in, so send it to people you know. It isn't a secret room. The site's operators can come in too.", 'Intră oricine are linkul, deci trimite-l cui cunoști. Nu e o cameră secretă, pot intra și operatorii site-ului.') : L('This channel is open. The link goes straight to it.', 'Canalul e deschis. Linkul duce direct aici.'))];
+      const out = [el('h3', '', '#' + r.name), i, row, el('p', 'small', r.priv ? L("Whoever has this link gets in, so send it to people you know. It isn't a secret room. The server keeps its last 1,000 messages, and the site's operators can come in too.", 'Intră oricine are linkul, deci trimite-l cui cunoști. Nu e o cameră secretă. Serverul păstrează ultimele 1.000 de mesaje și pot intra și operatorii site-ului.') : L('This channel is open. The link goes straight to it.', 'Canalul e deschis. Linkul duce direct aici.'))];
       if (runs()) {
         const t = field(L('Topic', 'Topic'), 'topic', { maxLength: 160, value: r.topic }), f = el('form', 'stack', t, el('p', 'row', el('button', '', L('Change it', 'Schimbă-l')))); f.addEventListener('submit', (e) => { e.preventDefault(); speak('/topic ' + t.querySelector('input').value.trim()); shut(); }); out.push(f);
         if (r.own) {
@@ -198,7 +202,7 @@ if (box) {
   async function listen() {
     stop?.abort(); const mine = stop = new AbortController();
     try {
-      const r = await fetch('/api/chat/stream' + (!token && look ? '?c=' + look : ''), { headers: token ? { 'X-Chat-Token': token, 'X-Lang': L('en', 'ro') } : {}, signal: mine.signal, cache: 'no-store' });
+      const r = await fetch('/api/chat/stream' + (!token && look ? '?c=' + look : ''), { headers: { 'X-Chat-Have': [...rooms.values()].filter((r) => r.last).map((r) => r.name + ':' + r.last).join(), ...(token ? { 'X-Chat-Token': token, 'X-Lang': L('en', 'ro') } : {}) }, signal: mine.signal, cache: 'no-store' });
       if (r.status === 403 && token) { const was = me || store.get('nick', ''); left(); if (tries < 3 && was) { tries++; return join(was, store.get('asl', '')); } }
       if (!r.ok) throw new Error(r.status);
       box.hidden = false; down.hidden = true; if (!seen) { seen = true; fitted(); if (page && !token && !touch) enter.nick.focus({ preventScroll: true }); if (token && small.matches && page) full(true); }

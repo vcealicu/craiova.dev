@@ -50,6 +50,7 @@ The service is a systemd user unit (`systemctl --user status craiova-dev`). Its 
 | `scores.jsonl` | The leaderboards, one line for each score that made the table |
 | `nicks.jsonl` | Registered nicks, one line for each change. A nick, a public key and two dates |
 | `channels.jsonl` | Channels people made, one line for each change. Name, topic, owner, the owner's public key, the invite and two dates |
+| `chat/` | What was said, one file for each channel, with its last 1,000 messages or 256 KB of text, whichever is less. A file can run up to 100 lines over before it's trimmed. `/clear`, a ban and closing a channel take messages out of here as well |
 | `reports.jsonl` | Reports from the chat, each with the last 20 lines of its channel. They're on `/review` too, where you can delete them |
 | `submissions/` | What people sent in, one JSON file each |
 | `op.key` | The key that makes you an operator in the chat, made on first start |

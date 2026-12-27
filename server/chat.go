@@ -24,12 +24,11 @@ import (
 )
 
 // A chat that looks like 1999. People join with a nick, read one stream of JSON lines for all the
-// channels they're in and post messages. The last lines of a channel are kept in memory for whoever
-// comes next. There are no messages from one person to another, on purpose. Registered nicks are in
+// channels they're in and post messages. The last messages of a channel are kept for whoever comes
+// next, in history.go. There are no messages from one person to another, on purpose. Registered nicks are in
 // nicks.go and channels in rooms.go.
 
 const (
-	chatHistory = 100
 	chatUsers   = 400
 	chatPerIP   = 20 // a school, a café or a phone network can have one address
 	chatStreams = 800
@@ -165,6 +164,9 @@ func openChat(data string) (*chat, error) {
 	if err := c.openRooms(filepath.Join(data, "channels.jsonl")); err != nil {
 		return nil, errors.Join(err, c.nicks.f.Close())
 	}
+	if err := c.openHistory(); err != nil {
+		return nil, errors.Join(err, c.close())
+	}
 	return c, nil
 }
 
@@ -180,12 +182,7 @@ func newToken() string {
 func (c *chat) send(r *room, e chatEvent) {
 	c.next++
 	e.ID, e.At, e.Chan = c.next, c.now().UnixMilli(), r.Name
-	if e.Kind != "names" {
-		r.history = append(r.history, e)
-		if len(r.history) > chatHistory {
-			r.history = slices.Clone(r.history[len(r.history)-chatHistory:])
-		}
-	}
+	r.history.add(e)
 	for s := range c.subs {
 		if s.look == r || s.token != "" && r.in[s.token] {
 			c.push(s, e)
@@ -583,8 +580,8 @@ func (c *chat) sweep() {
 }
 
 // subscribe opens a stream. With a token it's for all the channels somebody is in. With none it's for
-// looking at one public channel.
-func (c *chat) subscribe(token, addr, look string) (*chatSub, []chatEvent, error) {
+// looking at one public channel. A page that was here a moment ago says what it has, and gets the rest.
+func (c *chat) subscribe(token, addr, look string, have map[string]int64) (*chatSub, []chatEvent, error) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	u := c.users[token]
@@ -608,7 +605,7 @@ func (c *chat) subscribe(token, addr, look string) (*chatSub, []chatEvent, error
 	add := func(r *room) {
 		n := c.names(r)
 		n.At = c.now().UnixMilli()
-		past = append(append(past, r.history...), n)
+		past = append(append(past, r.history.after(have[r.Name])...), n)
 	}
 	if u != nil {
 		u.streams++
@@ -708,7 +705,7 @@ func (s *server) chatRoutes(mux *http.ServeMux) {
 }
 
 func (s *server) chatStream(w http.ResponseWriter, r *http.Request) {
-	sub, past, err := s.chat.subscribe(r.Header.Get("X-Chat-Token"), s.client(r), r.URL.Query().Get("c"))
+	sub, past, err := s.chat.subscribe(r.Header.Get("X-Chat-Token"), s.client(r), r.URL.Query().Get("c"), haves(r.Header.Get("X-Chat-Have")))
 	if err != nil {
 		fail(w, http.StatusForbidden, words(r, err))
 		return
@@ -734,8 +731,12 @@ func (s *server) chatStream(w http.ResponseWriter, r *http.Request) {
 		}
 		return rc.Flush() == nil
 	}
-	if !write(past...) {
-		return
+	for len(past) > 0 { // a piece at a time, each with its own deadline, for a slow phone
+		n := min(250, len(past))
+		if !write(past[:n]...) {
+			return
+		}
+		past = past[n:]
 	}
 	beat := time.NewTicker(chatBeat)
 	defer beat.Stop()

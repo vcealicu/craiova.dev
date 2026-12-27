@@ -18,8 +18,8 @@ import (
 // their own, listed for everyone or only for whoever has its link. The owner is whoever holds the
 // key of the nick that made it, so a nick that changes hands doesn't take its channels along.
 //
-// channels.jsonl has the name, topic, owner and invite code. What's said in a channel is only ever in
-// memory, except for the lines that go with a report.
+// channels.jsonl has the name, topic, owner and invite code. What's said in a channel is in
+// history.go.
 
 const (
 	roomsMost    = 300
@@ -61,7 +61,7 @@ type room struct {
 	roomRec
 	house   bool
 	in      map[string]bool // tokens
-	history []chatEvent
+	history *history
 	bans    map[string]time.Time
 }
 
@@ -149,7 +149,7 @@ func (c *chat) enter(token, name, code string) error {
 	}
 	r.in[token] = true
 	u.rooms = append(u.rooms, r)
-	c.direct(token, r.history...)
+	c.direct(token, r.history.past...)
 	c.send(r, chatEvent{Kind: "join", Nick: u.nick})
 	c.send(r, c.names(r))
 	return nil
@@ -212,7 +212,8 @@ func (c *chat) create(token, name, topic string, private bool) (*room, error) {
 		log.Print(err)
 		return nil, errSave
 	}
-	r := &room{roomRec: n, in: map[string]bool{}, bans: map[string]time.Time{}}
+	r := &room{roomRec: n, in: map[string]bool{}, bans: map[string]time.Time{}, history: &history{path: historyPath(c.data, name)}}
+	r.history.wipe() // whatever an older channel with this name left
 	c.open[name] = r
 	return r, c.enter(token, name, n.Invite)
 }
@@ -243,6 +244,7 @@ func (c *chat) shut(r *room, why string) error {
 		c.leave(token, r, why)
 	}
 	delete(c.open, r.Name)
+	r.history.wipe()
 	return nil
 }
 
@@ -252,6 +254,7 @@ func (c *chat) sweepRooms(now time.Time) {
 		if !r.house && len(r.in) == 0 && r.expired(now) {
 			delete(c.open, n)
 			delete(c.rooms.recs, n)
+			r.history.wipe()
 		}
 	}
 }
@@ -327,7 +330,7 @@ func (c *chat) roomCommand(token string, u *chatUser, r *room, cmd, arg string) 
 		c.send(r, chatEvent{Kind: "topic", Nick: u.nick, Text: arg})
 		return saved(nil)
 	case "clear":
-		r.history = nil
+		r.history.wipe()
 		c.send(r, chatEvent{Kind: "clear", Nick: u.nick})
 		return ""
 	case "private", "public", "invite":
@@ -391,7 +394,7 @@ func (c *chat) roomCommand(token string, u *chatUser, r *room, cmd, arg string) 
 				}
 			}
 			for _, o := range c.open {
-				o.forget(who.nick)
+				o.history.forget(who.nick)
 			}
 		}
 		c.everywhere(who, e)
@@ -406,7 +409,7 @@ func (c *chat) roomCommand(token string, u *chatUser, r *room, cmd, arg string) 
 	if cmd == "ban" {
 		until := now.Add(chatBanTime)
 		r.bans[who.addr], r.bans[nickBan(who.nick)] = until, until
-		r.forget(who.nick)
+		r.history.forget(who.nick)
 	}
 	c.send(r, e)
 	c.leave(t, r, e.Text)
@@ -414,13 +417,8 @@ func (c *chat) roomCommand(token string, u *chatUser, r *room, cmd, arg string) 
 	return ""
 }
 
-// forget takes down what somebody said.
-func (r *room) forget(nick string) {
-	r.history = slices.DeleteFunc(r.history, func(e chatEvent) bool { return e.Nick == nick })
-}
-
 // report writes down what's going on for the operators to read, in reports.jsonl, with the last
-// lines of the channel. It's the only time anything said here is saved, and the page says so.
+// lines of the channel. Those stay after the channel's own have gone, and the page says so.
 func (c *chat) report(token, name, nick, why string) error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
@@ -432,7 +430,7 @@ func (c *chat) report(token, name, nick, why string) error {
 		return errRoomNone
 	}
 	var lines []string
-	for _, e := range r.history {
+	for _, e := range r.history.past {
 		if e.Kind == "msg" || e.Kind == "me" {
 			lines = append(lines, e.Nick+": "+e.Text)
 		}

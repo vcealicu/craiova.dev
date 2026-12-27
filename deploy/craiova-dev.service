@@ -10,9 +10,9 @@ ExecStart=@BIN@ -addr @ADDR@ -data @DATA@ -content @PUBLIC@ -proxied
 Restart=on-failure
 RestartSec=2
 
-Environment=GOMEMLIMIT=48MiB
-MemoryHigh=64M
-MemoryMax=96M
+Environment=GOMEMLIMIT=160MiB
+MemoryHigh=200M
+MemoryMax=256M
 
 NoNewPrivileges=true
 LockPersonality=true

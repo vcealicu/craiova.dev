@@ -24,7 +24,7 @@ func newMember(t *testing.T, c *chat, nick, addr string) member {
 	if _, err := c.register(tok, k.pub, k.sign(t, "register", nick, c.challenge(time.Now()))); err != nil {
 		t.Fatal(err)
 	}
-	s, _, err := c.subscribe(tok, addr, "")
+	s, _, err := c.subscribe(tok, addr, "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -107,7 +107,7 @@ func TestChannels(t *testing.T) {
 	if n := tell(t, c, dan, "", "/join #echipa/"+p.Invite); n != "" {
 		t.Errorf("the real invite doesn't: %s", n)
 	}
-	if _, past, err := c.subscribe("", "10.0.0.9", "echipa"); err != nil || past[0].In[0] != home {
+	if _, past, err := c.subscribe("", "10.0.0.9", "echipa", nil); err != nil || past[0].In[0] != home {
 		t.Error("somebody with no nick is looking at a private channel")
 	}
 
@@ -136,7 +136,7 @@ func TestChannels(t *testing.T) {
 	if !heard(ion.got(), "echipa", "out", "destul") || c.users[ion.tok] == nil {
 		t.Error("ion wasn't put out of the channel, or was put out of the chat")
 	}
-	if slices.ContainsFunc(p.history, func(e chatEvent) bool { return e.Kind == "msg" && e.Nick == "ion" }) {
+	if slices.ContainsFunc(p.history.past, func(e chatEvent) bool { return e.Kind == "msg" && e.Nick == "ion" }) {
 		t.Error("what a banned person said is still there")
 	}
 	if tell(t, c, ion, "", "/join echipa/"+p.Invite) == "" {
@@ -183,7 +183,7 @@ func TestChannelLimits(t *testing.T) {
 	for i := range roomsMost {
 		n := fmt.Sprint("r", i)
 		c.rooms.recs[n] = roomRec{Name: n, Owner: "x", Key: "x"}
-		c.open[n] = &room{roomRec: c.rooms.recs[n], in: map[string]bool{}, bans: map[string]time.Time{}}
+		c.open[n] = &room{roomRec: c.rooms.recs[n], in: map[string]bool{}, bans: map[string]time.Time{}, history: &history{path: historyPath(c.data, "x")}}
 	}
 	dan := newMember(t, c, "dan", "10.0.0.3")
 	if _, err := c.create(dan.tok, "ultimul", "", false); err != errRoomFull {
@@ -299,7 +299,7 @@ func TestFirstPlaceIsAnnounced(t *testing.T) {
 		call(t, ts, "POST", "/api/scores", "", map[string]any{"game": "cobilita", "name": "ANA", "score": n})
 	}
 	var said []string
-	for _, e := range s.chat.open["jocuri"].history {
+	for _, e := range s.chat.open["jocuri"].history.past {
 		said = append(said, e.Text)
 	}
 	if len(said) != 2 || !strings.Contains(said[1], "ANA luă locul întâi la Cobilița cu 20") {

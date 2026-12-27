@@ -267,7 +267,7 @@ func TestChat(t *testing.T) {
 		t.Errorf("got %+v", e)
 	}
 	s.chat.mu.Lock()
-	for _, e := range s.chat.open[home].history {
+	for _, e := range s.chat.open[home].history.past {
 		if e.Kind == "msg" && e.Nick == "ana" {
 			t.Error("what a banned person said is still there")
 		}
