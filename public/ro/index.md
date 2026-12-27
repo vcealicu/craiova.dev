@@ -25,6 +25,10 @@ Cine face software în Craiova, unde înveți și unde te întâlnești cu alți
 
 - [Suveica](https://www.craiova.dev/ro/games/suveica): Ești suveica de la război. Faci un model, apoi îl țeși invers, rând după rând. Modelul tău e și melodia.
 - [Tiramisarie](https://www.craiova.dev/ro/games/tiramisu): Alin are coadă la tejghea. Înmoaie pișcoturile, întinde crema, dă cu cacao și vezi să nu-ți cadă ceva în cafea.
+- [Cine-i mai ortodox](https://www.craiova.dev/ro/games/ortodox): Robert, Paul și Alin nu cad de acord, așa că o rezolvă ca în 1992. Cafea, câini, torturi și păr din Turcia. La capăt așteaptă bunica.
+- [Toni și toți boșii](https://www.craiova.dev/ro/games/toni): Groapa, doamna de la ghișeu, șeful, canicula. Toni nu dă în niciunul. Trece atât de aproape pe lângă ei, că obosesc singuri.
+- [Garda de noapte](https://www.craiova.dev/ro/games/garda): Liliana și Costin sunt amândoi doctori și amândoi de gardă. Doi pacienți, două inimi, și niciodată nu bat la fel.
+- [Aterizează Ionuț](https://www.craiova.dev/ro/games/pilot): Ionuț pleacă din Craiova și se întoarce. Așteaptă să plece oile de pe pistă, decolează, ai grijă la berze și pune-l jos ușor.
 - [Gropi](https://www.craiova.dev/ro/games/gropi): Strada fu reparată săptămâna trecută. Fugi pe ea și sari ce uitară.
 - [Bug-uri în producție](https://www.craiova.dev/ro/games/bugs): Ies din servere și le atingi până nu ajung la client. De pisică nu te lega.
 - [Cobilița](https://www.craiova.dev/ro/games/cobilita): Două coșuri la cobiliță și toată grădina pică deodată. Praji, gutui, ardei, prinde ce poți.

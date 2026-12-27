@@ -101,6 +101,30 @@ var games = []game{
 		"Hold your finger, the mouse or Space to dunk, and let go while the coffee is between the marks. Hold for cream, tap for cocoa and salt. A clean tray pays more every time and gives you a life back.",
 		"Ține apăsat cu degetul, cu mouse-ul sau pe Space ca să înmoi și dă drumul cât e cafeaua între semne. La cremă ții apăsat, la cacao și la sare atingi. O tavă fără greșeală aduce tot mai mult și îți dă o viață înapoi.",
 		"points", "puncte"},
+	{"ortodox", "Who's More Orthodox", "Cine-i mai ortodox",
+		"Robert, Paul and Alin can't agree, so they settle it like in 1992. Coffee, dogs, cakes, and hair from Turkey. Bunica is waiting at the end.",
+		"Robert, Paul și Alin nu cad de acord, așa că o rezolvă ca în 1992. Cafea, câini, torturi și păr din Turcia. La capăt așteaptă bunica.",
+		"Pick one of them. Arrows to move and jump, Space to hit, X and C for what each of them does best. On a phone the buttons are under the fight. Hold back to block. The second move needs a full fasting bar.",
+		"Alege unul. Te miști și sari cu săgețile, dai cu Space, iar cu X și C faci ce știe fiecare mai bine. Pe telefon ai butoane sub ring. Mergi în spate ca să te aperi. A doua mișcare merge doar cu postul plin.",
+		"points", "puncte"},
+	{"toni", "Toni vs. Every Boss", "Toni și toți boșii",
+		"The pothole, the counter clerk, the actual boss, the heatwave. Toni doesn't hit any of them. He dodges so closely that they get tired.",
+		"Groapa, doamna de la ghișeu, șeful, canicula. Toni nu dă în niciunul. Trece atât de aproape pe lângă ei, că obosesc singuri.",
+		"Drag anywhere, move the mouse or use the arrows. The closer something goes past you, the more it takes out of the boss. Beat one and you get a heart back.",
+		"Trage cu degetul oriunde, mișcă mouse-ul sau folosește săgețile. Cu cât trece ceva mai aproape de tine, cu atât obosește bossul mai tare. Când scapi de unul, primești o inimă.",
+		"points", "puncte"},
+	{"garda", "Night Shift", "Garda de noapte",
+		"Liliana and Costin are both doctors and both on call. Two patients, two heartbeats, and they never agree on the speed.",
+		"Liliana și Costin sunt amândoi doctori și amândoi de gardă. Doi pacienți, două inimi, și niciodată nu bat la fel.",
+		"Tap the left half for Liliana's patient and the right half for Costin's, or use the left and right arrows. Press when the beat is in the box, and hold the long ones.",
+		"Atinge jumătatea stângă pentru pacientul Lilianei și pe cea dreaptă pentru al lui Costin, sau folosește săgețile stânga și dreapta. Apasă când bătaia e în chenar, iar pe cele lungi ține apăsat.",
+		"points", "puncte"},
+	{"pilot", "Ionuț Is Landing", "Aterizează Ionuț",
+		"Ionuț flies out of Craiova and back. Wait for the sheep to leave the runway, take off, mind the storks and put it down softly.",
+		"Ionuț pleacă din Craiova și se întoarce. Așteaptă să plece oile de pe pistă, decolează, ai grijă la berze și pune-l jos ușor.",
+		"Hold your finger, the mouse or Space to speed up and climb. Let go to come down, with short presses near the ground. The softer the landing, the more people clap.",
+		"Ține apăsat cu degetul, cu mouse-ul sau pe Space ca să prinzi viteză și să urci. Dă drumul ca să cobori, iar lângă pistă apasă scurt. Cu cât aterizezi mai moale, cu atât aplaudă mai mulți.",
+		"points", "puncte"},
 	// the next four are the easy ones, and the site says so
 	{"gropi", "Potholes", "Gropi",
 		"The road was fixed last week. Run down it and jump whatever wasn't.",
@@ -522,7 +546,7 @@ func build(root, out string) (int, error) {
 
 	home := page{site: s, Path: "/", BodyClass: "home", Script: "home",
 		Title:       "craiova.dev, the developer and AI directory for Craiova || craiova.dev, directorul de programatori și AI din Craiova",
-		Description: "Who builds software in Craiova, Romania, where to learn, meet and sit with a laptop, a bit of history, a chat, fourteen games and skills for your AI agent. || Cine face software în Craiova, unde înveți, unde te întâlnești cu alții și unde stai cu laptopul. Plus istorie, chat, 14 jocuri și skill-uri pentru agentul tău."}
+		Description: "Who builds software in Craiova, Romania, where to learn, meet and sit with a laptop, a bit of history, a chat, eighteen games and skills for your AI agent. || Cine face software în Craiova, unde înveți, unde te întâlnești cu alții și unde stai cu laptopul. Plus istorie, chat, 18 jocuri și skill-uri pentru agentul tău."}
 	if err := w.page("home", home, twinHome); err != nil {
 		return 0, err
 	}
@@ -588,8 +612,8 @@ func build(root, out string) (int, error) {
 		return 0, err
 	}
 
-	hall := page{site: s, Path: "/games", Title: "Sala de net, fourteen browser games and a chat || Sala de net, 14 jocuri în browser și un chat",
-		Description: "An internet café from Craiova in 1999, with fourteen arcade games, leaderboards and the #craiova chat channel. Free, no account. || O sală de net din Craiova anului 1999, cu 14 jocuri arcade, clasamente și canalul #craiova. Gratis și fără cont.", Script: "games", BodyClass: "arcade"}
+	hall := page{site: s, Path: "/games", Title: "Sala de net, eighteen browser games and a chat || Sala de net, 18 jocuri în browser și un chat",
+		Description: "An internet café from Craiova in 1999, with eighteen arcade games, leaderboards and the #craiova chat channel. Free, no account. || O sală de net din Craiova anului 1999, cu 18 jocuri arcade, clasamente și canalul #craiova. Gratis și fără cont.", Script: "games", BodyClass: "arcade"}
 	hall.JSONLD = ld("CollectionPage")
 	if err := w.page("games", hall, twinGames); err != nil {
 		return 0, err

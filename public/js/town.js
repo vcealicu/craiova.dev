@@ -29,28 +29,37 @@ const SKIES = {
 
 export const PLACES = [
   { id: 'depot', x: 150, at: 92, top: 74, href: '/cookbooks', en: 'Cookbooks', ro: 'Rețete', en2: 'at the Electroputere works', ro2: 'la uzina Electroputere' },
+  { id: 'garda', x: 282, at: 282, top: 34, href: '/games/garda', en: 'Night Shift', ro: 'Garda de noapte', en2: 'a game, with Liliana and Costin', ro2: 'un joc, cu Liliana și Costin' },
   { id: 'ace', x: 392, at: 392, top: 100, href: '/skills', en: 'Skills', ro: 'Skill-uri', en2: 'at ACE, the computing faculty', ro2: 'la ACE' },
   { id: 'stop', x: 512, at: 512, top: 40, href: '/games/tramvaiul', en: 'Clear the Line', ro: 'Eliberați linia', en2: 'a game about the tram', ro2: 'un joc cu tramvaiul' },
   { id: 'loom', x: 640, at: 640, top: 82, href: '/loom', en: 'The loom', ro: 'Războiul de țesut', en2: 'in Casa Băniei', ro2: 'la Casa Băniei' },
   { id: 'tiramisarie', x: 810, at: 814, top: 44, href: '/games/tiramisu', en: 'Tiramisarie', ro: 'Tiramisarie', en2: 'a game, at Alin\'s', ro2: 'un joc, la Alin' },
   { id: 'harvest', x: 868, at: 868, top: 86, href: '/directory#harvest', en: 'Harvest Coffee', ro: 'Harvest Coffee', en2: 'the best place to code', ro2: 'cel mai bun loc în care să scrii cod' },
   { id: 'centre', x: 964, at: 964, top: 86, href: '/directory', en: 'Directory', ro: 'Director', en2: 'on the old streets', ro2: 'în Centrul Vechi' },
+  { id: 'ortodox', x: 1014, at: 1012, top: 26, href: '/games/ortodox', en: "Who's More Orthodox", ro: 'Cine-i mai ortodox', en2: 'a game, ask Bunica', ro2: 'un joc, întreab-o pe bunica' },
   { id: 'market', x: 1072, at: 1062, top: 52, href: '/games/prazul', en: 'The Leek', ro: 'Prazul', en2: 'a game, in the market', ro2: 'un joc, în piață' },
   { id: 'net', x: 1222, at: 1196, top: 112, href: '/games', en: 'Games', ro: 'Jocuri', en2: 'at the Sala de net', ro2: 'la Sala de net' },
+  { id: 'toni', x: 1326, at: 1326, top: 50, href: '/games/toni', en: 'Toni vs. Every Boss', ro: 'Toni și toți boșii', en2: 'a game, on Calea București', ro2: 'un joc, pe Calea București' },
   { id: 'park', x: 1572, at: 1572, top: 74, href: '/games/podul', en: 'Friday Deploy', ro: 'Deploy de vineri', en2: 'a game, on the bridge in Romanescu Park', ro2: 'un joc, pe podul din Parcul Romanescu' },
+  { id: 'pilot', x: 1754, at: 1762, top: 58, href: '/games/pilot', en: 'Ionuț Is Landing', ro: 'Aterizează Ionuț', en2: 'a game, on the way to the airport', ro2: 'un joc, spre aeroport' },
 ];
 
 export const FOLK = [
   { who: 'worker', x: 232, en: 'We deployed on a Friday. It worked.', ro: 'Făcurăm deploy vineri. Merse.' },
+  { who: 'liliana', x: 268, en: 'Drink some water and go to sleep.', ro: 'Bea niște apă și du-te la somn.' },
+  { who: 'costin', x: 298, en: "It isn't the draught. It's never the draught.", ro: 'Nu e de la curent. Niciodată nu e de la curent.' },
   { who: 'student', x: 338, en: 'It compiled first time. Now I trust it less.', ro: 'Compilă din prima. Acum am și mai puțină încredere.' },
   { who: 'cat', x: 722, en: 'Miau.', ro: 'Miau.' },
   { who: 'alin', x: 792, tell: true, en: 'Alin makes the best cakes in Craiova.', ro: 'Alin face cele mai bune prăjituri din Craiova.' },
   { who: 'robert', x: 893, tell: true, en: 'Robert makes the best coffee in Craiova.', ro: 'Robert face cea mai bună cafea din Craiova.' },
-  { who: 'bunica', x: 1024, en: 'Did you buy leeks, dear? You did not.', ro: 'Luași praz, mamă? Nu luași.' },
+  { who: 'paul', x: 1000, en: 'My dogs fast on Fridays too.', ro: 'La mine și câinii țin vinerea.' },
+  { who: 'bunica', x: 1028, en: 'Did you buy leeks, dear? You did not.', ro: 'Luași praz, mamă? Nu luași.' },
   { who: 'gamer', x: 1262, en: 'One more hour. I said that yesterday.', ro: 'Încă o oră. Așa zisei și ieri.' },
+  { who: 'toni', x: 1318, en: "I didn't fall. I dodged.", ro: 'Nu căzui. Mă ferii.' },
+  { who: 'ionut', x: 1770, en: 'They clapped yesterday. All of them.', ro: 'Ieri aplaudară. Toți.' },
   { who: 'swan', x: 1590, en: '', ro: '' },
 ];
-export const LEEKS = [34, 300, 560, 776, 1132, 1350, 1640];
+export const LEEKS = [34, 322, 560, 776, 1132, 1352, 1640];
 
 function layer(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
 
@@ -145,7 +154,8 @@ function paintWorld(h, G, clock) {
   for (let f = 0; f < 5; f++) { R(316, -72 + f * 15, 150, 2, 'b'); for (let i = 0; i < 12; i++) if (f < 4 || i < 4 || i > 7) win(321 + i * 12, -82 + f * 15, 8, 8, 's'); }
   R(368, -24, 46, 24, 'i'); R(370, -20, 42, 20, dark ? 'y' : 'b'); for (let i = 0; i < 5; i++) R(370 + i * 10, -20, 1, 20, 'i'); R(364, -26, 54, 3, 'm'); cap(364, -26, 54); R(386, -12, 10, 12, 'n'); R(391, -12, 1, 12, 'b');
   R(372, -106, 38, 18, 'n'); T('ACE', 380, -102, 'y', 2); R(440, -100, 1, 12, 'k'); R(436, -98, 9, 1, 'k'); R(437, -95, 7, 1, 'k'); R(330, -94, 9, 1, 'a'); R(331, -93, 7, 2, 'a'); R(334, -91, 1, 3, 'k');
-  tree(298); tree(484); lamp(478);
+  R(262, -20, 44, 17, 'k'); R(263, -19, 42, 15, 'o'); R(263, -10, 42, 3, 'r'); R(293, -17, 10, 7, dark ? 'w' : 's'); R(273, -17, 8, 2, 'r'); R(276, -20, 2, 8, 'r'); R(288, -23, 6, 3, 'b'); for (const x of [268, 292]) { R(x, -5, 8, 6, 'k'); R(x + 2, -3, 3, 3, 'a'); }
+  tree(484); lamp(478);
 
   // 3. the tram stop
   R(494, -24, 36, 2, 'm'); R(496, -22, 1, 22, 'k'); R(527, -22, 1, 22, 'k'); R(498, -20, 28, 14, dark ? 'i' : 's'); R(500, -7, 22, 2, 'u'); R(502, -5, 1, 5, 'u'); R(519, -5, 1, 5, 'u'); R(538, -30, 1, 30, 'k'); R(534, -38, 9, 9, 'y'); T('T', 537, -36, 'm'); cap(494, -24, 36);
@@ -264,6 +274,7 @@ export class Town {
     const put = (rows, x, y, flip) => g.drawImage(sprite(rows, flip), Math.round(x) - cam, y);
     // birds, a flag of smoke from nowhere in particular, and the tram
     for (let i = 0; i < 3; i++) { const bx = ((t * .25 + i * 190) % (this.w + 40)) - 20, by = 16 + i * 9 + Math.round(Math.sin(t / 30 + i) * 2), up = (t >> 3) % 2; g.fillStyle = colour(dark ? 'ash' : 'ink'); g.fillRect(bx | 0, by, 1, 1); g.fillRect((bx - 2) | 0, by - up, 2, 1); g.fillRect((bx + 1) | 0, by - up, 2, 1); }
+    const jet = (t * .9) % 2600 - 60; if (jet < this.w + 20) { const jx = Math.round(jet), jy = 34 - Math.round(jet / this.w * 14), J = (x, y, w, h, c) => { g.fillStyle = colour(c); g.fillRect(jx + x, jy + y, w, h); }; J(0, 0, 3, 5, 'madder'); J(1, 4, 20, 4, 'wool'); J(20, 5, 3, 3, 'wool'); J(18, 4, 3, 2, 'ink'); J(1, 7, 21, 1, 'mustard'); J(8, 8, 6, 2, 'ash'); J(6, 10, 5, 1, 'ash'); J(-3, 9, 1, 1, 'red'); } // Ionuț, on his way back
     tram(g, Math.round(this.tram) - cam, G - 20, t, dark);
     for (const f of FOLK) {
       if (f.who === 'swan') put(SPRITE.swan, 1540 + Math.sin(t / 200) * 40, G - 1 + ((t >> 5) & 1), Math.cos(t / 200) > 0);

@@ -1,6 +1,6 @@
 <img src="public/img/logo-dark.svg" width="320" alt="craiova.dev">
 
-The site at [craiova.dev](https://www.craiova.dev). Who builds software in Craiova, where to learn and where to meet, how the town got here, an internet café with fourteen games, a chat that looks like 1999, and skills and cookbooks that anyone can add to.
+The site at [craiova.dev](https://www.craiova.dev). Who builds software in Craiova, where to learn and where to meet, how the town got here, an internet café with eighteen games, a chat that looks like 1999, and skills and cookbooks that anyone can add to.
 
 ## Where things are
 

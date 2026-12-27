@@ -55,6 +55,50 @@
       "unit_ro": "puncte"
     },
     {
+      "id": "ortodox",
+      "en": "Who's More Orthodox",
+      "ro": "Cine-i mai ortodox",
+      "blurb_en": "Robert, Paul and Alin can't agree, so they settle it like in 1992. Coffee, dogs, cakes, and hair from Turkey. Bunica is waiting at the end.",
+      "blurb_ro": "Robert, Paul și Alin nu cad de acord, așa că o rezolvă ca în 1992. Cafea, câini, torturi și păr din Turcia. La capăt așteaptă bunica.",
+      "how_en": "Pick one of them. Arrows to move and jump, Space to hit, X and C for what each of them does best. On a phone the buttons are under the fight. Hold back to block. The second move needs a full fasting bar.",
+      "how_ro": "Alege unul. Te miști și sari cu săgețile, dai cu Space, iar cu X și C faci ce știe fiecare mai bine. Pe telefon ai butoane sub ring. Mergi în spate ca să te aperi. A doua mișcare merge doar cu postul plin.",
+      "unit_en": "points",
+      "unit_ro": "puncte"
+    },
+    {
+      "id": "toni",
+      "en": "Toni vs. Every Boss",
+      "ro": "Toni și toți boșii",
+      "blurb_en": "The pothole, the counter clerk, the actual boss, the heatwave. Toni doesn't hit any of them. He dodges so closely that they get tired.",
+      "blurb_ro": "Groapa, doamna de la ghișeu, șeful, canicula. Toni nu dă în niciunul. Trece atât de aproape pe lângă ei, că obosesc singuri.",
+      "how_en": "Drag anywhere, move the mouse or use the arrows. The closer something goes past you, the more it takes out of the boss. Beat one and you get a heart back.",
+      "how_ro": "Trage cu degetul oriunde, mișcă mouse-ul sau folosește săgețile. Cu cât trece ceva mai aproape de tine, cu atât obosește bossul mai tare. Când scapi de unul, primești o inimă.",
+      "unit_en": "points",
+      "unit_ro": "puncte"
+    },
+    {
+      "id": "garda",
+      "en": "Night Shift",
+      "ro": "Garda de noapte",
+      "blurb_en": "Liliana and Costin are both doctors and both on call. Two patients, two heartbeats, and they never agree on the speed.",
+      "blurb_ro": "Liliana și Costin sunt amândoi doctori și amândoi de gardă. Doi pacienți, două inimi, și niciodată nu bat la fel.",
+      "how_en": "Tap the left half for Liliana's patient and the right half for Costin's, or use the left and right arrows. Press when the beat is in the box, and hold the long ones.",
+      "how_ro": "Atinge jumătatea stângă pentru pacientul Lilianei și pe cea dreaptă pentru al lui Costin, sau folosește săgețile stânga și dreapta. Apasă când bătaia e în chenar, iar pe cele lungi ține apăsat.",
+      "unit_en": "points",
+      "unit_ro": "puncte"
+    },
+    {
+      "id": "pilot",
+      "en": "Ionuț Is Landing",
+      "ro": "Aterizează Ionuț",
+      "blurb_en": "Ionuț flies out of Craiova and back. Wait for the sheep to leave the runway, take off, mind the storks and put it down softly.",
+      "blurb_ro": "Ionuț pleacă din Craiova și se întoarce. Așteaptă să plece oile de pe pistă, decolează, ai grijă la berze și pune-l jos ușor.",
+      "how_en": "Hold your finger, the mouse or Space to speed up and climb. Let go to come down, with short presses near the ground. The softer the landing, the more people clap.",
+      "how_ro": "Ține apăsat cu degetul, cu mouse-ul sau pe Space ca să prinzi viteză și să urci. Dă drumul ca să cobori, iar lângă pistă apasă scurt. Cu cât aterizezi mai moale, cu atât aplaudă mai mulți.",
+      "unit_en": "points",
+      "unit_ro": "puncte"
+    },
+    {
       "id": "gropi",
       "en": "Potholes",
       "ro": "Gropi",
