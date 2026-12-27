@@ -30,7 +30,7 @@ Cine face software în Craiova, unde înveți și unde te întâlnești cu alți
 - [Garda de noapte](https://www.craiova.dev/ro/games/garda): Liliana și Costin sunt amândoi doctori și amândoi de gardă. Doi pacienți, două inimi, și niciodată nu bat la fel.
 - [Două minute, doctore](https://www.craiova.dev/ro/games/ana): Ana e reprezentant medical și n-are nevoie decât de două minute cu doctorul. Coada stă de la șase și mai ridică ochii.
 - [Aterizează Ionuț](https://www.craiova.dev/ro/games/pilot): Ionuț pleacă din Craiova și se întoarce. Așteaptă să plece oile de pe pistă, decolează, ai grijă la berze și pune-l jos ușor.
-- [Gropi](https://www.craiova.dev/ro/games/gropi): Strada fu reparată săptămâna trecută. Fugi pe ea și sari ce uitară.
+- [Gropi](https://www.craiova.dev/ro/games/gropi): Strada fu reparată săptămâna trecută și e iar plină de gropi. Ai o Dacie, un tort pe bancheta din spate și pe cineva care îl așteaptă.
 - [Bug-uri în producție](https://www.craiova.dev/ro/games/bugs): Ies din servere și le atingi până nu ajung la client. De pisică nu te lega.
 - [Cobilița](https://www.craiova.dev/ro/games/cobilita): Două coșuri la cobiliță și toată grădina pică deodată. Praji, gutui, ardei, prinde ce poți.
 - [Perechi](https://www.craiova.dev/ro/games/perechi): Găsește-le pe cele două la fel. Nu e cu timp, deci ia-o încet și uită-te bine la început.

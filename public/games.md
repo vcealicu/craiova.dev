@@ -9,7 +9,7 @@ An internet café from Craiova in 1999. The games run in a browser, free and wit
 - [Night Shift](https://www.craiova.dev/games/garda): Liliana and Costin are both doctors and both on call. Two patients, two heartbeats, and they never agree on the speed.
 - [Two Minutes, Doctor](https://www.craiova.dev/games/ana): Ana is a pharma rep and she only needs two minutes with the doctor. The queue has been waiting since six, and they look up.
 - [Ionuț Is Landing](https://www.craiova.dev/games/pilot): Ionuț flies out of Craiova and back. Wait for the sheep to leave the runway, take off, mind the storks and put it down softly.
-- [Potholes](https://www.craiova.dev/games/gropi): The road was fixed last week. Run down it and jump whatever wasn't.
+- [Potholes](https://www.craiova.dev/games/gropi): The road was fixed last week and it's full of holes again. You have a Dacia, a cake in the back and somebody waiting for it.
 - [Bugs in Production](https://www.craiova.dev/games/bugs): They climb out of the servers and you tap them before they reach the client. Leave the cat alone.
 - [The Cobiliță](https://www.craiova.dev/games/cobilita): Two baskets on a wooden yoke, and the whole garden is falling. Leeks, quinces, peppers, catch what you can.
 - [Pairs](https://www.craiova.dev/games/perechi): Find the two that match. There's no clock, so take your time and look well at the start.

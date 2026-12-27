@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "ed960a163afc",
+  "hash": "27c2f01e477b",
   "date": "2026-12-27"
  },
  "/chat": {
@@ -64,7 +64,7 @@
   "date": "2026-12-27"
  },
  "/games": {
-  "hash": "a138fcda22be",
+  "hash": "450c6de622a0",
   "date": "2026-12-27"
  },
  "/games/ana": {
@@ -92,7 +92,7 @@
   "date": "2026-12-27"
  },
  "/games/gropi": {
-  "hash": "68b7e17a7070",
+  "hash": "fb41d02b453e",
   "date": "2026-12-27"
  },
  "/games/harvest": {
@@ -152,7 +152,7 @@
   "date": "2026-12-27"
  },
  "/ro/": {
-  "hash": "e317928df533",
+  "hash": "62d315681e91",
   "date": "2026-12-27"
  },
  "/ro/chat": {
@@ -192,7 +192,7 @@
   "date": "2026-12-27"
  },
  "/ro/games": {
-  "hash": "6341dafa01d4",
+  "hash": "775de079fd27",
   "date": "2026-12-27"
  },
  "/ro/games/ana": {
@@ -220,7 +220,7 @@
   "date": "2026-12-27"
  },
  "/ro/games/gropi": {
-  "hash": "0c16a98d0400",
+  "hash": "9c45bb02afed",
   "date": "2026-12-27"
  },
  "/ro/games/harvest": {
