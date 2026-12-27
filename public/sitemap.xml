@@ -301,6 +301,22 @@
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-garda.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.craiova.dev/games/ana</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/ana"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/ana"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/ana"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-ana.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/ana</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/ana"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/ana"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/ana"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-ana.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.craiova.dev/games/pilot</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/pilot"/>

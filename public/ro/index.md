@@ -28,6 +28,7 @@ Cine face software în Craiova, unde înveți și unde te întâlnești cu alți
 - [Cine-i mai ortodox](https://www.craiova.dev/ro/games/ortodox): Robert, Paul și Alin nu cad de acord, așa că o rezolvă ca în 1992. Cafea, câini, torturi și păr din Turcia. La capăt așteaptă bunica.
 - [Toni și toți boșii](https://www.craiova.dev/ro/games/toni): Groapa, doamna de la ghișeu, șeful, canicula. Toni nu dă în niciunul. Trece atât de aproape pe lângă ei, că obosesc singuri.
 - [Garda de noapte](https://www.craiova.dev/ro/games/garda): Liliana și Costin sunt amândoi doctori și amândoi de gardă. Doi pacienți, două inimi, și niciodată nu bat la fel.
+- [Două minute, doctore](https://www.craiova.dev/ro/games/ana): Ana e reprezentant medical și n-are nevoie decât de două minute cu doctorul. Coada stă de la șase și mai ridică ochii.
 - [Aterizează Ionuț](https://www.craiova.dev/ro/games/pilot): Ionuț pleacă din Craiova și se întoarce. Așteaptă să plece oile de pe pistă, decolează, ai grijă la berze și pune-l jos ușor.
 - [Gropi](https://www.craiova.dev/ro/games/gropi): Strada fu reparată săptămâna trecută. Fugi pe ea și sari ce uitară.
 - [Bug-uri în producție](https://www.craiova.dev/ro/games/bugs): Ies din servere și le atingi până nu ajung la client. De pisică nu te lega.

@@ -8,7 +8,7 @@ const el = () => ({ style: {}, setAttribute() {}, addEventListener() {}, append(
 Object.assign(globalThis, { document: { documentElement: { lang: 'en' }, querySelector: () => null, querySelectorAll: () => [], createElement: el }, addEventListener() {}, matchMedia: () => ({ matches: false }), localStorage: { getItem: () => null, setItem() {} } });
 const R = new URL('../public/js/', import.meta.url).href; const { machine } = await import(R + 'machine.js');
 const K = ['left', 'right', 'up', 'down', 'fire', 'one', 'two'], med = (a) => a.sort((x, y) => x - y)[a.length >> 1];
-for (const id of (process.argv[2] || 'suveica tiramisu ortodox toni garda pilot gropi bugs cobilita perechi prazul podul tramvaiul facui harvest monolitul blocul pisica').split(' ')) {
+for (const id of (process.argv[2] || 'suveica tiramisu ortodox toni garda ana pilot gropi bugs cobilita perechi prazul podul tramvaiul facui harvest monolitul blocul pisica').split(' ')) {
   const game = await import(R + 'games/' + id + '.js'); const row = [id.padEnd(10)];
   for (const tall of [false, true]) for (const who of ['bot', 'clumsy', 'person', 'masher', 'nobody']) {
     if (who === 'person' && id !== 'cobilita') continue; // a third of a second late and a bit off, for games you drag
