@@ -2,62 +2,80 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.craiova.dev/</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/home.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-home.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/skills</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/skills"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/skills"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/skills"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/skills.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/skills</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/skills"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/skills"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/skills"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-skills.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/cookbooks</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/cookbooks"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/cookbooks"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/cookbooks"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/cookbooks.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/cookbooks</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/cookbooks"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/cookbooks"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/cookbooks"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-cookbooks.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/skills/agent-ready-site</loc>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://www.craiova.dev/img/og/skills-agent-ready-site.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/skills/contribute-to-craiova</loc>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://www.craiova.dev/img/og/skills-contribute-to-craiova.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/skills/go-stdlib-service</loc>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://www.craiova.dev/img/og/skills-go-stdlib-service.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/skills/no-sudo-deploy</loc>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://www.craiova.dev/img/og/skills-no-sudo-deploy.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/skills/oltean-commits</loc>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://www.craiova.dev/img/og/skills-oltean-commits.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/skills/write-like-a-person</loc>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://www.craiova.dev/img/og/skills-write-like-a-person.png</image:loc></image:image>
   </url>
   <url>
@@ -82,7 +100,7 @@
   </url>
   <url>
     <loc>https://www.craiova.dev/cookbooks/mcp-server-stdlib-go</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://www.craiova.dev/img/og/cookbooks-mcp-server-stdlib-go.png</image:loc></image:image>
   </url>
   <url>
@@ -92,292 +110,466 @@
   </url>
   <url>
     <loc>https://www.craiova.dev/directory</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/directory"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/directory"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/directory"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/directory.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/directory</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/directory"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/directory"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/directory"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-directory.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.craiova.dev/directory/companies</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/directory/companies"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/directory/companies"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/directory/companies"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/directory-companies.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/directory/companies</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/directory/companies"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/directory/companies"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/directory/companies"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-directory-companies.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/directory/learn</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/directory/learn"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/directory/learn"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/directory/learn"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/directory-learn.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/directory/learn</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/directory/learn"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/directory/learn"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/directory/learn"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-directory-learn.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/directory/events</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/directory/events"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/directory/events"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/directory/events"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/directory-events.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/directory/events</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/directory/events"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/directory/events"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/directory/events"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-directory-events.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/directory/places</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/directory/places"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/directory/places"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/directory/places"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/directory-places.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/directory/places</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/directory/places"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/directory/places"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/directory/places"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-directory-places.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/directory/projects</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/directory/projects"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/directory/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/directory/projects"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/directory-projects.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/directory/projects</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/directory/projects"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/directory/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/directory/projects"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-directory-projects.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.craiova.dev/games</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/suveica</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/suveica"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/suveica"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/suveica"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games-suveica.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games/suveica</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/suveica"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/suveica"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/suveica"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-suveica.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/tiramisu</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/tiramisu"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/tiramisu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/tiramisu"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games-tiramisu.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games/tiramisu</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/tiramisu"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/tiramisu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/tiramisu"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-tiramisu.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/ortodox</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/ortodox"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/ortodox"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/ortodox"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games-ortodox.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games/ortodox</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/ortodox"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/ortodox"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/ortodox"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-ortodox.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/toni</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/toni"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/toni"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/toni"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games-toni.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games/toni</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/toni"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/toni"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/toni"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-toni.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/garda</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/garda"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/garda"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/garda"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games-garda.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games/garda</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/garda"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/garda"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/garda"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-garda.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/pilot</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/pilot"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/pilot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/pilot"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games-pilot.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games/pilot</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/pilot"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/pilot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/pilot"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-pilot.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/gropi</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/gropi"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/gropi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/gropi"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games-gropi.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games/gropi</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/gropi"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/gropi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/gropi"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-gropi.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/bugs</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/bugs"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/bugs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/bugs"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games-bugs.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games/bugs</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/bugs"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/bugs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/bugs"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-bugs.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/cobilita</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/cobilita"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/cobilita"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/cobilita"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games-cobilita.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games/cobilita</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/cobilita"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/cobilita"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/cobilita"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-cobilita.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/perechi</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/perechi"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/perechi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/perechi"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games-perechi.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games/perechi</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/perechi"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/perechi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/perechi"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-perechi.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/prazul</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/prazul"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/prazul"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/prazul"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games-prazul.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games/prazul</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/prazul"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/prazul"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/prazul"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-prazul.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/podul</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/podul"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/podul"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/podul"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games-podul.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games/podul</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/podul"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/podul"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/podul"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-podul.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/tramvaiul</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/tramvaiul"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/tramvaiul"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/tramvaiul"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games-tramvaiul.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games/tramvaiul</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/tramvaiul"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/tramvaiul"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/tramvaiul"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-tramvaiul.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/facui</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/facui"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/facui"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/facui"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games-facui.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games/facui</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/facui"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/facui"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/facui"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-facui.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/harvest</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/harvest"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/harvest"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/harvest"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games-harvest.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games/harvest</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/harvest"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/harvest"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/harvest"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-harvest.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/monolitul</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/monolitul"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/monolitul"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/monolitul"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games-monolitul.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games/monolitul</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/monolitul"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/monolitul"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/monolitul"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-monolitul.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/blocul</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/blocul"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/blocul"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/blocul"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games-blocul.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games/blocul</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/blocul"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/blocul"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/blocul"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-blocul.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/pisica</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/pisica"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/pisica"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/pisica"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/games-pisica.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games/pisica</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/pisica"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/pisica"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/pisica"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-pisica.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/chat</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/chat"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/chat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/chat"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/chat.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/chat</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/chat"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/chat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/chat"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-chat.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/contribute</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/contribute"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/contribute"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/contribute"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/contribute.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/contribute</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/contribute"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/contribute"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/contribute"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-contribute.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/loom</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/loom"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/loom"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/loom"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/loom.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/loom</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/loom"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/loom"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/loom"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-loom.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/oltean</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/oltean"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/oltean"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/oltean"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/oltean.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/oltean</loc>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/oltean"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/oltean"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/oltean"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-oltean.png</image:loc></image:image>
   </url>
 </urlset>

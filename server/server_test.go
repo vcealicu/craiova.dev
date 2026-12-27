@@ -429,6 +429,22 @@ func TestMCP(t *testing.T) {
 	if _, bad := tool("read_page", map[string]any{"page": "../../etc/passwd"}); !bad {
 		t.Error("read a page that isn't one")
 	}
+	for _, page := range []string{"directory", "/games/prazul.md", "https://www.craiova.dev/ro/oltean", "home", "ro", "skills/no-sudo-deploy/SKILL.md"} {
+		if out, bad := tool("read_page", map[string]any{"page": page}); bad || len(out) < 100 {
+			t.Errorf("read_page %s gave %.60s", page, out)
+		}
+	}
+	for q, want := range map[string]string{"campia islaz": `"id":"harvest"`, "PRAJITURI": `"id":"tiramisarie"`, "cafea cu submarine": "closest"} {
+		if out, _ := tool("search_directory", map[string]any{"query": q, "lang": "ro"}); !strings.Contains(out, want) {
+			t.Errorf("%q found %.200s", q, out)
+		}
+	}
+	if out, _ := tool("search_directory", map[string]any{"query": "zzz"}); !strings.HasPrefix(out, "Nothing") {
+		t.Errorf("zzz found %.100s", out)
+	}
+	if out, _ := tool("to_oltean", map[string]any{"message": "am reparat bug-ul"}); out != "reparai bug-ul" {
+		t.Error(out)
+	}
 	if out, _ := tool("commit_in_oltean", map[string]any{"message": "am reparat bug-ul"}); out != "reparai bug-ul" {
 		t.Error(out)
 	}

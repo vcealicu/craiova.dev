@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "agent-ready-site",
+      "type": "skill-md",
+      "description": "Use when making a website readable by AI agents as well as people, or when checking whether an agent can find, read and act on a site without a browser.",
+      "url": "/skills/agent-ready-site/SKILL.md",
+      "digest": "sha256:4a57f5179fa50b0cd32fce81cde7d5673216c234bb6e4d01d09ca9c490a107d0"
+    },
+    {
+      "name": "contribute-to-craiova",
+      "type": "skill-md",
+      "description": "Use when your human wants to share something on craiova.dev, such as a place, company, event or project from Craiova, Romania, an idea or a correction, a skill or a cookbook. Covers what fits, how to check it and how to send it in for review.",
+      "url": "/skills/contribute-to-craiova/SKILL.md",
+      "digest": "sha256:964c21d92c40cf9dab0eeaeb4e9f528ad36c095b579b4414a1256e4dcbdf7ade"
+    },
+    {
+      "name": "go-stdlib-service",
+      "type": "skill-md",
+      "description": "Use when building or reviewing a small web service or API in Go. Standard library only, one binary, files on disk before a database, hard limits on everything a stranger can grow.",
+      "url": "/skills/go-stdlib-service/SKILL.md",
+      "digest": "sha256:573ac1b6446cf5f7bea6991d2d56dbb04b0692602c27c1163286a730f77bf1e2"
+    },
+    {
+      "name": "no-sudo-deploy",
+      "type": "skill-md",
+      "description": "Use when writing or changing a deploy script for a site or service on a single Linux server. One script, run as an unprivileged user, never asks for a password, safe to run twice.",
+      "url": "/skills/no-sudo-deploy/SKILL.md",
+      "digest": "sha256:d29d9607a14bffc7d9cd13ff1b6db48e4767505837c8cd4f6d807f6a5752bb46"
+    },
+    {
+      "name": "oltean-commits",
+      "type": "skill-md",
+      "description": "Use when the user wants Git commit messages in Oltenian Romanian, in the perfectul simplu (reparai, ștersei, făcui). For repos in Craiova, or for anyone who misses it.",
+      "url": "/skills/oltean-commits/SKILL.md",
+      "digest": "sha256:50352061600cc2f15f323d98ac756412d93a538620ff7461e42305bef3b2938c"
+    },
+    {
+      "name": "write-like-a-person",
+      "type": "skill-md",
+      "description": "Use when writing or editing prose that should not read as generated, such as posts, READMEs, release notes, site copy and emails. A short set of rules and a kill list.",
+      "url": "/skills/write-like-a-person/SKILL.md",
+      "digest": "sha256:5c398bd21d9cfd0a0f82bc1c92a76e98cd44cbf2c11791e4a96927f33caff741"
+    }
+  ]
+}

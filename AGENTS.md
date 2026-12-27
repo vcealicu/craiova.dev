@@ -21,10 +21,12 @@ and commit the generated files in `public/` with the change.
 ## Rules
 
 - The site is about Craiova, not about whoever maintains it. The maintainer's name is in the footer and in the note about Anchor Terminal, and that's enough. No first person, and a maintainer's own projects get in the same way as everyone else's.
-- Don't edit generated files. In `public/` that's every `.html` and `.md`, `llms.txt`, `sitemap.xml`, `robots.txt`, `index.json`, `directory.json` and `term.txt`. Change the source or the templates in `deploy/site/`.
+- Don't edit generated files. In `public/` that's every `.html` and `.md`, `llms.txt`, `sitemap.xml`, `robots.txt`, `index.json`, `directory.json`, `term.txt` and what's in `.well-known/`. The builder also keeps `deploy/site/dates.json`, so commit it too. Change the source or the templates in `deploy/site/`.
 - Text on the site is in English and Romanian. In templates, `{{.L "english" "română"}}`. Romanian uses ș and ț with a comma.
 - Writing follows `skills/write-like-a-person/SKILL.md`. No em dashes, and the tests check.
 - `server/oltean.go`, `public/js/oltean.js` and `public/hooks/prepare-commit-msg` have the same rules in three languages. Change all three and add a case to `server/testdata/oltean.json`.
+- Every page has a Markdown twin, a title nobody else has, a description under 160 characters in both languages and a share image. The build or the tests stop without them. `Head` in `main.go` is the title for search, with the words people type, and `Title` is the heading.
+- The MCP server answers clients from before and after protocol version 2026-07-28. After changing a tool, raise `mcpVersion` in `server/mcp.go`, and keep the old name working if you rename one.
 - Anything a stranger can grow (a map, a file, a queue) has a limit and a test for it.
 - The text a nick's key signs is written twice, `signedText` in `server/nicks.go` and `prove` in `public/js/nick.js`. A test runs the JavaScript against the Go.
 - The content security policy allows nothing inline. No `style=""`, no `<script>` with code in it.

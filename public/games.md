@@ -1,5 +1,7 @@
 # Sala de net
 
+An internet café from Craiova in 1999. The games run in a browser, free and without an account, and the leaderboards are at https://www.craiova.dev/api/scores
+
 - [Suveica](https://www.craiova.dev/games/suveica): You're the shuttle on a loom. Make up a pattern, then weave its opposite, row after row. Your pattern is also the tune.
 - [Tiramisarie](https://www.craiova.dev/games/tiramisu): Alin has a queue at the counter. Dunk the biscuits, spread the cream, dust the cocoa, and don't let anything fall into the coffee.
 - [Who's More Orthodox](https://www.craiova.dev/games/ortodox): Robert, Paul and Alin can't agree, so they settle it like in 1992. Coffee, dogs, cakes, and hair from Turkey. Bunica is waiting at the end.

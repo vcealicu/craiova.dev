@@ -1,11 +1,13 @@
 ---
 title: An MCP server in standard library Go
-description: Streamable HTTP, stateless, no SDK. Under 150 lines, one tool included.
+description: Streamable HTTP, stateless, no SDK. Speaks the July 2026 protocol and the older ones, in under 200 lines with one tool.
 needs: Go 1.22 or later
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
-An MCP server that only answers tool calls is JSON-RPC over POST. You need `initialize`, `tools/list`, `tools/call`, `ping`, and a 202 for notifications. There's no session to keep, so it scales like any other handler. The one on this site is the same idea with more tools, at `https://www.craiova.dev/mcp`.
+An MCP server that only answers tool calls is JSON-RPC over POST. There's no session to keep, so it scales like any other handler.
+
+There are two kinds of client. From version 2026-07-28 every request names its version in `_meta` and repeats it in the headers, there's no handshake, and `server/discover` says what the server can do. Older ones open with `initialize` and then send a notification, which gets a 202. Many clients are still the older kind, and in December 2026 the official registry tested servers that way too, so answer both. The one on this site is the same idea with more tools, at `https://www.craiova.dev/mcp`.
 
 ## The server
 
@@ -14,6 +16,7 @@ An MCP server that only answers tool calls is JSON-RPC over POST. You need `init
 package main
 
 import (
+	"cmp"
 	"encoding/json"
 	"io"
 	"log"
@@ -23,8 +26,12 @@ import (
 	"time"
 )
 
+const modern = "2026-07-28" // the first version without a handshake
+
 // Newest first. A client asking for one of these gets it back, anyone else gets the newest.
-var protocols = []string{"2025-11-25", "2025-06-18", "2025-03-26"}
+var legacy = []string{"2025-11-25", "2025-06-18", "2025-03-26"}
+
+var info = map[string]any{"name": "craiova-time", "version": "1.0.0"}
 
 type request struct {
 	JSONRPC string          `json:"jsonrpc"`
@@ -36,6 +43,7 @@ type request struct {
 type rpcError struct {
 	Code    int    `json:"code"`
 	Message string `json:"message"`
+	Data    any    `json:"data,omitempty"`
 }
 
 type response struct {
@@ -60,9 +68,9 @@ func text(s string, isError bool) map[string]any {
 	}
 }
 
-func call(name string) (any, *rpcError) {
+func call(name string) (map[string]any, *rpcError) {
 	if name != "craiova_time" {
-		return nil, &rpcError{-32602, "unknown tool " + name}
+		return nil, &rpcError{Code: -32602, Message: "unknown tool " + name}
 	}
 	loc, err := time.LoadLocation("Europe/Bucharest")
 	if err != nil {
@@ -72,35 +80,62 @@ func call(name string) (any, *rpcError) {
 	return text(time.Now().In(loc).Format("Monday 15:04"), false), nil
 }
 
-func dispatch(req request) (any, *rpcError) {
+// era says whether the request is from a version without a handshake. The headers repeat parts of
+// the body for proxies to read, so a request where the two disagree is refused.
+func era(h http.Header, req request) (bool, *rpcError) {
+	var p struct {
+		Name string `json:"name"`
+		Meta struct {
+			Version string `json:"io.modelcontextprotocol/protocolVersion"`
+		} `json:"_meta"`
+	}
+	_ = json.Unmarshal(req.Params, &p)
+	header := h.Get("MCP-Protocol-Version")
+	asked := cmp.Or(p.Meta.Version, header)
+	switch {
+	case req.Method == "initialize", asked == "", slices.Contains(legacy, asked):
+		return false, nil
+	case asked != modern:
+		return true, &rpcError{-32022, "Unsupported protocol version", map[string]any{"supported": append([]string{modern}, legacy...), "requested": asked}}
+	case header != p.Meta.Version, h.Get("Mcp-Method") != req.Method, req.Method == "tools/call" && h.Get("Mcp-Name") != p.Name:
+		return true, &rpcError{Code: -32020, Message: "Header mismatch: the MCP headers and the body don't say the same"}
+	}
+	return true, nil
+}
+
+func dispatch(req request, now bool) (map[string]any, *rpcError) {
 	switch req.Method {
+	case "server/discover":
+		if now {
+			return map[string]any{"supportedVersions": append([]string{modern}, legacy...), "capabilities": map[string]any{"tools": map[string]any{}}, "ttlMs": 3600000, "cacheScope": "public"}, nil
+		}
 	case "initialize":
 		var p struct {
 			ProtocolVersion string `json:"protocolVersion"`
 		}
 		_ = json.Unmarshal(req.Params, &p)
-		if !slices.Contains(protocols, p.ProtocolVersion) {
-			p.ProtocolVersion = protocols[0]
+		if !slices.Contains(legacy, p.ProtocolVersion) {
+			p.ProtocolVersion = legacy[0]
 		}
 		return map[string]any{
 			"protocolVersion": p.ProtocolVersion,
 			"capabilities":    map[string]any{"tools": map[string]any{}},
-			"serverInfo":      map[string]any{"name": "craiova-time", "version": "1.0.0"},
+			"serverInfo":      info,
 		}, nil
-	case "ping":
+	case "ping": // gone from the new version, but harmless
 		return map[string]any{}, nil
-	case "tools/list":
-		return map[string]any{"tools": tools}, nil
+	case "tools/list": // the last two say how long a client can keep the list, and older ones ignore them
+		return map[string]any{"tools": tools, "ttlMs": 3600000, "cacheScope": "public"}, nil
 	case "tools/call":
 		var p struct {
 			Name string `json:"name"`
 		}
 		if err := json.Unmarshal(req.Params, &p); err != nil {
-			return nil, &rpcError{-32602, "tools/call needs a name"}
+			return nil, &rpcError{Code: -32602, Message: "tools/call needs a name"}
 		}
 		return call(p.Name)
 	}
-	return nil, &rpcError{-32601, "method not found: " + req.Method}
+	return nil, &rpcError{Code: -32601, Message: "method not found: " + req.Method}
 }
 
 func mcp(w http.ResponseWriter, r *http.Request) {
@@ -117,13 +152,27 @@ func mcp(w http.ResponseWriter, r *http.Request) {
 	resp := response{JSONRPC: "2.0", ID: json.RawMessage("null")}
 	status := http.StatusOK
 	if err := json.Unmarshal(body, &req); err != nil {
-		status, resp.Error = http.StatusBadRequest, &rpcError{-32700, "parse error"}
+		status, resp.Error = http.StatusBadRequest, &rpcError{Code: -32700, Message: "parse error"}
 	} else if len(req.ID) == 0 { // a notification gets no answer
 		w.WriteHeader(http.StatusAccepted)
 		return
 	} else {
 		resp.ID = req.ID
-		resp.Result, resp.Error = dispatch(req)
+		now, bad := era(r.Header, req)
+		if bad != nil {
+			status, resp.Error = http.StatusBadRequest, bad
+		} else if result, bad := dispatch(req, now); bad != nil {
+			resp.Error = bad
+			if now && bad.Code == -32601 {
+				status = http.StatusNotFound
+			}
+		} else {
+			if now {
+				result["resultType"] = "complete"
+				result["_meta"] = map[string]any{"io.modelcontextprotocol/serverInfo": info}
+			}
+			resp.Result = result
+		}
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
@@ -144,6 +193,23 @@ func main() {
 curl -s http://127.0.0.1:48811/mcp -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"craiova_time"}}'
 ```
+
+That's how an older client asks. One from after July 2026 sends this
+
+```sh
+curl -s http://127.0.0.1:48811/mcp -H 'Content-Type: application/json' \
+  -H 'MCP-Protocol-Version: 2026-07-28' -H 'Mcp-Method: server/discover' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"server/discover","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}}}'
+```
+
+A tool whose name isn't plain ASCII arrives in `Mcp-Name` as base64, so decode it before comparing or keep the names plain.
+
+## Let it be found
+
+- **The official registry** is at `registry.modelcontextprotocol.io`, and most directories copy it. You prove you own `example.com` with a public key at `https://example.com/.well-known/mcp-registry-auth`, on the bare domain and without a redirect, and then you can publish `com.example/anything`.
+- **A server card** at `/mcp/server-card` has the name, the version and the protocol versions, so a client can look before it connects.
+
+[registry.go](https://github.com/vcealicu/craiova.dev/blob/main/server/registry.go) in this site's repository does both.
 
 ## Things that matter more than the code
 

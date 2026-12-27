@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>agent-ready-site | craiova.dev</title>
 <meta name="description" content="Use when making a website readable by AI agents as well as people, or when checking whether an agent can find, read and act on a site without a browser.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://www.craiova.dev/skills/agent-ready-site">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="craiova.dev">
@@ -28,15 +29,15 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="text/markdown" href="/skills/agent-ready-site.md">
 
-<link rel="preload" href="/v/a86485b821/fonts/handjet-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/v/a86485b821/css/site.css">
-<script type="module" src="/v/a86485b821/js/site.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.craiova.dev/#site","@type":"WebSite","about":{"@type":"City","name":"Craiova","sameAs":"https://en.wikipedia.org/wiki/Craiova"},"description":"The developer and AI directory for Craiova, Romania.","image":"https://www.craiova.dev/img/icon-512.png","inLanguage":["en","ro"],"name":"craiova.dev","publisher":{"@id":"https://www.craiova.dev/#org"},"url":"https://www.craiova.dev/"},{"@id":"https://www.craiova.dev/#org","@type":"Organization","logo":"https://www.craiova.dev/img/icon-512.png","name":"craiova.dev","sameAs":["https://github.com/vcealicu/craiova.dev"],"url":"https://www.craiova.dev/"},{"@type":"TechArticle","author":{"@id":"https://www.craiova.dev/#org"},"description":"Use when making a website readable by AI agents as well as people, or when checking whether an agent can find, read and act on a site without a browser.","headline":"agent-ready-site","image":"https://www.craiova.dev/img/og/skills-agent-ready-site.png","inLanguage":"en","isPartOf":{"@id":"https://www.craiova.dev/#site"},"license":"https://opensource.org/license/mit","name":"agent-ready-site","url":"https://www.craiova.dev/skills/agent-ready-site"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.craiova.dev/","name":"craiova.dev","position":1},{"@type":"ListItem","item":"https://www.craiova.dev/skills","name":"Skills","position":2},{"@type":"ListItem","item":"https://www.craiova.dev/skills/agent-ready-site","name":"agent-ready-site","position":3}]}]}</script>
+<link rel="preload" href="/v/6fb201bddd/fonts/handjet-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/v/6fb201bddd/css/site.css">
+<script type="module" src="/v/6fb201bddd/js/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.craiova.dev/#site","@type":"WebSite","about":{"@type":"City","name":"Craiova","sameAs":["https://en.wikipedia.org/wiki/Craiova","https://ro.wikipedia.org/wiki/Craiova"]},"description":"Craiova, Romania, and the people who build things there. Companies, courses, events, places, games, and skills for AI agents.","image":"https://www.craiova.dev/img/icon-512.png","inLanguage":["en","ro"],"name":"craiova.dev","publisher":{"@id":"https://www.craiova.dev/#org"},"url":"https://www.craiova.dev/"},{"@id":"https://www.craiova.dev/#org","@type":"Organization","logo":"https://www.craiova.dev/img/icon-512.png","name":"craiova.dev","sameAs":["https://github.com/vcealicu/craiova.dev"],"url":"https://www.craiova.dev/"},{"@type":"TechArticle","author":{"@id":"https://www.craiova.dev/#org"},"dateModified":"2026-12-27","description":"Use when making a website readable by AI agents as well as people, or when checking whether an agent can find, read and act on a site without a browser.","headline":"agent-ready-site","image":"https://www.craiova.dev/img/og/skills-agent-ready-site.png","inLanguage":"en","isPartOf":{"@id":"https://www.craiova.dev/#site"},"license":"https://opensource.org/license/mit","name":"agent-ready-site","url":"https://www.craiova.dev/skills/agent-ready-site"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.craiova.dev/","name":"craiova.dev","position":1},{"@type":"ListItem","item":"https://www.craiova.dev/skills","name":"Skills","position":2},{"@type":"ListItem","item":"https://www.craiova.dev/skills/agent-ready-site","name":"agent-ready-site","position":3}]}]}</script>
 </head>
-<body class="" data-v="a86485b821">
+<body class="" data-v="6fb201bddd">
 <a class="skip" href="#main">Skip to the text</a>
 <header class="top">
-  <a class="mark" href="/"><img src="/v/a86485b821/img/logo.svg" width="186" height="30" alt="craiova.dev"></a>
+  <a class="mark" href="/"><img src="/v/6fb201bddd/img/logo.svg" width="186" height="30" alt="craiova.dev"></a>
   <nav aria-label="Main">
     <a href="/directory">Directory</a>
     <a href="/games">Games</a>
@@ -72,7 +73,8 @@
 <li><strong>The data as JSON.</strong> If a page lists things, the list has a stable URL and the page links to it.</li>
 <li><strong>A <code>Link</code> header</strong> on every response pointing at <code>/llms.txt</code>, for agents that only look at headers.</li>
 <li><strong><code>sitemap.xml</code>, canonical URLs and JSON-LD,</strong> because search is still how most agents get there.</li>
-<li><strong>An MCP endpoint,</strong> only if there is something to do that a GET doesn&#39;t cover. Reading a page is a GET.</li>
+<li><strong>An MCP endpoint,</strong> only if there is something to do that a GET doesn&#39;t cover. Reading a page is a GET. If you have one, answer both the clients that open with <code>initialize</code> and the ones from 2026-07-28 on that don&#39;t, serve its card at <code>/mcp/server-card</code>, and list it in the official registry, where most directories get theirs.</li>
+<li><strong><code>/.well-known/agent-skills/index.json</code></strong> if the site publishes skills, with a name, a description, a URL and a SHA-256 digest for each. <code>/.well-known/ai-catalog.json</code> points at the server card.</li>
 </ol>
 <h2 id="writing-for-them">Writing for them</h2>
 <ul>
@@ -90,6 +92,7 @@ curl -sI https://example.com/ | grep -i <span class="s">&#39;^link&#39;</span></
 <h2 id="leave-out">Leave out</h2>
 <ul>
 <li>Instructions aimed at agents that a person visiting wouldn&#39;t be told about.</li>
+<li>Claims that aren&#39;t checked. If <code>llms.txt</code> says every page has a Markdown twin, let the build fail on one that doesn&#39;t.</li>
 <li>Prices or facts in the twin that differ from the page. Generate both from the same source.</li>
 </ul>
 

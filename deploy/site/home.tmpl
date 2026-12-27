@@ -31,7 +31,7 @@
     <form class="seek" role="search" action="{{.U "/directory"}}"><div class="ask"><label for="q">{{.L "Search" "Caută"}}</label><input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="{{.L "good coffee, robotics, AI…" "cafea bună, robotică, AI…"}}"><button class="btn">{{.L "Find it" "Găsește"}}</button></div></form>
     {{template "pick" .}}
     <div class="kinds">
-    {{range .Dir.Kinds}}{{$k := .}}<div><h3>{{$.L .EN .RO}}</h3><ul>{{range $.Of .ID}}<li><a href="{{$.U "/directory"}}#{{.ID}}">{{$.Name .}}</a></li>{{end}}</ul></div>
+    {{range .Dir.Kinds}}{{$k := .}}<div><h3><a href="{{$.KindURL .ID}}">{{$.L .EN .RO}}</a></h3><ul>{{range $.Of .ID}}<li><a href="{{$.U "/directory"}}#{{.ID}}">{{$.Name .}}</a></li>{{end}}</ul></div>
     {{end}}</div>
     {{template "showcase" .}}
     <div class="gaps">

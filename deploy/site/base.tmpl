@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{.Title}}{{if ne .Path "/"}} | craiova.dev{{end}}</title>
-<meta name="description" content="{{.Description}}">
+<title>{{.TitleTag}}</title>
+<meta name="description" content="{{.Meta}}">
 {{if .NoIndex}}<meta name="robots" content="noindex">
-{{else}}<link rel="canonical" href="{{.Self}}">
+{{else}}<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="{{.Self}}">
 {{if not .OnlyEN}}<link rel="alternate" hreflang="en" href="https://www.craiova.dev{{.EN}}">
 <link rel="alternate" hreflang="ro" href="https://www.craiova.dev{{.ROPath}}">
-<link rel="alternate" hreflang="x-default" href="https://www.craiova.dev{{.EN}}">
+<link rel="alternate" hreflang="x-default" href="{{.XDefault}}">
 {{end}}{{end}}<meta property="og:type" content="{{if .Doc}}article{{else}}website{{end}}">
 <meta property="og:site_name" content="craiova.dev">
 <meta property="og:title" content="{{.Title}}">
-<meta property="og:description" content="{{.Description}}">
+<meta property="og:description" content="{{.Meta}}">
 <meta property="og:url" content="{{.Self}}">
 <meta property="og:locale" content="{{if .RO}}ro_RO{{else}}en_GB{{end}}">
 {{if not .OnlyEN}}<meta property="og:locale:alternate" content="{{if .RO}}en_GB{{else}}ro_RO{{end}}">
@@ -24,7 +25,7 @@
 <meta property="og:image:alt" content="{{.Alt}}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{.Title}}">
-<meta name="twitter:description" content="{{.Description}}">
+<meta name="twitter:description" content="{{.Meta}}">
 <meta name="twitter:image" content="{{.OG}}">{{with .Doc}}{{with .Updated}}
 <meta property="article:modified_time" content="{{.}}">{{end}}{{end}}
 <meta name="theme-color" content="#141a4a">
@@ -32,8 +33,8 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-{{if not .NoIndex}}{{if not .Game}}{{if ne .Path "/loom"}}{{if ne .Path "/oltean"}}{{if ne .Path "/chat"}}<link rel="alternate" type="text/markdown" href="{{.TwinURL}}">
-{{end}}{{end}}{{end}}{{end}}{{end}}
+{{if not .NoIndex}}<link rel="alternate" type="text/markdown" href="{{.TwinURL}}">
+{{end}}
 <link rel="preload" href="{{.Asset "/fonts/handjet-latin-full-normal.woff2"}}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{.Asset "/css/site.css"}}">
 <script type="module" src="{{.Asset "/js/site.js"}}"></script>
@@ -170,3 +171,14 @@
     <p>{{$.L .BlurbEN .BlurbRO}}</p>
   </a></li>
 {{end}}</ol>{{end}}
+
+{{define "entry"}}<li id="{{.E.ID}}">
+      <canvas class="glyph" data-seed="{{.E.ID}}" width="15" height="15" aria-hidden="true"></canvas>
+      <div>
+        {{if .Top}}<h2><a href="{{.E.URL}}">{{.Name .E}}</a></h2>{{else}}<h3><a href="{{.E.URL}}">{{.Name .E}}</a></h3>{{end}}
+        {{with .WhereIs .E}}<p class="where">{{.}}</p>{{end}}
+        <p>{{.L .E.EN .E.RO}}</p>
+      </div>
+      <p class="checked"><a href="{{.E.Source}}">{{.L "Source" "Sursă"}}</a><br><time datetime="{{.E.Checked}}">{{.E.Checked}}</time><br><a class="fixit" href="{{.U "/contribute"}}#fix={{.E.ID}}">{{.L "Wrong?" "Greșit?"}}</a></p>
+    </li>
+    {{end}}
