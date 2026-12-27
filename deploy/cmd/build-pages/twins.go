@@ -83,7 +83,7 @@ func twinChat(p page) string {
 - #craiova is for everyone, #dev is for code and AI, and #jocuri is where high scores are announced.
 - Anyone can make up to three channels of their own, open or by invite link. One that nobody visits for 90 days is removed.
 - Typing /register ties a nick to a key made in the browser. There's no password and no email.
-- Messages aren't saved. The last hundred lines of a channel stay in memory until the next restart. A report goes to the operators with the last 20 lines.
+- The last 1,000 messages of each channel are kept in a file on the server, and older ones are deleted. Wiping or closing a channel deletes its messages, and a ban deletes what that person wrote. A report goes to the operators with the last 20 lines.
 - No addresses, phone numbers or real ages. Insults, hate and spam get a ban.
 `,
 		`Chatul orașului, în stilul unui client de IRC din 1999. E la `+p.Self()+` și îți trebuie un browser și un nick, fără cont. Nu are API pentru agenți, că e pentru oameni.
@@ -91,7 +91,7 @@ func twinChat(p page) string {
 - #craiova e pentru toată lumea, #dev e pentru cod și AI, iar pe #jocuri se anunță recordurile.
 - Oricine poate face până la trei canale, deschise sau cu link de invitație. Unul pe care nu intră nimeni 90 de zile dispare.
 - Cu /register nick-ul se leagă de o cheie făcută în browser. Fără parolă și fără email.
-- Mesajele nu se salvează. Ultimele o sută de rânduri de pe un canal stau în memorie până la următoarea repornire. Un raport ajunge la operatori cu ultimele 20 de rânduri.
+- Ultimele 1.000 de mesaje de pe fiecare canal se păstrează într-un fișier pe server, iar cele mai vechi se șterg. Când un canal e golit sau închis se șterg și mesajele lui, iar după un ban se șterge ce-a scris omul acela. Un raport ajunge la operatori cu ultimele 20 de rânduri.
 - Fără adrese, telefoane sau vârste reale. Insultele, ura și spamul se lasă cu ban.
 `)
 }
