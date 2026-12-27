@@ -186,6 +186,15 @@
       "source": "https://europeancoffeetrip.com/cafe/harvestspecialtycoffee-craiova/", "checked": "2026-12-26"
     },
     {
+      "id": "tiramisarie", "kind": "place",
+      "name": "Tiramisarie",
+      "url": "https://www.google.com/maps/search/?api=1&query=Tiramisarie%20Craiova&query_place_id=ChIJqb_aToDXUkcRjdugEPOaep8",
+      "where": "Str. Madona Dudu 23",
+      "en": "Alin makes the best cakes and sweets in town. Tiramisu, brownies with salt on top, cinnamon rolls, and coffee to go with them. Closed on Mondays. The link is its page on Google Maps, which has the opening hours.",
+      "ro": "Alin face cele mai bune prăjituri și dulciuri din oraș. Tiramisu, brownie cu sare deasupra, rulouri cu scorțișoară și cafea lângă ele. Lunea e închis. Linkul e pagina de pe Google Maps, unde găsești programul.",
+      "source": "https://www.google.com/maps/search/?api=1&query=Tiramisarie%20Craiova&query_place_id=ChIJqb_aToDXUkcRjdugEPOaep8", "checked": "2026-12-27"
+    },
+    {
       "id": "epparc", "kind": "place",
       "name": "ElectroPutere Parc",
       "url": "https://www.bursa.ro/endava-deschide-un-nou-birou-in-craiova-si-consolideaza-electroputere-parc-drept-cel-mai-mare-hub-it-din-oltenia-07942945",

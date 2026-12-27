@@ -1,6 +1,7 @@
 # Sala de net
 
 - [Suveica](https://www.craiova.dev/ro/games/suveica): Ești suveica de la război. Faci un model, apoi îl țeși invers, rând după rând. Modelul tău e și melodia.
+- [Tiramisarie](https://www.craiova.dev/ro/games/tiramisu): Alin are coadă la tejghea. Înmoaie pișcoturile, întinde crema, dă cu cacao și vezi să nu-ți cadă ceva în cafea.
 - [Gropi](https://www.craiova.dev/ro/games/gropi): Strada fu reparată săptămâna trecută. Fugi pe ea și sari ce uitară.
 - [Bug-uri în producție](https://www.craiova.dev/ro/games/bugs): Ies din servere și le atingi până nu ajung la client. De pisică nu te lega.
 - [Cobilița](https://www.craiova.dev/ro/games/cobilita): Două coșuri la cobiliță și toată grădina pică deodată. Praji, gutui, ardei, prinde ce poți.

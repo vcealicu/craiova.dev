@@ -44,6 +44,17 @@
       "unit_ro": "puncte"
     },
     {
+      "id": "tiramisu",
+      "en": "Tiramisarie",
+      "ro": "Tiramisarie",
+      "blurb_en": "Alin has a queue at the counter. Dunk the biscuits, spread the cream, dust the cocoa, and don't let anything fall into the coffee.",
+      "blurb_ro": "Alin are coadă la tejghea. Înmoaie pișcoturile, întinde crema, dă cu cacao și vezi să nu-ți cadă ceva în cafea.",
+      "how_en": "Hold your finger, the mouse or Space to dunk, and let go while the coffee is between the marks. Hold for cream, tap for cocoa and salt. A clean tray pays more every time and gives you a life back.",
+      "how_ro": "Ține apăsat cu degetul, cu mouse-ul sau pe Space ca să înmoi și dă drumul cât e cafeaua între semne. La cremă ții apăsat, la cacao și la sare atingi. O tavă fără greșeală aduce tot mai mult și îți dă o viață înapoi.",
+      "unit_en": "points",
+      "unit_ro": "puncte"
+    },
+    {
       "id": "gropi",
       "en": "Potholes",
       "ro": "Gropi",
@@ -183,7 +194,7 @@
       "title": "agent-ready-site"
     },
     {
-      "description": "Use when your human wants to share something on craiova.dev, such as a skill, a cookbook, a project or a place, company or event from Craiova, Romania. Covers what fits, how to check it and how to send it in for review.",
+      "description": "Use when your human wants to share something on craiova.dev, such as a place, company, event or project from Craiova, Romania, an idea or a correction, a skill or a cookbook. Covers what fits, how to check it and how to send it in for review.",
       "slug": "contribute-to-craiova",
       "title": "contribute-to-craiova"
     },

@@ -18,8 +18,8 @@ import (
 	"unicode/utf8"
 )
 
-// Work sent in by people and their agents. Everything waits in data/submissions until somebody
-// with a shell on the server looks at it with `craiovad review`. Nothing here publishes anything.
+// Work sent in by people and their agents. Everything waits in data/submissions until an operator
+// has read it, at /review or with `craiovad review`. Nothing here publishes anything.
 
 const (
 	maxSubmission = 96 << 10
@@ -29,15 +29,16 @@ const (
 type submission struct {
 	ID   string `json:"id"`
 	At   string `json:"at"`
-	Type string `json:"type"`         // skill, cookbook or entry
+	Type string `json:"type"`         // skill, cookbook, entry or note
 	By   string `json:"by,omitempty"` // a name or a GitHub handle, shown in the commit
 
-	// a skill or a cookbook
+	// a skill or a cookbook. A note, which is an idea or a correction, has a body and sometimes the id of an entry
 	Slug        string `json:"slug,omitempty"`
 	Title       string `json:"title,omitempty"`
 	Description string `json:"description,omitempty"`
 	Needs       string `json:"needs,omitempty"`
 	Body        string `json:"body,omitempty"`
+	About       string `json:"about,omitempty"`
 
 	// a directory entry
 	Name   string `json:"name,omitempty"`
@@ -50,6 +51,7 @@ type submission struct {
 
 	Status string `json:"status"` // pending, accepted or declined
 	Note   string `json:"note,omitempty"`
+	Kept   bool   `json:"kept,omitempty"` // written into the repository
 }
 
 var (
@@ -73,7 +75,7 @@ func (s *submission) check(kinds []string) []string {
 		u, err := url.Parse(v)
 		need(err == nil && (u.Scheme == "https" || u.Scheme == "http") && strings.Contains(u.Host, ".") && len(v) <= 500, name+" is a full address that starts with https://")
 	}
-	for _, v := range []string{s.By, s.Slug, s.Title, s.Description, s.Needs, s.Body, s.Name, s.Kind, s.URL, s.Where, s.EN, s.RO, s.Source} {
+	for _, v := range []string{s.By, s.Slug, s.Title, s.Description, s.Needs, s.Body, s.About, s.Name, s.Kind, s.URL, s.Where, s.EN, s.RO, s.Source} {
 		// this ends up in a terminal and in a repository
 		if strings.ContainsFunc(v, func(r rune) bool {
 			return unicode.IsControl(r) && r != '\n' && r != '\t' || unicode.Is(unicode.Bidi_Control, r)
@@ -101,11 +103,18 @@ func (s *submission) check(kinds []string) []string {
 		short("ro", s.RO, 400)
 		need(len(s.Name) >= 2, "name is needed")
 		need(slices.Contains(kinds, s.Kind), "kind is one of "+strings.Join(kinds, ", "))
-		need(len(s.EN) >= 20 || len(s.RO) >= 20, "say what it is in en or in ro, 20 characters at least. Both is better")
+		need(len(s.EN) >= 10 || len(s.RO) >= 10, "say what it is in en or in ro, 10 characters at least. Both is better")
+		if s.URL == "" {
+			return append(bad, "a link or a street address is needed, so people can find it")
+		}
 		link("url", s.URL)
 		link("source", s.Source)
+	case "note":
+		short("about", s.About, 60)
+		n := utf8.RuneCountInString(strings.TrimSpace(s.Body))
+		need(n >= 10 && n <= 2000, "body is between 10 and 2,000 characters")
 	default:
-		return []string{`type is "skill", "cookbook" or "entry"`}
+		return []string{`type is "skill", "cookbook", "entry" or "note"`}
 	}
 	return bad
 }
@@ -163,6 +172,7 @@ var errQueue = errors.New("the queue is full, open a pull request instead")
 
 // submit checks a submission and, unless it's a dry run, puts it in the queue.
 func (s *server) submit(in submission, dry bool) (string, []string, error) {
+	in.tidy()
 	if bad := in.check(s.content.kinds); len(bad) > 0 {
 		return "", bad, nil
 	}
@@ -184,15 +194,19 @@ func (s *server) submit(in submission, dry bool) (string, []string, error) {
 			continue
 		}
 		pending++
-		if o.Type == in.Type && o.Slug == in.Slug && o.URL == in.URL && o.Body == in.Body {
+		if o.Type == in.Type && o.Slug == in.Slug && o.Name == in.Name && o.URL == in.URL && o.Body == in.Body {
 			return o.ID, nil, nil // sent twice, and agents do
 		}
 	}
 	if pending >= maxPending {
 		return "", nil, errQueue
 	}
-	in.ID, in.At, in.Status, in.Note = newToken(), time.Now().UTC().Format(time.RFC3339), "pending", ""
-	return in.ID, nil, in.save(s.data)
+	in.ID, in.At, in.Status, in.Note, in.Kept = newToken(), time.Now().UTC().Format(time.RFC3339), "pending", "", false
+	if err := in.save(s.data); err != nil {
+		return "", nil, err
+	}
+	go s.chat.tellOperators("Something new to review: " + in.Type + " " + in.Slug + in.Name + " https://www.craiova.dev/review")
+	return in.ID, nil, nil
 }
 
 func (s *server) submitRoutes(mux *http.ServeMux) {
@@ -208,7 +222,7 @@ func (s *server) submitRoutes(mux *http.ServeMux) {
 			return
 		}
 		if !in.DryRun && !s.sends.allow(s.client(r), time.Now()) {
-			fail(w, http.StatusTooManyRequests, "six a day from one address. A pull request has no limit")
+			fail(w, http.StatusTooManyRequests, "twenty a day from one address. A pull request has no limit")
 			return
 		}
 		id, bad, err := s.submit(in.submission, in.DryRun)
@@ -258,6 +272,8 @@ func review(args []string) error {
 	repo := fl.String("repo", ".", "the repository that accepted work is written into")
 	fl.Usage = func() {
 		fmt.Fprint(fl.Output(), `craiovad review [-data DIR] [-repo DIR]          what's waiting
+craiovad review link                            the address for reviewing in a browser. It has the key in it
+craiovad review pull                            write everything accepted in the browser into the repository
 craiovad review show ID                         read one
 craiovad review accept ID                       write it into the repository, for you to check, commit and deploy
 craiovad review decline ID "why"                say no, and the sender can read why
@@ -284,6 +300,37 @@ An ID can be shortened to its first characters.
 			}
 		}
 		fmt.Printf("%d waiting\n", n)
+		return nil
+	}
+	switch fl.Arg(0) {
+	case "link":
+		key, err := os.ReadFile(filepath.Join(*data, "op.key"))
+		if err != nil {
+			return err
+		}
+		fmt.Printf("https://www.craiova.dev/review#%s\n", strings.TrimSpace(string(key)))
+		return nil
+	case "pull":
+		n := 0
+		for _, s := range all {
+			if s.Status != "accepted" || s.Kept || s.Type == "note" {
+				continue
+			}
+			where, err := s.write(*repo)
+			if err != nil {
+				return fmt.Errorf("%s %s%s: %w", s.ID[:8], s.Slug, s.Name, err)
+			}
+			if err := s.save(*data); err != nil {
+				return err
+			}
+			n++
+			fmt.Printf("%s %s%s is in %s\n", s.ID[:8], s.Slug, s.Name, where)
+		}
+		if n > 0 {
+			fmt.Println(afterwards)
+		} else {
+			fmt.Println("nothing new")
+		}
 		return nil
 	}
 	if fl.NArg() < 2 {
@@ -318,35 +365,46 @@ An ID can be shortened to its first characters.
 		if s.Status != "pending" {
 			return fmt.Errorf("it's already %s", s.Status)
 		}
-		where := filepath.Join("directory", "directory.json")
-		if path, text := s.file(); path != "" {
-			where = path
-			if err := os.MkdirAll(filepath.Dir(filepath.Join(*repo, path)), 0o755); err != nil {
-				return err
-			}
-			f, err := os.OpenFile(filepath.Join(*repo, path), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
-			if err != nil {
-				return err // it never writes over something that's there
-			}
-			if _, err := f.WriteString(text); err != nil {
-				f.Close()
-				return err
-			}
-			if err := f.Close(); err != nil {
-				return err
-			}
-		} else if err := s.addEntry(filepath.Join(*repo, where)); err != nil {
+		s.Status = "accepted"
+		if s.Type == "note" {
+			return s.save(*data)
+		}
+		where, err := s.write(*repo)
+		if err != nil {
 			return err
 		}
-		s.Status = "accepted"
 		if err := s.save(*data); err != nil {
 			return err
 		}
-		fmt.Printf("written to %s\nread the diff, build the pages (cd deploy && go run ./cmd/build-pages), commit, then deploy/deploy.sh\n", where)
+		fmt.Printf("written to %s\n%s\n", where, afterwards)
 		return nil
 	}
 	fl.Usage()
 	return fmt.Errorf("don't know how to %q", fl.Arg(0))
+}
+
+const afterwards = "read the diff, build the pages (cd deploy && go run ./cmd/build-pages), commit, then deploy/deploy.sh"
+
+// write puts an accepted submission into the repository and says where. It never writes over something that's there.
+func (s *submission) write(repo string) (string, error) {
+	path, text := s.file()
+	if path == "" {
+		where := filepath.Join("directory", "directory.json")
+		err := s.addEntry(filepath.Join(repo, where))
+		s.Kept = err == nil
+		return where, err
+	}
+	if err := os.MkdirAll(filepath.Dir(filepath.Join(repo, path)), 0o755); err != nil {
+		return "", err
+	}
+	f, err := os.OpenFile(filepath.Join(repo, path), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
+	if err != nil {
+		return "", err
+	}
+	_, err = f.WriteString(text)
+	err = errors.Join(err, f.Close())
+	s.Kept = err == nil
+	return path, err
 }
 
 // addEntry puts a directory entry after the last one, leaving the rest of the file as it's written.

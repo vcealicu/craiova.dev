@@ -129,6 +129,18 @@
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-suveica.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.craiova.dev/games/tiramisu</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/tiramisu"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/tiramisu"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-tiramisu.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/tiramisu</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/tiramisu"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/tiramisu"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-tiramisu.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.craiova.dev/games/gropi</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/gropi"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/gropi"/>

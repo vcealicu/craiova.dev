@@ -146,12 +146,14 @@ addEventListener('keyup', (e) => m.keys.delete(NAMES[e.key]));
 addEventListener('blur', () => m.keys.clear());
 stage.addEventListener('pointerdown', (e) => {
   if (!running || e.target.closest('input')) return;
+  if (play.hold) { e.preventDefault(); m.keys.add('fire'); play.press('fire'); return; } // some things only happen while you hold
   if (play.tap) { const r = canvas.getBoundingClientRect(); play.tap((e.clientX - r.left) / m.s, (e.clientY - r.top) / m.s); return; }
   const r = canvas.getBoundingClientRect(); from = { x: e.clientX, y: e.clientY, used: false }; m.mx = (e.clientX - r.left) / m.s; if (play.lean) { m.keys.clear(); m.keys.add(e.clientX - r.left < r.width / 2 ? 'left' : 'right'); }
 });
 addEventListener('pointermove', (e) => { if (running && play.drag && (from || e.pointerType === 'mouse')) m.mx = (e.clientX - canvas.getBoundingClientRect().left) / m.s; if (running && from && play.lean) { const r = canvas.getBoundingClientRect(); m.keys.clear(); m.keys.add(e.clientX - r.left < r.width / 2 ? 'left' : 'right'); } if (!from || play.drag || from.used || !running) return; const dx = e.clientX - from.x, dy = e.clientY - from.y; if (Math.max(Math.abs(dx), Math.abs(dy)) > 22 && !play.lean) { play.press?.(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up'); from = { x: e.clientX, y: e.clientY, used: false, moved: true }; } });
-addEventListener('pointerup', () => { if (from && running && !from.moved && !play.lean) play.press?.('fire'); from = null; if (play?.lean) m.keys.clear(); });
-addEventListener('pointercancel', () => { from = null; if (play?.lean) m.keys.clear(); });
+addEventListener('pointerup', () => { if (play?.hold) m.keys.delete('fire'); if (from && running && !from.moved && !play.lean) play.press?.('fire'); from = null; if (play?.lean) m.keys.clear(); });
+addEventListener('pointercancel', () => { from = null; if (play?.lean || play?.hold) m.keys.clear(); });
+stage.addEventListener('contextmenu', (e) => { if (running && play.hold) e.preventDefault(); }); // a long press on a phone
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else refresh(); last = performance.now(); });
 // the keyboard came up over the box you type in, so shrink the stage to what's left and bring it into view
 visualViewport?.addEventListener('resize', () => { if (running && play.typing) { stretch(); stage.scrollIntoView({ block: 'start', behavior: 'instant' }); } });
