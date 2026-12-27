@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "c1dc7356f427",
+  "hash": "ed960a163afc",
   "date": "2026-12-27"
  },
  "/chat": {
@@ -64,7 +64,11 @@
   "date": "2026-12-27"
  },
  "/games": {
-  "hash": "ed70ddd07fbe",
+  "hash": "a138fcda22be",
+  "date": "2026-12-27"
+ },
+ "/games/ana": {
+  "hash": "d4be404447cd",
   "date": "2026-12-27"
  },
  "/games/blocul": {
@@ -148,7 +152,7 @@
   "date": "2026-12-27"
  },
  "/ro/": {
-  "hash": "d003b19976a8",
+  "hash": "e317928df533",
   "date": "2026-12-27"
  },
  "/ro/chat": {
@@ -188,7 +192,11 @@
   "date": "2026-12-27"
  },
  "/ro/games": {
-  "hash": "f5995277f124",
+  "hash": "6341dafa01d4",
+  "date": "2026-12-27"
+ },
+ "/ro/games/ana": {
+  "hash": "abf97ec470ef",
   "date": "2026-12-27"
  },
  "/ro/games/blocul": {

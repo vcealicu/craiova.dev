@@ -88,6 +88,17 @@
       "unit_ro": "puncte"
     },
     {
+      "id": "ana",
+      "en": "Two Minutes, Doctor",
+      "ro": "Două minute, doctore",
+      "blurb_en": "Ana is a pharma rep and she only needs two minutes with the doctor. The queue has been waiting since six, and they look up.",
+      "blurb_ro": "Ana e reprezentant medical și n-are nevoie decât de două minute cu doctorul. Coada stă de la șase și mai ridică ochii.",
+      "how_en": "Hold your finger, the mouse or Space to talk, and let go before anybody stares. The longer you talk without stopping, the more it's worth. Behind the laundry trolley nobody sees you.",
+      "how_ro": "Ține apăsat cu degetul, cu mouse-ul sau pe Space ca să vorbești și dă drumul până nu se uită cineva. Cu cât vorbești mai mult fără oprire, cu atât iei mai multe puncte. După căruciorul cu rufe nu te vede nimeni.",
+      "unit_en": "points",
+      "unit_ro": "puncte"
+    },
+    {
       "id": "pilot",
       "en": "Ionuț Is Landing",
       "ro": "Aterizează Ionuț",

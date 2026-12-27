@@ -30,6 +30,7 @@ const SKIES = {
 export const PLACES = [
   { id: 'depot', x: 150, at: 92, top: 74, href: '/cookbooks', en: 'Cookbooks', ro: 'Rețete', en2: 'at the Electroputere works', ro2: 'la uzina Electroputere' },
   { id: 'garda', x: 282, at: 282, top: 34, href: '/games/garda', en: 'Night Shift', ro: 'Garda de noapte', en2: 'a game, with Liliana and Costin', ro2: 'un joc, cu Liliana și Costin' },
+  { id: 'ana', x: 330, at: 322, top: 26, href: '/games/ana', en: 'Two Minutes, Doctor', ro: 'Două minute, doctore', en2: 'a game, with Ana', ro2: 'un joc, cu Ana' },
   { id: 'ace', x: 392, at: 392, top: 100, href: '/skills', en: 'Skills', ro: 'Skill-uri', en2: 'at ACE, the computing faculty', ro2: 'la ACE' },
   { id: 'stop', x: 512, at: 512, top: 40, href: '/games/tramvaiul', en: 'Clear the Line', ro: 'Eliberați linia', en2: 'a game about the tram', ro2: 'un joc cu tramvaiul' },
   { id: 'loom', x: 640, at: 640, top: 82, href: '/loom', en: 'The loom', ro: 'Războiul de țesut', en2: 'in Casa Băniei', ro2: 'la Casa Băniei' },
@@ -48,7 +49,8 @@ export const FOLK = [
   { who: 'worker', x: 232, en: 'We deployed on a Friday. It worked.', ro: 'Făcurăm deploy vineri. Merse.' },
   { who: 'liliana', x: 268, en: 'Drink some water and go to sleep.', ro: 'Bea niște apă și du-te la somn.' },
   { who: 'costin', x: 298, en: "It isn't the draught. It's never the draught.", ro: 'Nu e de la curent. Niciodată nu e de la curent.' },
-  { who: 'student', x: 338, en: 'It compiled first time. Now I trust it less.', ro: 'Compilă din prima. Acum am și mai puțină încredere.' },
+  { who: 'ana', x: 322, en: 'Two minutes. Three at most.', ro: 'Două minute. Hai, trei.' },
+  { who: 'student', x: 350, en: 'It compiled first time. Now I trust it less.', ro: 'Compilă din prima. Acum am și mai puțină încredere.' },
   { who: 'cat', x: 722, en: 'Miau.', ro: 'Miau.' },
   { who: 'alin', x: 792, tell: true, en: 'Alin makes the best cakes in Craiova.', ro: 'Alin face cele mai bune prăjituri din Craiova.' },
   { who: 'robert', x: 893, tell: true, en: 'Robert makes the best coffee in Craiova.', ro: 'Robert face cea mai bună cafea din Craiova.' },
@@ -59,7 +61,7 @@ export const FOLK = [
   { who: 'ionut', x: 1770, en: 'They clapped yesterday. All of them.', ro: 'Ieri aplaudară. Toți.' },
   { who: 'swan', x: 1590, en: '', ro: '' },
 ];
-export const LEEKS = [34, 322, 560, 776, 1132, 1352, 1640];
+export const LEEKS = [34, 368, 560, 776, 1132, 1352, 1640];
 
 function layer(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
 
