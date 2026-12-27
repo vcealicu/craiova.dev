@@ -50,20 +50,98 @@ func twinCookbooks(p page) string {
 	return section(p, 1, p.L("Cookbooks", "Rețete"), "cookbooks", p.Cookbooks)
 }
 
+func entries(p page, list []entry) string {
+	var b strings.Builder
+	for _, e := range list {
+		fmt.Fprintf(&b, "- [%s](%s)", p.Name(e), e.URL)
+		if w := p.WhereIs(e); w != "" {
+			b.WriteString(", " + w)
+		}
+		b.WriteString(". " + p.L(e.EN, e.RO))
+		fmt.Fprintf(&b, " [%s, %s](%s)\n", p.L("source", "sursa"), e.Checked, e.Source)
+	}
+	return b.String()
+}
+
+func twinKind(p page) string {
+	return "# " + p.Title + "\n\n" + p.Lead + "\n\n" + entries(p, p.Listed) + "\n" +
+		p.L("The rest of the directory is at ", "Restul directorului e la ") + siteURL + p.U("/directory") + ".md, " +
+		p.L("and to add something see ", "iar ca să adaugi ceva vezi ") + siteURL + p.U("/contribute") + ".md\n"
+}
+
+func twinGame(p page) string {
+	g := p.Game
+	return "# " + p.Title + "\n\n" + p.L(g.BlurbEN, g.BlurbRO) + "\n\n## " + p.L("How to play", "Cum se joacă") + "\n\n" + p.L(g.HowEN, g.HowRO) + "\n\n" +
+		p.L("It runs in a browser at ", "Merge în browser, la ") + p.Self() + p.L(", on a phone or a computer, free and without an account. The score is counted in ", ", pe telefon sau pe calculator, gratis și fără cont. Scorul se numără în ") + p.L(g.UnitEN, g.UnitRO) +
+		p.L(". The ten best are at ", ". Primele zece scoruri sunt la ") + siteURL + "/api/scores?game=" + g.ID + "\n"
+}
+
+func twinChat(p page) string {
+	return "# " + p.Title + "\n\n" + p.L(
+		`The town's chat room, in the style of an IRC client from 1999. It's at `+p.Self()+` and needs a browser and a nick, with no account. There's no API for agents, because it's for people.
+
+- #craiova is for everyone, #dev is for code and AI, and #jocuri is where high scores are announced.
+- Anyone can make up to three channels of their own, open or by invite link. One that nobody visits for 90 days is removed.
+- Typing /register ties a nick to a key made in the browser. There's no password and no email.
+- Messages aren't saved. The last hundred lines of a channel stay in memory until the next restart. A report goes to the operators with the last 20 lines.
+- No addresses, phone numbers or real ages. Insults, hate and spam get a ban.
+`,
+		`Chatul orașului, în stilul unui client de IRC din 1999. E la `+p.Self()+` și îți trebuie un browser și un nick, fără cont. Nu are API pentru agenți, că e pentru oameni.
+
+- #craiova e pentru toată lumea, #dev e pentru cod și AI, iar pe #jocuri se anunță recordurile.
+- Oricine poate face până la trei canale, deschise sau cu link de invitație. Unul pe care nu intră nimeni 90 de zile dispare.
+- Cu /register nick-ul se leagă de o cheie făcută în browser. Fără parolă și fără email.
+- Mesajele nu se salvează. Ultimele o sută de rânduri de pe un canal stau în memorie până la următoarea repornire. Un raport ajunge la operatori cu ultimele 20 de rânduri.
+- Fără adrese, telefoane sau vârste reale. Insultele, ura și spamul se lasă cu ban.
+`)
+}
+
+func twinLoom(p page) string {
+	return "# " + p.Title + "\n\n" + p.L(
+		`Type a name or any words at `+p.Self()+` and get an Oltenian carpet as a PNG. The same words always give the same carpet. It's worked out in the browser, so nothing typed there is sent anywhere. The generator is `+repoURL+`/blob/main/public/js/kilim.js
+
+In Oltenia the real ones were woven on an upright loom, in wool dyed with plants until about 1900, with birds, flowers and people in the field. UNESCO lists the craft for Romania and Moldova. The Museum of Oltenia has over 200 of them, and its ethnography section is in Casa Băniei. [Source](https://www.digi24.ro/regional/digi24-craiova/peste-100-de-covoare-oltenesti-propuse-pentru-patrimoniul-cultural-mondial-299943)
+`,
+		`Scrii un nume sau orice cuvinte la `+p.Self()+` și primești o scoarță oltenească, ca PNG. Aceleași cuvinte dau mereu aceeași scoarță. Se calculează în browser, deci nu se trimite nimic nicăieri. Generatorul e `+repoURL+`/blob/main/public/js/kilim.js
+
+În Oltenia cele adevărate se țeseau la război vertical, din lână vopsită cu plante până prin 1900, cu păsări, flori și oameni în câmp. Meșteșugul e pe lista UNESCO, pentru România și Moldova. Muzeul Olteniei are peste 200 de scoarțe, iar secția de etnografie e la Casa Băniei. [Sursa](https://www.digi24.ro/regional/digi24-craiova/peste-100-de-covoare-oltenesti-propuse-pentru-patrimoniul-cultural-mondial-299943)
+`)
+}
+
+func twinOltean(p page) string {
+	return "# " + p.Title + "\n\n" + p.L(
+		"In Oltenia the perfectul simplu is the past tense for something done today, so it fits a commit message. \"am reparat bug-ul\" becomes \"reparai bug-ul\".",
+		"În Oltenia perfectul simplu e timpul pentru ce-ai făcut azi, deci se potrivește la un commit. „am reparat bug-ul” devine „reparai bug-ul”.") + `
+
+## ` + p.L("Convert one", "Convertește unul") + `
+
+` + "```sh\ncurl '" + siteURL + "/api/oltean?t=am+reparat+bug-ul'\n```\n\n" +
+		p.L("The answer is JSON with in and out, and t takes 1,000 bytes. Over MCP it's the to_oltean tool at ", "Răspunsul e JSON, cu in și out, iar t ia 1.000 de bytes. Prin MCP e unealta to_oltean de la ") + siteURL + `/mcp
+
+## ` + p.L("The Git hook", "Hook-ul de Git") + `
+
+` + "```sh\ncurl -fsSL -o .git/hooks/prepare-commit-msg " + siteURL + "/hooks/prepare-commit-msg && chmod +x .git/hooks/prepare-commit-msg\n```\n\n" +
+		p.L("It's under 90 lines of Perl and runs on your machine without calling this site.", "Sunt sub 90 de linii de Perl și rulează la tine, fără să cheme site-ul ăsta.") + `
+
+## ` + p.L("The endings", "Terminațiile") + `
+
+| | a repara | a citi | a face | a șterge |
+| --- | --- | --- | --- | --- |
+| eu | reparai | citii | făcui | ștersei |
+| tu | reparași | citiși | făcuși | șterseși |
+| el, ea | repară | citi | făcu | șterse |
+| noi | repararăm | citirăm | făcurăm | șterserăm |
+| voi | repararăți | citirăți | făcurăți | șterserăți |
+| ei, ele | reparară | citiră | făcură | șterseră |
+
+` + p.L("It goes by endings and a short list of exceptions, so it gets a word wrong now and then.", "Merge după terminații și o listă scurtă de excepții, deci din când în când greșește un cuvânt.") + "\n"
+}
+
 func twinDirectory(p page) string {
 	var b strings.Builder
 	b.WriteString("# " + p.Title + "\n\n" + p.L("Updated ", "Actualizat ") + p.Dir.Updated + ". JSON: " + siteURL + "/directory.json\n\n")
 	for _, k := range p.Dir.Kinds {
-		b.WriteString("## " + p.L(k.EN, k.RO) + "\n\n")
-		for _, e := range p.Of(k.ID) {
-			fmt.Fprintf(&b, "- [%s](%s)", p.Name(e), e.URL)
-			if w := p.WhereIs(e); w != "" {
-				b.WriteString(", " + w)
-			}
-			b.WriteString(". " + p.L(e.EN, e.RO))
-			fmt.Fprintf(&b, " [%s, %s](%s)\n", p.L("source", "sursa"), e.Checked, e.Source)
-		}
-		b.WriteString("\n")
+		b.WriteString("## " + p.L(k.EN, k.RO) + "\n\n" + entries(p, p.Of(k.ID)) + "\n")
 	}
 	b.WriteString("## " + p.L("Missing", "Lipsesc") + "\n\n")
 	for _, g := range p.Dir.Gaps {
@@ -124,29 +202,44 @@ func gameList(p page) string {
 	return b.String()
 }
 
-func twinGames(p page) string { return "# Sala de net\n\n" + gameList(p) }
+func twinGames(p page) string {
+	return "# Sala de net\n\n" + p.L("An internet café from Craiova in 1999. The games run in a browser, free and without an account, and the leaderboards are at ", "O sală de net din Craiova anului 1999. Jocurile merg în browser, gratis și fără cont, iar clasamentele sunt la ") + siteURL + "/api/scores\n\n" + gameList(p)
+}
 
 func llms(s *site) string {
 	p := page{site: s, Lang: "en"}
+	kinds := ""
+	for _, k := range kindPages {
+		if n := len(p.Of(k.Kind)); n >= enoughForAPage {
+			en, _ := split(k.Title)
+			lead, _ := split(k.Lead)
+			kinds += "- [" + en + "](" + siteURL + "/directory/" + k.Slug + ".md): " + lead + "\n"
+		}
+	}
 	return `# craiova.dev
 
-> The developer and AI directory for Craiova, Romania: who builds software here, where to learn and where to meet. Also games, a chat, and skills and cookbooks anyone can add to. Free, MIT, no sign-in.
+> Craiova, a city in Romania, and the people who build things there: IT companies, courses, robotics teams, events, coworking, coffee and cakes. Also games, a chat, and agent skills and cookbooks anyone can add to. Free, MIT, no sign-in.
 
-Every page has a Markdown twin at the same address with .md on the end, and answers with it when asked for text/markdown.
+Every page linked here has a Markdown copy at the same address with .md on the end, and answers with it when asked for text/markdown. The front page's is ` + siteURL + `/index.md. Romanian versions start with /ro/. Skills and cookbooks are in English only.
 
 ## Craiova
 
-- [Directory](` + siteURL + `/directory.md): companies, courses, robotics teams, events, desks and compute in Craiova, with a source and a checked date each
-- [Directory as JSON](` + siteURL + `/directory.json): the same, for programs
-- [MCP server](` + siteURL + `/mcp): Streamable HTTP, no sign-in. Search the directory, read a skill or cookbook, submit work, turn a commit message into Oltenian
-- [Contribute](` + siteURL + `/contribute.md): send in a skill, a cookbook or a directory entry, over the API or MCP. A person reviews it
-- [Commit converter](` + siteURL + `/api/oltean?t=am%20reparat%20bug-ul): GET with the text in t, JSON back
+- [Directory](` + siteURL + `/directory.md): all ` + fmt.Sprint(len(s.Dir.Entries)) + ` entries, with a source and the date each was checked
+- [Directory as JSON](` + siteURL + `/directory.json): the same, for programs, in English and Romanian
+` + kinds + `
+## For agents
+
+- [MCP server](` + siteURL + `/mcp): Streamable HTTP, no sign-in. Search the directory, read any page, send something in, turn a commit message into Oltenian
+- [MCP server card](` + siteURL + `/mcp/server-card): its name, version and protocol versions, as JSON
+- [Agent skills index](` + siteURL + `/.well-known/agent-skills/index.json): every skill with its SKILL.md and a digest
+- [Contribute](` + siteURL + `/contribute.md): send in a place, a project, a correction, a skill or a cookbook, over the API or MCP. A person reviews it
+- [Commit converter](` + siteURL + `/oltean.md): GET with the text in t, JSON back
 
 ` + section(p, 2, "Skills", "skills", s.Skills) + section(p, 2, "Cookbooks", "cookbooks", s.Cookbooks) + `## For people
 
-- [Games](` + siteURL + `/games): eighteen of them
-- [Chat](` + siteURL + `/chat): the town's chat room, with channels anyone can make
-- [The loom](` + siteURL + `/loom): a carpet from any words
+- [Games](` + siteURL + `/games.md): ` + fmt.Sprint(len(s.Games)) + ` of them, in the browser
+- [Chat](` + siteURL + `/chat.md): the town's chat room, with channels anyone can make
+- [The loom](` + siteURL + `/loom.md): an Oltenian carpet from any words
 - [Repository](` + repoURL + `): add an entry with a pull request
 `
 }
@@ -163,18 +256,14 @@ func index(s *site) string {
 	return string(b) + "\n"
 }
 
-func sitemap(s *site, pages []page) string {
+func sitemap(pages []page) string {
 	var b strings.Builder
 	b.WriteString("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\" xmlns:image=\"http://www.google.com/schemas/sitemap-image/1.1\">\n")
 	for _, p := range pages {
 		b.WriteString("  <url>\n    <loc>" + p.Self() + "</loc>\n")
-		if p.Doc != nil && p.Doc.Updated != "" {
-			b.WriteString("    <lastmod>" + p.Doc.Updated + "</lastmod>\n")
-		} else if p.Path == "/directory" {
-			b.WriteString("    <lastmod>" + s.Dir.Updated + "</lastmod>\n")
-		}
+		b.WriteString("    <lastmod>" + p.Changed + "</lastmod>\n")
 		if !p.OnlyEN {
-			b.WriteString("    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"" + siteURL + p.EN() + "\"/>\n    <xhtml:link rel=\"alternate\" hreflang=\"ro\" href=\"" + siteURL + p.ROPath() + "\"/>\n")
+			b.WriteString("    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"" + siteURL + p.EN() + "\"/>\n    <xhtml:link rel=\"alternate\" hreflang=\"ro\" href=\"" + siteURL + p.ROPath() + "\"/>\n    <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"" + p.XDefault() + "\"/>\n")
 		}
 		b.WriteString("    <image:image><image:loc>" + p.OG() + "</image:loc></image:image>\n  </url>\n")
 	}

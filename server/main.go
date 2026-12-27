@@ -60,6 +60,12 @@ func main() {
 		}
 		return
 	}
+	if len(os.Args) > 1 && os.Args[1] == "registry" {
+		if err := registry(os.Args[2:]); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
 	flag.Parse()
 	if err := run(*addr, *data, *public, *static, *proxied); err != nil {
 		log.Fatal(err)
@@ -157,6 +163,7 @@ func (s *server) routes(static string) http.Handler {
 		reply(w, http.StatusOK, map[string]string{"in": t, "out": toOltean(t)})
 	})
 	mux.HandleFunc("/mcp", s.mcp)
+	s.registryRoutes(mux)
 	s.chatRoutes(mux)
 	s.nickRoutes(mux)
 	s.roomRoutes(mux)

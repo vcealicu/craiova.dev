@@ -14,7 +14,8 @@ An agent arrives with a URL, a token budget and usually no browser. Get it to th
 3. **The data as JSON.** If a page lists things, the list has a stable URL and the page links to it.
 4. **A `Link` header** on every response pointing at `/llms.txt`, for agents that only look at headers.
 5. **`sitemap.xml`, canonical URLs and JSON-LD,** because search is still how most agents get there.
-6. **An MCP endpoint,** only if there is something to do that a GET doesn't cover. Reading a page is a GET.
+6. **An MCP endpoint,** only if there is something to do that a GET doesn't cover. Reading a page is a GET. If you have one, answer both the clients that open with `initialize` and the ones from 2026-07-28 on that don't, serve its card at `/mcp/server-card`, and list it in the official registry, where most directories get theirs.
+7. **`/.well-known/agent-skills/index.json`** if the site publishes skills, with a name, a description, a URL and a SHA-256 digest for each. `/.well-known/ai-catalog.json` points at the server card.
 
 ## Writing for them
 
@@ -37,4 +38,5 @@ Then give a fresh agent the bare domain and one real question, and read its tran
 ## Leave out
 
 - Instructions aimed at agents that a person visiting wouldn't be told about.
+- Claims that aren't checked. If `llms.txt` says every page has a Markdown twin, let the build fail on one that doesn't.
 - Prices or facts in the twin that differ from the page. Generate both from the same source.

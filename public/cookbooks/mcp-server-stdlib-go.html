@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>An MCP server in standard library Go | craiova.dev</title>
-<meta name="description" content="Streamable HTTP, stateless, no SDK. Under 150 lines, one tool included.">
+<meta name="description" content="Streamable HTTP, stateless, no SDK. Speaks the July 2026 protocol and the older ones, in under 200 lines with one tool.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://www.craiova.dev/cookbooks/mcp-server-stdlib-go">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="craiova.dev">
 <meta property="og:title" content="An MCP server in standard library Go">
-<meta property="og:description" content="Streamable HTTP, stateless, no SDK. Under 150 lines, one tool included.">
+<meta property="og:description" content="Streamable HTTP, stateless, no SDK. Speaks the July 2026 protocol and the older ones, in under 200 lines with one tool.">
 <meta property="og:url" content="https://www.craiova.dev/cookbooks/mcp-server-stdlib-go">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://www.craiova.dev/img/og/cookbooks-mcp-server-stdlib-go.png">
@@ -19,9 +20,9 @@
 <meta property="og:image:alt" content="The page&#39;s title beside a piece of Oltenian weaving">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="An MCP server in standard library Go">
-<meta name="twitter:description" content="Streamable HTTP, stateless, no SDK. Under 150 lines, one tool included.">
+<meta name="twitter:description" content="Streamable HTTP, stateless, no SDK. Speaks the July 2026 protocol and the older ones, in under 200 lines with one tool.">
 <meta name="twitter:image" content="https://www.craiova.dev/img/og/cookbooks-mcp-server-stdlib-go.png">
-<meta property="article:modified_time" content="2026-12-26">
+<meta property="article:modified_time" content="2026-12-27">
 <meta name="theme-color" content="#141a4a">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -29,15 +30,15 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="text/markdown" href="/cookbooks/mcp-server-stdlib-go.md">
 
-<link rel="preload" href="/v/a86485b821/fonts/handjet-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/v/a86485b821/css/site.css">
-<script type="module" src="/v/a86485b821/js/site.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.craiova.dev/#site","@type":"WebSite","about":{"@type":"City","name":"Craiova","sameAs":"https://en.wikipedia.org/wiki/Craiova"},"description":"The developer and AI directory for Craiova, Romania.","image":"https://www.craiova.dev/img/icon-512.png","inLanguage":["en","ro"],"name":"craiova.dev","publisher":{"@id":"https://www.craiova.dev/#org"},"url":"https://www.craiova.dev/"},{"@id":"https://www.craiova.dev/#org","@type":"Organization","logo":"https://www.craiova.dev/img/icon-512.png","name":"craiova.dev","sameAs":["https://github.com/vcealicu/craiova.dev"],"url":"https://www.craiova.dev/"},{"@type":"TechArticle","author":{"@id":"https://www.craiova.dev/#org"},"dateModified":"2026-12-26","description":"Streamable HTTP, stateless, no SDK. Under 150 lines, one tool included.","headline":"An MCP server in standard library Go","image":"https://www.craiova.dev/img/og/cookbooks-mcp-server-stdlib-go.png","inLanguage":"en","isPartOf":{"@id":"https://www.craiova.dev/#site"},"license":"https://opensource.org/license/mit","name":"An MCP server in standard library Go","url":"https://www.craiova.dev/cookbooks/mcp-server-stdlib-go"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.craiova.dev/","name":"craiova.dev","position":1},{"@type":"ListItem","item":"https://www.craiova.dev/cookbooks","name":"Cookbooks","position":2},{"@type":"ListItem","item":"https://www.craiova.dev/cookbooks/mcp-server-stdlib-go","name":"An MCP server in standard library Go","position":3}]}]}</script>
+<link rel="preload" href="/v/6fb201bddd/fonts/handjet-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/v/6fb201bddd/css/site.css">
+<script type="module" src="/v/6fb201bddd/js/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.craiova.dev/#site","@type":"WebSite","about":{"@type":"City","name":"Craiova","sameAs":["https://en.wikipedia.org/wiki/Craiova","https://ro.wikipedia.org/wiki/Craiova"]},"description":"Craiova, Romania, and the people who build things there. Companies, courses, events, places, games, and skills for AI agents.","image":"https://www.craiova.dev/img/icon-512.png","inLanguage":["en","ro"],"name":"craiova.dev","publisher":{"@id":"https://www.craiova.dev/#org"},"url":"https://www.craiova.dev/"},{"@id":"https://www.craiova.dev/#org","@type":"Organization","logo":"https://www.craiova.dev/img/icon-512.png","name":"craiova.dev","sameAs":["https://github.com/vcealicu/craiova.dev"],"url":"https://www.craiova.dev/"},{"@type":"TechArticle","author":{"@id":"https://www.craiova.dev/#org"},"dateModified":"2026-12-27","description":"Streamable HTTP, stateless, no SDK. Speaks the July 2026 protocol and the older ones, in under 200 lines with one tool.","headline":"An MCP server in standard library Go","image":"https://www.craiova.dev/img/og/cookbooks-mcp-server-stdlib-go.png","inLanguage":"en","isPartOf":{"@id":"https://www.craiova.dev/#site"},"license":"https://opensource.org/license/mit","name":"An MCP server in standard library Go","url":"https://www.craiova.dev/cookbooks/mcp-server-stdlib-go"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.craiova.dev/","name":"craiova.dev","position":1},{"@type":"ListItem","item":"https://www.craiova.dev/cookbooks","name":"Cookbooks","position":2},{"@type":"ListItem","item":"https://www.craiova.dev/cookbooks/mcp-server-stdlib-go","name":"An MCP server in standard library Go","position":3}]}]}</script>
 </head>
-<body class="" data-v="a86485b821">
+<body class="" data-v="6fb201bddd">
 <a class="skip" href="#main">Skip to the text</a>
 <header class="top">
-  <a class="mark" href="/"><img src="/v/a86485b821/img/logo.svg" width="186" height="30" alt="craiova.dev"></a>
+  <a class="mark" href="/"><img src="/v/6fb201bddd/img/logo.svg" width="186" height="30" alt="craiova.dev"></a>
   <nav aria-label="Main">
     <a href="/directory">Directory</a>
     <a href="/games">Games</a>
@@ -58,18 +59,20 @@
       <canvas class="glyph" data-seed="mcp-server-stdlib-go" width="15" height="15" aria-hidden="true"></canvas>
       <div><p class="up"><a href="/cookbooks">Cookbooks</a></p>
       <h1>An MCP server in standard library Go</h1></div>
-      <p class="desc">Streamable HTTP, stateless, no SDK. Under 150 lines, one tool included.</p>
+      <p class="desc">Streamable HTTP, stateless, no SDK. Speaks the July 2026 protocol and the older ones, in under 200 lines with one tool.</p>
       
-      <dl><div><dt>You need</dt><dd>Go 1.22 or later</dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-26">2026-12-26</time></dd></div></dl>
+      <dl><div><dt>You need</dt><dd>Go 1.22 or later</dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-27">2026-12-27</time></dd></div></dl>
     </header>
-    <aside class="toc"><nav aria-label="On this page"><ul><li><a href="#the-server">The server</a></li><li><a href="#talk-to-it">Talk to it</a></li><li><a href="#things-that-matter-more-than-the-code">Things that matter more than the code</a></li></ul>
+    <aside class="toc"><nav aria-label="On this page"><ul><li><a href="#the-server">The server</a></li><li><a href="#talk-to-it">Talk to it</a></li><li><a href="#let-it-be-found">Let it be found</a></li><li><a href="#things-that-matter-more-than-the-code">Things that matter more than the code</a></li></ul>
       <p><a href="/cookbooks/mcp-server-stdlib-go.md">Markdown</a> <a href="https://github.com/vcealicu/craiova.dev/blob/main/cookbooks/mcp-server-stdlib-go.md">GitHub</a></p></nav></aside>
     <div class="prose">
-<p>An MCP server that only answers tool calls is JSON-RPC over POST. You need <code>initialize</code>, <code>tools/list</code>, <code>tools/call</code>, <code>ping</code>, and a 202 for notifications. There&#39;s no session to keep, so it scales like any other handler. The one on this site is the same idea with more tools, at <code>https://www.craiova.dev/mcp</code>.</p>
+<p>An MCP server that only answers tool calls is JSON-RPC over POST. There&#39;s no session to keep, so it scales like any other handler.</p>
+<p>There are two kinds of client. From version 2026-07-28 every request names its version in <code>_meta</code> and repeats it in the headers, there&#39;s no handshake, and <code>server/discover</code> says what the server can do. Older ones open with <code>initialize</code> and then send a notification, which gets a 202. Many clients are still the older kind, and in December 2026 the official registry tested servers that way too, so answer both. The one on this site is the same idea with more tools, at <code>https://www.craiova.dev/mcp</code>.</p>
 <h2 id="the-server">The server</h2>
 <div class="code" data-lang="go"><pre tabindex="0"><code><span class="k">package</span> main
 
 <span class="k">import</span> (
+	<span class="s">&#34;cmp&#34;</span>
 	<span class="s">&#34;encoding/json&#34;</span>
 	<span class="s">&#34;io&#34;</span>
 	<span class="s">&#34;log&#34;</span>
@@ -79,8 +82,12 @@
 	<span class="s">&#34;time&#34;</span>
 )
 
+<span class="k">const</span> modern = <span class="s">&#34;2026-07-28&#34;</span> <span class="c">// the first version without a handshake</span>
+
 <span class="c">// Newest first. A client asking for one of these gets it back, anyone else gets the newest.</span>
-<span class="k">var</span> protocols = []<span class="k">string</span>{<span class="s">&#34;2025-11-25&#34;</span>, <span class="s">&#34;2025-06-18&#34;</span>, <span class="s">&#34;2025-03-26&#34;</span>}
+<span class="k">var</span> legacy = []<span class="k">string</span>{<span class="s">&#34;2025-11-25&#34;</span>, <span class="s">&#34;2025-06-18&#34;</span>, <span class="s">&#34;2025-03-26&#34;</span>}
+
+<span class="k">var</span> info = <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{<span class="s">&#34;name&#34;</span>: <span class="s">&#34;craiova-time&#34;</span>, <span class="s">&#34;version&#34;</span>: <span class="s">&#34;1.0.0&#34;</span>}
 
 <span class="k">type</span> request <span class="k">struct</span> {
 	JSONRPC <span class="k">string</span>          <span class="s">`json:&#34;jsonrpc&#34;`</span>
@@ -92,6 +99,7 @@
 <span class="k">type</span> rpcError <span class="k">struct</span> {
 	Code    <span class="k">int</span>    <span class="s">`json:&#34;code&#34;`</span>
 	Message <span class="k">string</span> <span class="s">`json:&#34;message&#34;`</span>
+	Data    <span class="k">any</span>    <span class="s">`json:&#34;data,omitempty&#34;`</span>
 }
 
 <span class="k">type</span> response <span class="k">struct</span> {
@@ -116,9 +124,9 @@
 	}
 }
 
-<span class="k">func</span> <span class="f">call</span>(name <span class="k">string</span>) (<span class="k">any</span>, *rpcError) {
+<span class="k">func</span> <span class="f">call</span>(name <span class="k">string</span>) (<span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>, *rpcError) {
 	<span class="k">if</span> name != <span class="s">&#34;craiova_time&#34;</span> {
-		<span class="k">return</span> <span class="k">nil</span>, &amp;rpcError{-<span class="n">32602</span>, <span class="s">&#34;unknown tool &#34;</span> + name}
+		<span class="k">return</span> <span class="k">nil</span>, &amp;rpcError{Code: -<span class="n">32602</span>, Message: <span class="s">&#34;unknown tool &#34;</span> + name}
 	}
 	loc, err := time.<span class="f">LoadLocation</span>(<span class="s">&#34;Europe/Bucharest&#34;</span>)
 	<span class="k">if</span> err != <span class="k">nil</span> {
@@ -128,35 +136,62 @@
 	<span class="k">return</span> <span class="f">text</span>(time.<span class="f">Now</span>().<span class="f">In</span>(loc).<span class="f">Format</span>(<span class="s">&#34;Monday 15:04&#34;</span>), <span class="k">false</span>), <span class="k">nil</span>
 }
 
-<span class="k">func</span> <span class="f">dispatch</span>(req request) (<span class="k">any</span>, *rpcError) {
+<span class="c">// era says whether the request is from a version without a handshake. The headers repeat parts of</span>
+<span class="c">// the body for proxies to read, so a request where the two disagree is refused.</span>
+<span class="k">func</span> <span class="f">era</span>(h http.Header, req request) (<span class="k">bool</span>, *rpcError) {
+	<span class="k">var</span> p <span class="k">struct</span> {
+		Name <span class="k">string</span> <span class="s">`json:&#34;name&#34;`</span>
+		Meta <span class="k">struct</span> {
+			Version <span class="k">string</span> <span class="s">`json:&#34;io.modelcontextprotocol/protocolVersion&#34;`</span>
+		} <span class="s">`json:&#34;_meta&#34;`</span>
+	}
+	_ = json.<span class="f">Unmarshal</span>(req.Params, &amp;p)
+	header := h.<span class="f">Get</span>(<span class="s">&#34;MCP-Protocol-Version&#34;</span>)
+	asked := cmp.<span class="f">Or</span>(p.Meta.Version, header)
+	<span class="k">switch</span> {
+	<span class="k">case</span> req.Method == <span class="s">&#34;initialize&#34;</span>, asked == <span class="s">&#34;&#34;</span>, slices.<span class="f">Contains</span>(legacy, asked):
+		<span class="k">return</span> <span class="k">false</span>, <span class="k">nil</span>
+	<span class="k">case</span> asked != modern:
+		<span class="k">return</span> <span class="k">true</span>, &amp;rpcError{-<span class="n">32022</span>, <span class="s">&#34;Unsupported protocol version&#34;</span>, <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{<span class="s">&#34;supported&#34;</span>: <span class="f">append</span>([]<span class="k">string</span>{modern}, legacy...), <span class="s">&#34;requested&#34;</span>: asked}}
+	<span class="k">case</span> header != p.Meta.Version, h.<span class="f">Get</span>(<span class="s">&#34;Mcp-Method&#34;</span>) != req.Method, req.Method == <span class="s">&#34;tools/call&#34;</span> &amp;&amp; h.<span class="f">Get</span>(<span class="s">&#34;Mcp-Name&#34;</span>) != p.Name:
+		<span class="k">return</span> <span class="k">true</span>, &amp;rpcError{Code: -<span class="n">32020</span>, Message: <span class="s">&#34;Header mismatch: the MCP headers and the body don&#39;t say the same&#34;</span>}
+	}
+	<span class="k">return</span> <span class="k">true</span>, <span class="k">nil</span>
+}
+
+<span class="k">func</span> <span class="f">dispatch</span>(req request, now <span class="k">bool</span>) (<span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>, *rpcError) {
 	<span class="k">switch</span> req.Method {
+	<span class="k">case</span> <span class="s">&#34;server/discover&#34;</span>:
+		<span class="k">if</span> now {
+			<span class="k">return</span> <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{<span class="s">&#34;supportedVersions&#34;</span>: <span class="f">append</span>([]<span class="k">string</span>{modern}, legacy...), <span class="s">&#34;capabilities&#34;</span>: <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{<span class="s">&#34;tools&#34;</span>: <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{}}, <span class="s">&#34;ttlMs&#34;</span>: <span class="n">3600000</span>, <span class="s">&#34;cacheScope&#34;</span>: <span class="s">&#34;public&#34;</span>}, <span class="k">nil</span>
+		}
 	<span class="k">case</span> <span class="s">&#34;initialize&#34;</span>:
 		<span class="k">var</span> p <span class="k">struct</span> {
 			ProtocolVersion <span class="k">string</span> <span class="s">`json:&#34;protocolVersion&#34;`</span>
 		}
 		_ = json.<span class="f">Unmarshal</span>(req.Params, &amp;p)
-		<span class="k">if</span> !slices.<span class="f">Contains</span>(protocols, p.ProtocolVersion) {
-			p.ProtocolVersion = protocols[<span class="n">0</span>]
+		<span class="k">if</span> !slices.<span class="f">Contains</span>(legacy, p.ProtocolVersion) {
+			p.ProtocolVersion = legacy[<span class="n">0</span>]
 		}
 		<span class="k">return</span> <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{
 			<span class="s">&#34;protocolVersion&#34;</span>: p.ProtocolVersion,
 			<span class="s">&#34;capabilities&#34;</span>:    <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{<span class="s">&#34;tools&#34;</span>: <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{}},
-			<span class="s">&#34;serverInfo&#34;</span>:      <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{<span class="s">&#34;name&#34;</span>: <span class="s">&#34;craiova-time&#34;</span>, <span class="s">&#34;version&#34;</span>: <span class="s">&#34;1.0.0&#34;</span>},
+			<span class="s">&#34;serverInfo&#34;</span>:      info,
 		}, <span class="k">nil</span>
-	<span class="k">case</span> <span class="s">&#34;ping&#34;</span>:
+	<span class="k">case</span> <span class="s">&#34;ping&#34;</span>: <span class="c">// gone from the new version, but harmless</span>
 		<span class="k">return</span> <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{}, <span class="k">nil</span>
-	<span class="k">case</span> <span class="s">&#34;tools/list&#34;</span>:
-		<span class="k">return</span> <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{<span class="s">&#34;tools&#34;</span>: tools}, <span class="k">nil</span>
+	<span class="k">case</span> <span class="s">&#34;tools/list&#34;</span>: <span class="c">// the last two say how long a client can keep the list, and older ones ignore them</span>
+		<span class="k">return</span> <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{<span class="s">&#34;tools&#34;</span>: tools, <span class="s">&#34;ttlMs&#34;</span>: <span class="n">3600000</span>, <span class="s">&#34;cacheScope&#34;</span>: <span class="s">&#34;public&#34;</span>}, <span class="k">nil</span>
 	<span class="k">case</span> <span class="s">&#34;tools/call&#34;</span>:
 		<span class="k">var</span> p <span class="k">struct</span> {
 			Name <span class="k">string</span> <span class="s">`json:&#34;name&#34;`</span>
 		}
 		<span class="k">if</span> err := json.<span class="f">Unmarshal</span>(req.Params, &amp;p); err != <span class="k">nil</span> {
-			<span class="k">return</span> <span class="k">nil</span>, &amp;rpcError{-<span class="n">32602</span>, <span class="s">&#34;tools/call needs a name&#34;</span>}
+			<span class="k">return</span> <span class="k">nil</span>, &amp;rpcError{Code: -<span class="n">32602</span>, Message: <span class="s">&#34;tools/call needs a name&#34;</span>}
 		}
 		<span class="k">return</span> <span class="f">call</span>(p.Name)
 	}
-	<span class="k">return</span> <span class="k">nil</span>, &amp;rpcError{-<span class="n">32601</span>, <span class="s">&#34;method not found: &#34;</span> + req.Method}
+	<span class="k">return</span> <span class="k">nil</span>, &amp;rpcError{Code: -<span class="n">32601</span>, Message: <span class="s">&#34;method not found: &#34;</span> + req.Method}
 }
 
 <span class="k">func</span> <span class="f">mcp</span>(w http.ResponseWriter, r *http.Request) {
@@ -173,13 +208,27 @@
 	resp := response{JSONRPC: <span class="s">&#34;2.0&#34;</span>, ID: json.<span class="f">RawMessage</span>(<span class="s">&#34;null&#34;</span>)}
 	status := http.StatusOK
 	<span class="k">if</span> err := json.<span class="f">Unmarshal</span>(body, &amp;req); err != <span class="k">nil</span> {
-		status, resp.Error = http.StatusBadRequest, &amp;rpcError{-<span class="n">32700</span>, <span class="s">&#34;parse error&#34;</span>}
+		status, resp.Error = http.StatusBadRequest, &amp;rpcError{Code: -<span class="n">32700</span>, Message: <span class="s">&#34;parse error&#34;</span>}
 	} <span class="k">else</span> <span class="k">if</span> <span class="f">len</span>(req.ID) == <span class="n">0</span> { <span class="c">// a notification gets no answer</span>
 		w.<span class="f">WriteHeader</span>(http.StatusAccepted)
 		<span class="k">return</span>
 	} <span class="k">else</span> {
 		resp.ID = req.ID
-		resp.Result, resp.Error = <span class="f">dispatch</span>(req)
+		now, bad := <span class="f">era</span>(r.Header, req)
+		<span class="k">if</span> bad != <span class="k">nil</span> {
+			status, resp.Error = http.StatusBadRequest, bad
+		} <span class="k">else</span> <span class="k">if</span> result, bad := <span class="f">dispatch</span>(req, now); bad != <span class="k">nil</span> {
+			resp.Error = bad
+			<span class="k">if</span> now &amp;&amp; bad.Code == -<span class="n">32601</span> {
+				status = http.StatusNotFound
+			}
+		} <span class="k">else</span> {
+			<span class="k">if</span> now {
+				result[<span class="s">&#34;resultType&#34;</span>] = <span class="s">&#34;complete&#34;</span>
+				result[<span class="s">&#34;_meta&#34;</span>] = <span class="k">map</span>[<span class="k">string</span>]<span class="k">any</span>{<span class="s">&#34;io.modelcontextprotocol/serverInfo&#34;</span>: info}
+			}
+			resp.Result = result
+		}
 	}
 	w.<span class="f">Header</span>().<span class="f">Set</span>(<span class="s">&#34;Content-Type&#34;</span>, <span class="s">&#34;application/json&#34;</span>)
 	w.<span class="f">WriteHeader</span>(status)
@@ -195,6 +244,17 @@
 <h2 id="talk-to-it">Talk to it</h2>
 <div class="code" data-lang="sh"><pre tabindex="0"><code>curl -s http://<span class="n">127</span>.<span class="n">0</span>.<span class="n">0</span>.<span class="n">1</span>:<span class="n">48811</span>/mcp -H <span class="s">&#39;Content-Type: application/json&#39;</span> \
   -d <span class="s">&#39;{&#34;jsonrpc&#34;:&#34;2.0&#34;,&#34;id&#34;:1,&#34;method&#34;:&#34;tools/call&#34;,&#34;params&#34;:{&#34;name&#34;:&#34;craiova_time&#34;}}&#39;</span></code></pre></div>
+<p>That&#39;s how an older client asks. One from after July 2026 sends this</p>
+<div class="code" data-lang="sh"><pre tabindex="0"><code>curl -s http://<span class="n">127</span>.<span class="n">0</span>.<span class="n">0</span>.<span class="n">1</span>:<span class="n">48811</span>/mcp -H <span class="s">&#39;Content-Type: application/json&#39;</span> \
+  -H <span class="s">&#39;MCP-Protocol-Version: 2026-07-28&#39;</span> -H <span class="s">&#39;Mcp-Method: server/discover&#39;</span> \
+  -d <span class="s">&#39;{&#34;jsonrpc&#34;:&#34;2.0&#34;,&#34;id&#34;:1,&#34;method&#34;:&#34;server/discover&#34;,&#34;params&#34;:{&#34;_meta&#34;:{&#34;io.modelcontextprotocol/protocolVersion&#34;:&#34;2026-07-28&#34;}}}&#39;</span></code></pre></div>
+<p>A tool whose name isn&#39;t plain ASCII arrives in <code>Mcp-Name</code> as base64, so decode it before comparing or keep the names plain.</p>
+<h2 id="let-it-be-found">Let it be found</h2>
+<ul>
+<li><strong>The official registry</strong> is at <code>registry.modelcontextprotocol.io</code>, and most directories copy it. You prove you own <code>example.com</code> with a public key at <code>https://example.com/.well-known/mcp-registry-auth</code>, on the bare domain and without a redirect, and then you can publish <code>com.example/anything</code>.</li>
+<li><strong>A server card</strong> at <code>/mcp/server-card</code> has the name, the version and the protocol versions, so a client can look before it connects.</li>
+</ul>
+<p><a href="https://github.com/vcealicu/craiova.dev/blob/main/server/registry.go">registry.go</a> in this site&#39;s repository does both.</p>
 <h2 id="things-that-matter-more-than-the-code">Things that matter more than the code</h2>
 <ul>
 <li><strong>The description is the interface.</strong> The model reads it and nothing else. Say what comes back, what it costs and what it won&#39;t do.</li>

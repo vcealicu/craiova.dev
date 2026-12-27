@@ -22,7 +22,7 @@ func devSite(root string) http.Handler {
 	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		p := path.Clean("/" + r.URL.Path)
-		if strings.Contains(p, "/.") {
+		if strings.Contains(p, "/.") && !strings.HasPrefix(p, "/.well-known/") {
 			http.NotFound(w, r)
 			return
 		}

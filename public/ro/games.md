@@ -1,5 +1,7 @@
 # Sala de net
 
+O sală de net din Craiova anului 1999. Jocurile merg în browser, gratis și fără cont, iar clasamentele sunt la https://www.craiova.dev/api/scores
+
 - [Suveica](https://www.craiova.dev/ro/games/suveica): Ești suveica de la război. Faci un model, apoi îl țeși invers, rând după rând. Modelul tău e și melodia.
 - [Tiramisarie](https://www.craiova.dev/ro/games/tiramisu): Alin are coadă la tejghea. Înmoaie pișcoturile, întinde crema, dă cu cacao și vezi să nu-ți cadă ceva în cafea.
 - [Cine-i mai ortodox](https://www.craiova.dev/ro/games/ortodox): Robert, Paul și Alin nu cad de acord, așa că o rezolvă ca în 1992. Cafea, câini, torturi și păr din Turcia. La capăt așteaptă bunica.

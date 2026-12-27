@@ -1,7 +1,10 @@
 package main
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
+	"html"
 	"io/fs"
 	"os"
 	"os/exec"
@@ -9,6 +12,7 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+	"unicode/utf8"
 )
 
 const root = "../../.."
@@ -118,6 +122,105 @@ func TestMarkdown(t *testing.T) {
 		if got, _ := render(in); got != want {
 			t.Errorf("%q gives %q, want %q", in, got, want)
 		}
+	}
+}
+
+// TestFound reads the built pages the way a search engine and an agent do.
+func TestFound(t *testing.T) {
+	pub := filepath.Join(root, "public")
+	read := func(p string) string {
+		b, err := os.ReadFile(filepath.Join(pub, filepath.FromSlash(p)))
+		if err != nil {
+			t.Error(err)
+		}
+		return string(b)
+	}
+	first := func(re, s string) string {
+		if m := regexp.MustCompile(re).FindStringSubmatch(s); m != nil {
+			return html.UnescapeString(m[1])
+		}
+		return ""
+	}
+	titles, about := map[string]string{}, map[string]string{}
+	locs := regexp.MustCompile(`<loc>https://www\.craiova\.dev(/[^<]*)</loc>\n    <lastmod>\d{4}-\d\d-\d\d</lastmod>`).FindAllStringSubmatch(read("sitemap.xml"), -1)
+	if len(locs) < 70 {
+		t.Fatalf("%d pages in the sitemap", len(locs))
+	}
+	for _, l := range locs {
+		file := strings.TrimPrefix(l[1], "/")
+		if file == "" || strings.HasSuffix(file, "/") {
+			file += "index"
+		}
+		s := read(file + ".html")
+		title, desc := first(`<title>([^<]*)</title>`, s), first(`<meta name="description" content="([^"]*)">`, s)
+		if n := utf8.RuneCountInString(title); n < 20 || n > 80 || titles[title] != "" {
+			t.Errorf("%s: %q is %d characters and also on %q", l[1], title, n, titles[title])
+		}
+		if n := utf8.RuneCountInString(desc); n < 40 || n > longestMeta || about[desc] != "" {
+			t.Errorf("%s: the description is %d characters and also on %q", l[1], n, about[desc])
+		}
+		titles[title], about[desc] = l[1], l[1]
+		if n := strings.Count(s, "<h1"); n != 1 {
+			t.Errorf("%s has %d h1", l[1], n)
+		}
+		if first(`rel="canonical" href="https://www\.craiova\.dev([^"]*)"`, s) != l[1] {
+			t.Errorf("%s isn't its own canonical", l[1])
+		}
+		if len(read(file+".md")) < 100 || first(`type="text/markdown" href="/([^"]*)"`, s) != file+".md" {
+			t.Errorf("%s has no Markdown twin, or doesn't say so", l[1])
+		}
+		if img := first(`og:image" content="https://www\.craiova\.dev/([^"]*)"`, s); len(read(img)) < 1000 {
+			t.Errorf("%s has no share image", l[1])
+		}
+		var ld any
+		if err := json.Unmarshal([]byte(first(`(?s)<script type="application/ld\+json">(.*?)</script>`, s)), &ld); err != nil {
+			t.Errorf("%s: %v", l[1], err)
+		}
+	}
+	// every link in llms.txt goes somewhere
+	for _, m := range regexp.MustCompile(`\]\(https://www\.craiova\.dev/([^)]+)\)`).FindAllStringSubmatch(read("llms.txt"), -1) {
+		if !strings.HasPrefix(m[1], "mcp") { // craiovad answers those
+			read(m[1])
+		}
+	}
+	var idx struct {
+		Skills []struct{ URL, Digest string }
+	}
+	if err := json.Unmarshal([]byte(read(".well-known/agent-skills/index.json")), &idx); err != nil || len(idx.Skills) == 0 {
+		t.Fatal(err)
+	}
+	for _, x := range idx.Skills {
+		if sum := sha256.Sum256([]byte(read(x.URL))); x.Digest != "sha256:"+hex.EncodeToString(sum[:]) {
+			t.Errorf("%s doesn't match its digest", x.URL)
+		}
+	}
+}
+
+func TestMeta(t *testing.T) {
+	long := strings.Repeat("a word or two, ", 20)
+	for in, want := range map[string]string{
+		"Short.": "Short.",
+		"Use it when the thing is a thing and there are at least a hundred characters in here to begin with. " + long: "Use it when the thing is a thing and there are at least a hundred characters in here to begin with.",
+	} {
+		if got := (page{Description: in}).Meta(); got != want {
+			t.Errorf("%q", got)
+		}
+	}
+	if got := (page{Description: "ș" + long}).Meta(); utf8.RuneCountInString(got) > longestMeta || !utf8.ValidString(got) || !strings.HasSuffix(got, "…") || strings.Contains(got, ",…") {
+		t.Errorf("%q", got)
+	}
+}
+
+// TestDates checks that a page's date moves when its text does and not before.
+func TestDates(t *testing.T) {
+	d := &dates{was: map[string]dated{}, now: map[string]dated{}, today: "2026-01-01"}
+	d.of("/a", "one")
+	next := &dates{was: d.now, now: map[string]dated{}, today: "2026-02-02"}
+	if got := next.of("/a", "one"); got != "2026-01-01" {
+		t.Errorf("the same text is from %s", got)
+	}
+	if got := next.of("/a", "two"); got != "2026-02-02" {
+		t.Errorf("new text is from %s", got)
 	}
 }
 

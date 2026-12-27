@@ -1,7 +1,8 @@
 #!/bin/bash
 # Deploy craiova.dev. Run as: coder. Uses no sudo and never prompts.
 #
-#   ./deploy/deploy.sh             pull, test, build craiovad, sync public/, update nginx, check the site
+#   ./deploy/deploy.sh             pull, test, build craiovad, sync public/, update nginx, check the site,
+#                                  then tell the MCP registry and the search engines
 #   ./deploy/deploy.sh --no-pull   the same with the files that are here now
 #   ./deploy/deploy.sh --times     how long each step usually takes
 #   ./deploy/deploy.sh --log       the last 20 deploys and what each one brought
@@ -294,7 +295,40 @@ check_site() {
     if [ -z "$SKIP_API" ]; then
         curl -fsS --noproxy '*' "http://$API_ADDR/api/health" >"$TMP/health"
         check_page /api/health 200 "$TMP/health" "craiovad, through nginx"
+        curl -fsS --noproxy '*' "http://$API_ADDR/mcp/server-card" >"$TMP/card"
+        check_page /mcp/server-card 200 "$TMP/card" "the MCP server's card"
     fi
+}
+
+# list_mcp puts the MCP server in the official registry the first time, and again when its version
+# goes up. The registry being down is no reason to fail a deploy.
+list_mcp() {
+    if ! "$BIN" registry -data "$DATA_DIR" publish >"$TMP/registry" 2>&1; then
+        say "  ${ORANGE}not listed, and the next deploy tries again${OFF}"
+    fi
+    cat "$TMP/registry"
+}
+
+# changed_urls turns rsync's list into addresses. It goes by the Markdown copies, because the HTML
+# changes with every new stylesheet and the copies only when the text does.
+changed_urls() {
+    sed -n 's#^>f[^ ]* \(.*\)\.md$#/\1#p' "$1" | grep -v '/SKILL$' | sed 's#/index$#/#' | sort -u | head -n 1000 || true
+}
+
+# tell_search tells Bing, Yandex, Seznam and the others on indexnow.org which pages changed. Google
+# isn't one of them and reads sitemap.xml. The key isn't a secret, it's a public file.
+tell_search() {
+    local urls key list="" u code
+    urls="$(changed_urls "$TMP/rsync")"
+    if [ -z "$urls" ]; then say "  no text changed"; return; fi
+    key="$(cat "$SRC_DIR/indexnow.txt")"
+    for u in $urls; do list="$list,\"$SITE_URL$u\""; done
+    code="$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' https://api.indexnow.org/indexnow \
+        -d "{\"host\":\"$SITE_HOST\",\"key\":\"$key\",\"keyLocation\":\"$SITE_URL/indexnow.txt\",\"urlList\":[${list#,}]}" 2>/dev/null || true)"
+    case "$code" in
+        200 | 202) say "  told IndexNow about $(plural "$(echo "$urls" | wc -l)" page)" ;;
+        *) say "  ${ORANGE}IndexNow answered ${code:-nothing}, and the sitemap has the changes anyway${OFF}" ;;
+    esac
 }
 
 main() {
@@ -337,6 +371,9 @@ main() {
     update_nginx
     step "check the live site"
     check_site
+    step "get found"
+    if [ -z "$SKIP_API" ]; then list_mcp; fi
+    tell_search
 }
 
 # The whole script is read before it runs, so a pull can replace this file safely

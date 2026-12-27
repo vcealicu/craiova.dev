@@ -55,18 +55,9 @@
     <ul class="listing found" hidden></ul>
     <div class="all">
     {{template "pick" .}}
-    {{range .Dir.Kinds}}{{$k := .}}<section class="kind" id="k-{{.ID}}" data-kind="{{.ID}}"><h2>{{$.L .EN .RO}}</h2>
+    {{range .Dir.Kinds}}{{$k := .}}<section class="kind" id="k-{{.ID}}" data-kind="{{.ID}}"><h2><a href="{{$.KindURL .ID}}">{{$.L .EN .RO}}</a></h2>
     <ul class="listing">
-    {{range $.Of .ID}}<li id="{{.ID}}">
-      <canvas class="glyph" data-seed="{{.ID}}" width="15" height="15" aria-hidden="true"></canvas>
-      <div>
-        <h3><a href="{{.URL}}">{{$.Name .}}</a></h3>
-        {{with $.WhereIs .}}<p class="where">{{.}}</p>{{end}}
-        <p>{{$.L .EN .RO}}</p>
-      </div>
-      <p class="checked"><a href="{{.Source}}">{{$.L "Source" "Sursă"}}</a><br><time datetime="{{.Checked}}">{{.Checked}}</time><br><a class="fixit" href="{{$.U "/contribute"}}#fix={{.ID}}">{{$.L "Wrong?" "Greșit?"}}</a></p>
-    </li>
-    {{end}}</ul></section>
+    {{range $.Of .ID}}{{template "entry" $.Row .}}{{end}}</ul></section>
     {{end}}
     </div>
     {{template "showcase" .}}
@@ -76,6 +67,20 @@
       <p>{{.L "If you know one, or you run something that should be up there, add it. It takes a name, a link and a sentence." "Dacă știi tu, sau dacă ții ceva ce ar trebui să fie pe listă, adaugă. Ajung un nume, un link și o propoziție."}}</p>
       <p><a class="btn" href="{{.U "/contribute"}}">{{.L "Add something" "Adaugă ceva"}}</a></p>
     </div>
+  </div>
+</main>
+{{template "foot" .}}{{end}}
+
+{{define "kind"}}{{template "head" .}}
+<main id="main" class="bg-{{.Colour}}">
+  <div class="wrap">
+    <div class="title"><p class="up"><a href="{{.U "/directory"}}">{{.L "Directory" "Director"}}</a></p><h1>{{.Title}}</h1>
+    <p>{{.Lead}} {{.L "Every entry links to where it was checked. If one is missing," "Fiecare are linkul de unde s-a verificat. Dacă lipsește ceva,"}} <a href="{{.U "/contribute"}}">{{.L "add it" "adaugă"}}</a>.</p></div>
+    {{if eq .KindID "place"}}{{template "pick" .}}{{end}}
+    <ul class="listing">
+    {{range .Listed}}{{template "entry" $.Row .}}{{end}}</ul>
+    {{if eq .KindID "made"}}{{template "showcase" .}}{{end}}
+    <nav class="others" aria-label="{{.L "The rest of the directory" "Restul directorului"}}">{{range .Dir.Kinds}}{{if ne .ID $.KindID}}<a href="{{$.KindURL .ID}}">{{$.L .EN .RO}}</a> {{end}}{{end}}<a href="{{.U "/directory"}}">{{.L "Search all of it" "Caută în tot"}}</a></nav>
   </div>
 </main>
 {{template "foot" .}}{{end}}

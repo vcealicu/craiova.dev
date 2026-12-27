@@ -212,7 +212,12 @@ type page struct {
 	Lang               string
 	Path               string // clean URL, without the language
 	Title, Description string
-	OnlyEN             bool // no Romanian version of this page
+	Head               string // the title for the tab and for search, when it isn't the heading's
+	Lead               string
+	OnlyEN             bool    // no Romanian version of this page
+	Listed             []entry // what the page is a list of
+	KindID, Colour     string  // on the page for one kind of entry
+	Changed            string  // the day its text last did
 	Doc                *doc
 	DocKind            string
 	Game               *game
@@ -258,6 +263,7 @@ func (p page) Self() string             { return siteURL + p.U(p.Path) }
 func (p page) EN() string               { return p.Path }
 func (p page) ROPath() string           { q := p; q.Lang = "ro"; return q.U(p.Path) }
 func (p page) Repo() string             { return repoURL }
+func (p page) XDefault() string         { return siteURL + p.EN() }
 func (p page) Here(path string) bool    { return p.Path == path || strings.HasPrefix(p.Path, path+"/") }
 func (p page) Alt() string {
 	return p.L("The page's title beside a piece of Oltenian weaving", "Titlul paginii lângă o țesătură oltenească")
@@ -319,12 +325,18 @@ func (p page) WhereIs(e entry) string {
 func (p page) LD() (template.JS, error) {
 	org := map[string]any{"@type": "Organization", "@id": siteURL + "/#org", "name": "craiova.dev", "url": siteURL + "/", "logo": siteURL + "/img/icon-512.png", "sameAs": []string{repoURL}}
 	web := map[string]any{"@type": "WebSite", "@id": siteURL + "/#site", "name": "craiova.dev", "url": siteURL + "/", "inLanguage": []string{"en", "ro"},
-		"description": "The developer and AI directory for Craiova, Romania.", "publisher": map[string]any{"@id": siteURL + "/#org"}, "image": siteURL + "/img/icon-512.png",
-		"about": map[string]any{"@type": "City", "name": "Craiova", "sameAs": "https://en.wikipedia.org/wiki/Craiova"}}
+		"description": "Craiova, Romania, and the people who build things there. Companies, courses, events, places, games, and skills for AI agents.", "publisher": map[string]any{"@id": siteURL + "/#org"}, "image": siteURL + "/img/icon-512.png",
+		"about": map[string]any{"@type": "City", "name": "Craiova", "sameAs": []string{"https://en.wikipedia.org/wiki/Craiova", "https://ro.wikipedia.org/wiki/Craiova"}}}
 	graph := []any{web, org}
 	if p.Path != "/" && !p.NoIndex {
-		thing := map[string]any{"name": p.Title, "description": p.Description, "url": p.Self(), "image": p.OG(), "inLanguage": p.Lang,
+		thing := map[string]any{"name": p.Title, "description": p.Meta(), "url": p.Self(), "image": p.OG(), "inLanguage": p.Lang,
 			"isPartOf": map[string]any{"@id": siteURL + "/#site"}, "author": map[string]any{"@id": siteURL + "/#org"}}
+		if p.Listed != nil {
+			thing["mainEntity"] = p.listLD()
+		}
+		if p.Changed != "" {
+			thing["dateModified"] = p.Changed
+		}
 		for k, v := range p.JSONLD {
 			thing[k] = v
 		}
@@ -333,7 +345,7 @@ func (p page) LD() (template.JS, error) {
 		}
 		crumbs := []any{crumb(1, "craiova.dev", siteURL+p.U("/"))}
 		if parent, _, ok := strings.Cut(strings.TrimPrefix(p.Path, "/"), "/"); ok {
-			crumbs = append(crumbs, crumb(2, map[string]string{"skills": p.L("Skills", "Skill-uri"), "cookbooks": p.L("Cookbooks", "Rețete"), "games": p.L("Games", "Jocuri")}[parent], siteURL+p.U("/"+parent)))
+			crumbs = append(crumbs, crumb(2, map[string]string{"skills": p.L("Skills", "Skill-uri"), "cookbooks": p.L("Cookbooks", "Rețete"), "games": p.L("Games", "Jocuri"), "directory": p.L("Directory", "Director")}[parent], siteURL+p.U("/"+parent)))
 		}
 		crumbs = append(crumbs, crumb(len(crumbs)+1, p.Title, p.Self()))
 		graph = append(graph, thing, map[string]any{"@type": "BreadcrumbList", "itemListElement": crumbs})
@@ -474,6 +486,7 @@ type writer struct {
 	public  string
 	tmpl    *template.Template
 	written int
+	dates   *dates
 	urls    []page
 }
 
@@ -497,8 +510,20 @@ func (w *writer) page(name string, p page, twin func(page) string) error {
 	en, ro := p, p
 	en.Title, ro.Title = split(p.Title)
 	en.Description, ro.Description = split(p.Description)
+	en.Head, ro.Head = split(p.Head)
+	en.Lead, ro.Lead = split(p.Lead)
 	for i, q := range []page{en, ro}[:len(langs)] {
 		q.Lang = langs[i]
+		text := ""
+		if twin != nil {
+			text = twin(q)
+			q.Changed = w.dates.of(q.U(q.Path), text)
+			if q.Doc != nil && q.Doc.Updated != "" {
+				q.Changed = q.Doc.Updated
+			}
+		} else if !q.NoIndex {
+			return fmt.Errorf("%s has no Markdown twin, and llms.txt says every page does", q.Path)
+		}
 		var b bytes.Buffer
 		if err := w.tmpl.ExecuteTemplate(&b, name, q); err != nil {
 			return fmt.Errorf("%s %s: %w", name, q.Path, err)
@@ -511,7 +536,7 @@ func (w *writer) page(name string, p page, twin func(page) string) error {
 			return err
 		}
 		if twin != nil {
-			if err := w.file(rel+".md", twin(q)); err != nil {
+			if err := w.file(rel+".md", text); err != nil {
 				return err
 			}
 		}
@@ -541,7 +566,12 @@ func build(root, out string) (int, error) {
 	if err != nil {
 		return 0, err
 	}
-	w := &writer{public: out, tmpl: tmpl}
+	seen := filepath.Join(root, "deploy", "site", "dates.json")
+	days, err := readDates(seen)
+	if err != nil {
+		return 0, err
+	}
+	w := &writer{public: out, tmpl: tmpl, dates: days}
 	ld := func(kind string) map[string]any { return map[string]any{"@type": kind} }
 
 	home := page{site: s, Path: "/", BodyClass: "home", Script: "home",
@@ -574,9 +604,6 @@ func build(root, out string) (int, error) {
 			j := ld("TechArticle")
 			j["headline"] = d.Title
 			j["license"] = "https://opensource.org/license/mit"
-			if d.Updated != "" {
-				j["dateModified"] = d.Updated
-			}
 			p.JSONLD = j
 			if err := w.page("doc", p, func(page) string { return d.Raw }); err != nil {
 				return 0, err
@@ -591,25 +618,23 @@ func build(root, out string) (int, error) {
 
 	dir := page{site: s, Path: "/directory", Title: "What's in Craiova || Ce găsești în Craiova",
 		Description: "IT companies, computing courses, robotics teams, hackathons, coworking, coffee and cakes in Craiova, each with a source and the date it was checked. || Firme IT, facultăți, echipe de robotică, hackathoane, coworking, cafea și prăjituri în Craiova, fiecare cu sursă și data verificării.", Script: "directory"}
-	var items []any
-	for i, e := range s.Dir.Entries {
-		thing := map[string]any{"@type": map[string]string{"learn": "EducationalOrganization", "work": "Organization", "place": "LocalBusiness", "compute": "Organization", "made": "CreativeWork"}[e.Kind], "name": e.Name, "url": e.URL, "description": e.EN}
-		if e.Kind == "meet" {
-			thing["@type"] = "EventSeries"
-		}
-		if e.ID == "harvest" {
-			thing["@type"] = "CafeOrCoffeeShop"
-		}
-		if e.Where != "" && (e.Kind == "work" || e.Kind == "place" || e.Kind == "learn") {
-			thing["address"] = map[string]any{"@type": "PostalAddress", "streetAddress": e.Where, "addressLocality": "Craiova", "addressCountry": "RO"}
-		}
-		items = append(items, map[string]any{"@type": "ListItem", "position": i + 1, "item": thing})
-	}
-	j := ld("ItemList")
-	j["itemListElement"] = items
-	dir.JSONLD = j
+	dir.Head = "Craiova's IT companies, courses, events and places || Firme IT, cursuri, evenimente și locuri din Craiova"
+	dir.JSONLD, dir.Listed = ld("CollectionPage"), s.Dir.Entries
 	if err := w.page("directory", dir, twinDirectory); err != nil {
 		return 0, err
+	}
+	for _, k := range kindPages {
+		list := dir.Of(k.Kind)
+		if len(list) < enoughForAPage {
+			continue
+		}
+		p := page{site: s, Path: "/directory/" + k.Slug, Title: k.Title, Head: k.Head, Description: k.Description, Lead: k.Lead, Listed: list, KindID: k.Kind, Colour: k.Colour, JSONLD: ld("CollectionPage")}
+		if k.Kind == "place" {
+			p.Script = "posters" // for the picture of Harvest
+		}
+		if err := w.page("kind", p, twinKind); err != nil {
+			return 0, err
+		}
 	}
 
 	hall := page{site: s, Path: "/games", Title: "Sala de net, eighteen browser games and a chat || Sala de net, 18 jocuri în browser și un chat",
@@ -620,22 +645,22 @@ func build(root, out string) (int, error) {
 	}
 	for i := range s.Games {
 		g := &s.Games[i]
-		p := page{site: s, Path: "/games/" + g.ID, Title: g.EN + " || " + g.RO, Description: g.BlurbEN + " || " + g.BlurbRO,
+		p := page{site: s, Path: "/games/" + g.ID, Title: g.EN + " || " + g.RO, Head: g.EN + ", a free browser game from Craiova || " + g.RO + ", joc gratis în browser, din Craiova", Description: g.BlurbEN + " || " + g.BlurbRO,
 			Game: g, Script: "arcade", BodyClass: "arcade playing"}
 		p.JSONLD = map[string]any{"@type": []string{"VideoGame", "WebApplication"}, "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any",
 			"offers": map[string]any{"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
-		if err := w.page("game", p, nil); err != nil {
+		if err := w.page("game", p, twinGame); err != nil {
 			return 0, err
 		}
 	}
 
-	talk := page{site: s, Path: "/chat", Title: "Craiova's chat room || Chatul Craiovei", Script: "chat", BodyClass: "arcade talk",
+	talk := page{site: s, Path: "/chat", Title: "Craiova's chat room || Chatul Craiovei", Head: "Craiova chat, free and without an account || Chat Craiova, gratis și fără cont", Script: "chat", BodyClass: "arcade talk",
 		Description: "The town's chat room, and it looks like 1999. Pick a nick, talk about anything, or make a channel of your own and send people the link. No account. || Chatul orașului, ca în 1999. Alegi un nick, vorbești despre orice sau îți faci canalul tău și trimiți linkul. Fără cont."}
 	talk.JSONLD = ld("WebPage")
-	if err := w.page("chat", talk, nil); err != nil {
+	if err := w.page("chat", talk, twinChat); err != nil {
 		return 0, err
 	}
-	send := page{site: s, Path: "/contribute", Title: "Add something || Adaugă ceva", Script: "contribute",
+	send := page{site: s, Path: "/contribute", Title: "Add something || Adaugă ceva", Head: "Add a place, a company or your project in Craiova || Adaugă un loc, o firmă sau proiectul tău din Craiova", Script: "contribute",
 		Description: "Add a place, a company, an event, your project or an idea to craiova.dev. No account, and it takes a minute. || Adaugă pe craiova.dev un loc, o firmă, un eveniment, proiectul tău sau o idee. Fără cont, într-un minut."}
 	send.JSONLD = ld("WebPage")
 	if err := w.page("contribute", send, twinContribute); err != nil {
@@ -648,16 +673,16 @@ func build(root, out string) (int, error) {
 		return 0, err
 	}
 
-	loom := page{site: s, Path: "/loom", Title: "The loom || Războiul de țesut", Script: "loom",
+	loom := page{site: s, Path: "/loom", Title: "The loom || Războiul de țesut", Head: "Oltenian carpet generator, woven from your name || Generator de scoarțe oltenești din numele tău", Script: "loom",
 		Description: "Type a name and get an Oltenian carpet nobody else has. || Scrie un nume și primești o scoarță oltenească pe care n-o mai are nimeni."}
 	loom.JSONLD = ld("WebApplication")
-	if err := w.page("loom", loom, nil); err != nil {
+	if err := w.page("loom", loom, twinLoom); err != nil {
 		return 0, err
 	}
-	olt := page{site: s, Path: "/oltean", Title: "Commit like an Oltean || Commit ca-n Oltenia", Script: "oltean",
+	olt := page{site: s, Path: "/oltean", Title: "Commit like an Oltean || Commit ca-n Oltenia", Head: "Commit like an Oltean, a perfectul simplu converter || Convertor la perfectul simplu, commit ca-n Oltenia", Script: "oltean",
 		Description: "Turns \"am reparat bug-ul\" into \"reparai bug-ul\", with a Git hook that does it for you. || Face din „am reparat bug-ul” „reparai bug-ul”, cu un hook de Git care o face singur."}
 	olt.JSONLD = ld("WebApplication")
-	if err := w.page("oltean", olt, nil); err != nil {
+	if err := w.page("oltean", olt, twinOltean); err != nil {
 		return 0, err
 	}
 	lost := page{site: s, Path: "/error/404", Title: "Nothing here", Description: "This page doesn't exist.", OnlyEN: true, NoIndex: true, BodyClass: "lost", Script: "lost"}
@@ -667,11 +692,13 @@ func build(root, out string) (int, error) {
 	}
 
 	for rel, content := range map[string]string{
-		"llms.txt":    llms(s),
-		"robots.txt":  "User-agent: *\nAllow: /\n\nSitemap: " + siteURL + "/sitemap.xml\n",
-		"sitemap.xml": sitemap(s, w.urls),
-		"index.json":  index(s),
-		"term.txt":    terminal(s, root),
+		"llms.txt":                            llms(s),
+		"robots.txt":                          "User-agent: *\nAllow: /\n\nSitemap: " + siteURL + "/sitemap.xml\n",
+		"sitemap.xml":                         sitemap(w.urls),
+		"index.json":                          index(s),
+		"term.txt":                            terminal(s, root),
+		".well-known/agent-skills/index.json": agentSkills(s),
+		".well-known/ai-catalog.json":         aiCatalog(),
 	} {
 		if err := w.file(rel, content); err != nil {
 			return 0, err
@@ -681,7 +708,13 @@ func build(root, out string) (int, error) {
 	if err != nil {
 		return 0, err
 	}
-	return w.written, w.file("directory.json", string(raw)+"\n")
+	if err := w.file("directory.json", string(raw)+"\n"); err != nil {
+		return 0, err
+	}
+	if out == filepath.Join(root, "public") { // and not from the test that checks they're current
+		return w.written, os.WriteFile(seen, []byte(days.json()), 0o644)
+	}
+	return w.written, nil
 }
 
 func main() {

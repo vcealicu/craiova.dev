@@ -44,7 +44,7 @@ main[class*='bg-'] { padding-top: clamp(2.5rem, 6vw, 4.5rem); min-height: 70vh; 
 .sect h2 a { text-decoration: none; }
 .sect h2 a:hover { color: var(--hot); }
 .title { display: grid; gap: 1.2rem; margin-bottom: 3rem; }
-.title p { font-size: 1.15rem; }
+.title p { font-size: 1.15rem; } .title .up { margin-bottom: -.8rem; }
 .note { color: var(--soft); font-size: .92rem; }
 
 /* header */
@@ -103,7 +103,7 @@ main[class*='bg-'] { padding-top: clamp(2.5rem, 6vw, 4.5rem); min-height: 70vh; 
 .glyph { width: 60px; height: 60px; display: block; flex: none; }
 .rows li { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; gap: .4rem 1.4rem; padding: 1.35rem 0; align-items: start; border-top: 1px solid rgba(157, 185, 232, .35); }
 .rows li:last-child { border-bottom: 1px solid rgba(157, 185, 232, .35); }
-.rows h3 { overflow-wrap: anywhere; } .rows h3 a, .listing h3 a { text-decoration: none; } .rows h3 a:hover, .listing h3 a:hover { color: var(--hot); }
+.rows h3 { overflow-wrap: anywhere; } .rows h3 a, .listing :is(h2, h3) a { text-decoration: none; } .rows h3 a:hover, .listing :is(h2, h3) a:hover { color: var(--hot); }
 .rows p { margin: .4rem 0 0; color: var(--soft); max-width: 66ch; }
 .recipes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 2.6rem 3rem; }
 .recipes a { display: grid; gap: .7rem; text-decoration: none; align-content: start; }
@@ -169,7 +169,7 @@ main[class*='bg-'] { padding-top: clamp(2.5rem, 6vw, 4.5rem); min-height: 70vh; 
 .gaps { margin-top: 4rem; background: var(--night); color: var(--wool); padding: clamp(1.4rem, 4vw, 2.6rem); } .gaps h3, .gaps h2 { font-size: 2.2rem; margin-bottom: 1rem; }
 .gaps ul { margin-bottom: 1.6rem; } .gaps li { padding-left: 1.6em; position: relative; margin: .4em 0; max-width: 64ch; }
 .gaps li::before { content: ''; position: absolute; left: 0; top: .42em; width: 12px; height: 12px; border: 3px solid var(--mustard); transform: rotate(45deg); } .gaps p { max-width: 64ch; } .gaps p:last-child { margin: 0; }
-.kind { margin-bottom: 4rem; } .kind h2 { font-size: 2.6rem; color: var(--mustard); margin-bottom: 1rem; }
+.kind { margin-bottom: 4rem; } .kind h2 { font-size: 2.6rem; color: var(--mustard); margin-bottom: 1rem; } .kind h2 a { text-decoration: none; } .kind h2 a:hover { text-decoration: underline; }
 .listing li { display: grid; grid-template-columns: 60px minmax(0, 1fr) 7.4rem; gap: .3rem 1.4rem; padding: 1.4rem 0; border-top: 1px solid rgba(157, 185, 232, .35); scroll-margin-top: 1rem; }
 .listing li:target { background: var(--night); box-shadow: -1rem 0 0 var(--night), 1rem 0 0 var(--night); }
 .listing p { margin: .35rem 0 0; max-width: 64ch; color: var(--soft); } .listing .where { color: var(--straw); } .checked { font-size: .88rem; text-align: right; }

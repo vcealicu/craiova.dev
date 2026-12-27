@@ -35,7 +35,7 @@ cd server && go run . -static ../public       # http://127.0.0.1:48820
 On the server, as `coder`
 
 ```sh
-./deploy/deploy.sh             # pull, test, build craiovad, sync, reload nginx, check the live site
+./deploy/deploy.sh             # pull, test, build craiovad, sync, reload nginx, check the live site, tell the registry and search engines
 ./deploy/deploy.sh --no-pull   # the files that are here now
 ./deploy/deploy.sh --times     # how long each step usually takes
 ./deploy/deploy.sh --log       # the last 20 deploys and what each one brought
@@ -53,6 +53,7 @@ The service is a systemd user unit (`systemctl --user status craiova-dev`). Its 
 | `reports.jsonl` | Reports from the chat, each with the last 20 lines of its channel. They're on `/review` too, where you can delete them |
 | `submissions/` | What people sent in, one JSON file each |
 | `op.key` | The key that makes you an operator in the chat, made on first start |
+| `registry.key` | The key that proves to the MCP registry that this is craiova.dev, made by the first deploy. `registry.pub` is its public half, which is on the site |
 | `blocked.txt` | Optional. Words nobody may use in the chat, one on a line |
 
 Back up that folder. What people say in the chat isn't in it, except for the 20 lines that go with a report.
@@ -88,7 +89,9 @@ review decline 3fa1c09b "we have one"     # the sender can read why
 
 Then read the diff, build the pages, commit and deploy. Once it's deployed, an entry isn't listed twice.
 
-**The pictures.** After adding a skill or a cookbook, draw its share image with `python3 tools/og.py` while the local server is running, then build the pages again. After changing the logo, `node tools/art.mjs` and `python3 tools/logo.py`.
+**Being found.** The last step of a deploy puts the MCP server in the [official registry](https://registry.modelcontextprotocol.io) under `dev.craiova/craiova`, if this version isn't there yet. After changing the tools, raise `mcpVersion` in `server/mcp.go`, because the registry takes each version once. The same step tells [IndexNow](https://www.indexnow.org) which pages have new text, for Bing and a few others. Neither can fail a deploy. Google reads `sitemap.xml`, where every page has the day its text last changed. Those days are in `deploy/site/dates.json`, which the page builder keeps.
+
+**The pictures.** After adding a skill, a cookbook or a kind of entry with a page of its own, draw its share image with `python3 tools/og.py` while the local server is running, then build the pages again. After changing the logo, `node tools/art.mjs` and `python3 tools/logo.py`.
 
 ## Contribute
 

@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:craiova.dev:mcp:craiova",
+      "type": "application/mcp-server-card+json",
+      "url": "https://www.craiova.dev/mcp/server-card"
+    }
+  ],
+  "specVersion": "1.0"
+}

@@ -21,7 +21,7 @@
       "title": "One URL for people, agents and curl"
     },
     {
-      "description": "Streamable HTTP, stateless, no SDK. Under 150 lines, one tool included.",
+      "description": "Streamable HTTP, stateless, no SDK. Speaks the July 2026 protocol and the older ones, in under 200 lines with one tool.",
       "slug": "mcp-server-stdlib-go",
       "title": "An MCP server in standard library Go"
     },

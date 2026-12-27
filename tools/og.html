@@ -16,6 +16,7 @@ body { background: #333; overflow: visible; }
 import { glyph, carpet, paint } from '/js/kilim.js';
 import { Town, craiovaClock } from '/js/town.js';
 const idx = await fetch('/index.json').then((r) => r.json());
+const dir = await fetch('/directory.json').then((r) => r.json());
 const el = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); document.body.append(t.content.firstChild); return document.body.lastElementChild; };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const logo = (light) => `<img class="logo" src="/img/${light ? 'logo-dark' : 'logo'}.svg">`;
@@ -31,6 +32,15 @@ const words = (id, bg, title, text, art = '', cls = '') => el(`<div class="card 
 for (const [p, l] of [['', (a) => a], ['ro-', (a, b) => b]]) {
   town(p + 'home', 'craiova.dev', l('Who builds software in Craiova, where to learn, where to meet and where to sit with a laptop. And eighteen games.', 'Cine face software în Craiova, unde înveți, unde te întâlnești cu alții și unde stai cu laptopul. Plus 18 jocuri.'), 640, 'dusk');
   town(p + 'directory', l("Who's here", 'Cine e pe aici'), l('Who builds software in Craiova, and the best place to do it.', 'Cine face software în Craiova și cel mai bun loc în care să-l faci.'), 880, 'night');
+  for (const [slug, kind, bg, title, text] of [
+    ['companies', 'work', 'indigo', l('IT companies in Craiova', 'Firme IT din Craiova'), l('Who writes software here, with addresses, links and sources.', 'Cine face software aici, cu adrese, linkuri și surse.')],
+    ['learn', 'learn', 'leek', l('Learn computing in Craiova', 'Unde înveți informatică'), l('The university, a free summer school and the robotics teams.', 'Universitatea din Craiova, o școală de vară gratuită și echipele de robotică.')],
+    ['events', 'meet', 'madder', l('Tech events in Craiova', 'Evenimente IT în Craiova'), l('The hackathon, the robotics regional and the AI evening.', 'Hackathonul, regionala de robotică și seara de AI.')],
+    ['places', 'place', 'night', l('Where to sit in Craiova', 'Unde stai în Craiova'), l('Coffee, cakes, coworking and the best place to code.', 'Cafea, prăjituri, coworking și cel mai bun loc de scris cod.')],
+    ['projects', 'made', 'indigo', l('Made in Craiova', 'Făcute în Craiova'), l('From a festival app written in 24 hours to an electric train.', 'De la o aplicație scrisă în 24 de ore până la un tren electric.')]]) {
+    const k = words(`${p}directory-${slug}`, bg, title, text, '<div class="g" style="display:grid;grid-template-columns:1fr 1fr;gap:16px"></div>'); const es = dir.entries.filter((e) => e.kind === kind);
+    k.querySelector('.in').style.width = '590px'; es.slice(0, es.length < 4 ? 2 : 4).forEach((e) => { const x = document.createElement('canvas'); paint(x, glyph(e.id), 13); k.querySelector('.g').append(x); });
+  }
   let c = words(p + 'skills', 'indigo', l('Skills for your agent', 'Skill-uri pentru agentul tău'), l('Markdown files that tell an AI agent how to do a job.', 'Fișiere Markdown care îi spun unui agent AI cum să facă o treabă.'), '<div class="g" style="display:grid;grid-template-columns:1fr 1fr;gap:16px"></div>'); idx.skills.slice(0, 4).forEach((d) => { const k = document.createElement('canvas'); paint(k, glyph(d.slug), 13); c.querySelector('.g').append(k); });
   c = words(p + 'cookbooks', 'wool', l('Cookbooks', 'Rețete'), l('Setups with every command in them, from deploying without sudo to running local models.', 'Instalări cu toate comenzile, de la deploy fără sudo la modele locale.'), '<div class="g" style="display:grid;grid-template-columns:1fr 1fr;gap:16px"></div>'); idx.cookbooks.slice(0, 4).forEach((d) => { const k = document.createElement('canvas'); paint(k, glyph(d.slug), 13); c.querySelector('.g').append(k); });
   words(p + 'games', 'madder', 'Sala de net', l('An internet café with eighteen arcade games, leaderboards and #craiova.', 'O sală de net cu 18 jocuri arcade, clasamente și #craiova.'), `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${idx.games.map((g) => `<canvas data-poster="${poster(g.id)}" width="96" height="72" style="width:190px"></canvas>`).join('')}</div>`).querySelector('.in').style.width = '500px';

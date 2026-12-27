@@ -1,16 +1,26 @@
 # craiova.dev
 
-> The developer and AI directory for Craiova, Romania: who builds software here, where to learn and where to meet. Also games, a chat, and skills and cookbooks anyone can add to. Free, MIT, no sign-in.
+> Craiova, a city in Romania, and the people who build things there: IT companies, courses, robotics teams, events, coworking, coffee and cakes. Also games, a chat, and agent skills and cookbooks anyone can add to. Free, MIT, no sign-in.
 
-Every page has a Markdown twin at the same address with .md on the end, and answers with it when asked for text/markdown.
+Every page linked here has a Markdown copy at the same address with .md on the end, and answers with it when asked for text/markdown. The front page's is https://www.craiova.dev/index.md. Romanian versions start with /ro/. Skills and cookbooks are in English only.
 
 ## Craiova
 
-- [Directory](https://www.craiova.dev/directory.md): companies, courses, robotics teams, events, desks and compute in Craiova, with a source and a checked date each
-- [Directory as JSON](https://www.craiova.dev/directory.json): the same, for programs
-- [MCP server](https://www.craiova.dev/mcp): Streamable HTTP, no sign-in. Search the directory, read a skill or cookbook, submit work, turn a commit message into Oltenian
-- [Contribute](https://www.craiova.dev/contribute.md): send in a skill, a cookbook or a directory entry, over the API or MCP. A person reviews it
-- [Commit converter](https://www.craiova.dev/api/oltean?t=am%20reparat%20bug-ul): GET with the text in t, JSON back
+- [Directory](https://www.craiova.dev/directory.md): all 28 entries, with a source and the date each was checked
+- [Directory as JSON](https://www.craiova.dev/directory.json): the same, for programs, in English and Romanian
+- [IT companies in Craiova](https://www.craiova.dev/directory/companies.md): Who writes software here, from Oxygen XML Editor and Advanced Installer to the electronics in cars and locomotives.
+- [Where to learn computing in Craiova](https://www.craiova.dev/directory/learn.md): Two places at the university, a free summer school, practice for students and the robotics teams in the high schools.
+- [Tech events in Craiova](https://www.craiova.dev/directory/events.md): The hackathon, the school robotics regional and the AI evening. Dates move, so look at the link before you set off.
+- [Where to sit in Craiova](https://www.craiova.dev/directory/places.md): Coffee, cakes, coworking and the office park. Where to sit with a laptop, and where to take a break from it.
+- [Made in Craiova](https://www.craiova.dev/directory/projects.md): From a festival app written in 24 hours to an electric train.
+
+## For agents
+
+- [MCP server](https://www.craiova.dev/mcp): Streamable HTTP, no sign-in. Search the directory, read any page, send something in, turn a commit message into Oltenian
+- [MCP server card](https://www.craiova.dev/mcp/server-card): its name, version and protocol versions, as JSON
+- [Agent skills index](https://www.craiova.dev/.well-known/agent-skills/index.json): every skill with its SKILL.md and a digest
+- [Contribute](https://www.craiova.dev/contribute.md): send in a place, a project, a correction, a skill or a cookbook, over the API or MCP. A person reviews it
+- [Commit converter](https://www.craiova.dev/oltean.md): GET with the text in t, JSON back
 
 ## Skills
 
@@ -27,12 +37,12 @@ Every page has a Markdown twin at the same address with .md on the end, and answ
 - [Deploy a Go service without sudo](https://www.craiova.dev/cookbooks/go-service-no-sudo.md): One script, one unprivileged user, a systemd user unit and an nginx config that puts itself back when it's broken.
 - [Thirty local models on one 128 GB box](https://www.craiova.dev/cookbooks/local-models-strix-halo.md): llama.cpp over Vulkan on a Ryzen AI Max+ 395, one server that loads whichever model you ask for.
 - [One URL for people, agents and curl](https://www.craiova.dev/cookbooks/markdown-for-agents.md): The same address answers with HTML, Markdown or coloured text, depending on who asks.
-- [An MCP server in standard library Go](https://www.craiova.dev/cookbooks/mcp-server-stdlib-go.md): Streamable HTTP, stateless, no SDK. Under 150 lines, one tool included.
+- [An MCP server in standard library Go](https://www.craiova.dev/cookbooks/mcp-server-stdlib-go.md): Streamable HTTP, stateless, no SDK. Speaks the July 2026 protocol and the older ones, in under 200 lines with one tool.
 - [Run code a model wrote](https://www.craiova.dev/cookbooks/sandbox-model-code.md): One systemd unit gives a program its own user, no network and a time limit. No Docker, no VM.
 
 ## For people
 
-- [Games](https://www.craiova.dev/games): eighteen of them
-- [Chat](https://www.craiova.dev/chat): the town's chat room, with channels anyone can make
-- [The loom](https://www.craiova.dev/loom): a carpet from any words
+- [Games](https://www.craiova.dev/games.md): 18 of them, in the browser
+- [Chat](https://www.craiova.dev/chat.md): the town's chat room, with channels anyone can make
+- [The loom](https://www.craiova.dev/loom.md): an Oltenian carpet from any words
 - [Repository](https://github.com/vcealicu/craiova.dev): add an entry with a pull request
