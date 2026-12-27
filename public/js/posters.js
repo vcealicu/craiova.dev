@@ -1,6 +1,7 @@
 // Little woven scenes for the game list and the café, drawn once from the same sprites.
 import { colour, MOTIF } from './kilim.js';
 import { SPRITE, sprite, tram } from './sprites.js';
+import { horse, drawHorse } from './horse.js';
 import { write, width } from './font.js';
 import { portrait } from './games/perechi.js';
 
@@ -45,6 +46,11 @@ const POSTER = {
   pilot(g, R, put) {
     ['#4a6fc4', '#6b90dc', '#9db9e8', '#cfdcf5'].forEach((c, i) => R(0, i * 14, 96, 15, c)); R(76, 6, 10, 10, 'w'); for (const [x, y, w] of [[6, 10, 22], [58, 24, 18]]) { R(x, y, w, 4, 'o'); R(x + 4, y - 3, w - 9, 3, 'o'); } for (let i = 0; i < 8; i++) R(i * 13, 50 - (i * 7) % 12, 10, 20, '#7f9fd8'); R(0, 54, 96, 18, 'g'); R(0, 56, 96, 9, '#59638f'); for (let x = 2; x < 96; x += 14) R(x, 60, 7, 1, 'o'); for (let i = 0; i < 3; i++) { R(66 + i * 9, 49, 7, 5, 'o'); R(72 + i * 9, 48, 3, 3, 'k'); R(67 + i * 9, 54, 1, 2, 'k'); R(71 + i * 9, 54, 1, 2, 'k'); }
     const X = 14, y = 26; R(X, y, 4, 9, 'm'); R(X + 3, y + 3, 4, 6, 'm'); R(X + 2, y + 8, 44, 7, 'o'); R(X + 44, y + 10, 6, 5, 'o'); R(X + 40, y + 9, 5, 3, 'k'); R(X + 2, y + 13, 47, 1, 'y'); for (let i = 0; i < 9; i++) R(X + 8 + i * 3, y + 10, 1, 1, 'n'); for (let i = 0; i < 8; i++) R(X + 16 - i, y + 14 + i, 12, 1, 'a'); R(X + 20, y + 16, 9, 4, '#7d86ad'); R(X + 10, y + 16, 1, 5, 'k'); R(X + 8, y + 20, 4, 4, 'k'); R(X + 38, y + 15, 1, 5, 'k'); R(X + 36, y + 19, 4, 4, 'k'); write(g, 'CRAIOVA', 34, 67, colour('w'));
+  },
+  polo(g, R) {
+    ['#5d6ea6', '#8f86ad', '#c99a9c', '#eab07a', '#f8d083'].forEach((c, i) => R(0, i * 5, 96, 5, c)); R(66, 13, 11, 7, '#ffe9b0'); R(68, 11, 7, 11, '#ffe9b0'); for (let x = 0; x < 96; x += 3) R(x, 21 - Math.round(Math.sin(x / 15) * 3), 3, 12, '#6d7399');
+    R(0, 20, 34, 13, '#ddd1b4'); R(0, 19, 34, 4, '#fbf5e4'); for (let x = 0; x < 34; x += 8) R(x, 19, 1, 14, '#b9ab8c'); for (let r = 0; r < 2; r++) for (let x = 0; x < 6; x++) R(62 + x * 5.5, 22 + r * 5, 4, 4, ['r', 'y', 'b', 'v', '#e8762c'][(x * 3 + r) % 5]); R(0, 31, 96, 41, '#a98a68'); R(0, 29, 96, 2, 'o'); R(0, 33, 96, 1, 'o'); for (let x = 6; x < 96; x += 18) R(x, 28, 2, 9, 'o');
+    R(68, 54, 24, 2, 'rgba(30,18,20,.32)'); drawHorse(R, horse('morita', 'r', 1, 0), 72, 55, true); R(18, 68, 28, 3, 'rgba(30,18,20,.32)'); drawHorse(R, horse('colonel', 'r', 3, 3), 32, 70); R(52, 65, 5, 3, 'o'); R(53, 64, 3, 5, 'o');
   },
   gropi(g, R, put) {
     R(0, 0, 96, 72, '#59638f'); R(0, 0, 13, 72, 'g'); R(83, 0, 13, 72, 'm'); for (let y = 2; y < 72; y += 6) R(83, y, 13, 1, 'k'); for (let y = 4; y < 72; y += 9) for (const x of [2, 6, 10]) { R(x, y, 1, 4, 'l'); R(x, y + 4, 1, 2, 'o'); } R(13, 0, 3, 72, '#d9ccba'); R(80, 0, 3, 72, '#d9ccba');

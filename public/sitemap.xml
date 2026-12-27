@@ -333,6 +333,22 @@
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-pilot.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.craiova.dev/games/polo</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/polo"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/polo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/polo"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-polo.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/polo</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/polo"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/polo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/polo"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-polo.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.craiova.dev/games/gropi</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/gropi"/>

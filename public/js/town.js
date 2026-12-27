@@ -3,6 +3,7 @@
 import { colour, rng, MOTIF } from './kilim.js';
 import { SPRITE, sprite, tram } from './sprites.js';
 import { write, width } from './font.js';
+import { horse, drawHorse } from './horse.js';
 
 export const WORLD = 1800;
 const FOOT = 13; // how far below the buildings people walk
@@ -41,6 +42,7 @@ export const PLACES = [
   { id: 'market', x: 1072, at: 1062, top: 52, href: '/games/prazul', en: 'The Leek', ro: 'Prazul', en2: 'a game, in the market', ro2: 'un joc, în piață' },
   { id: 'net', x: 1222, at: 1196, top: 112, href: '/games', en: 'Games', ro: 'Jocuri', en2: 'at the Sala de net', ro2: 'la Sala de net' },
   { id: 'toni', x: 1326, at: 1326, top: 50, href: '/games/toni', en: 'Toni vs. Every Boss', ro: 'Toni și toți boșii', en2: 'a game, on Calea București', ro2: 'un joc, pe Calea București' },
+  { id: 'polo', x: 1392, at: 1392, top: 26, href: '/games/polo', en: 'Colonel and Morita', ro: 'Colonel și Morita', en2: 'a game of polo, with Tea and Ana', ro2: 'un joc de polo, cu Tea și Ana' },
   { id: 'park', x: 1572, at: 1572, top: 74, href: '/games/podul', en: 'Friday Deploy', ro: 'Deploy de vineri', en2: 'a game, on the bridge in Romanescu Park', ro2: 'un joc, pe podul din Parcul Romanescu' },
   { id: 'pilot', x: 1754, at: 1762, top: 58, href: '/games/pilot', en: 'Ionuț Is Landing', ro: 'Aterizează Ionuț', en2: 'a game, on the way to the airport', ro2: 'un joc, spre aeroport' },
 ];
@@ -58,10 +60,12 @@ export const FOLK = [
   { who: 'bunica', x: 1028, en: 'Did you buy leeks, dear? You did not.', ro: 'Luași praz, mamă? Nu luași.' },
   { who: 'gamer', x: 1262, en: 'One more hour. I said that yesterday.', ro: 'Încă o oră. Așa zisei și ieri.' },
   { who: 'toni', x: 1318, en: "I didn't fall. I dodged.", ro: 'Nu căzui. Mă ferii.' },
+  { who: 'colonel', x: 1376, en: "(He's looking at your leek.)", ro: '(Se uită la prazul tău.)' },
+  { who: 'morita', x: 1414, en: "(She's looking at Colonel's carrot.)", ro: '(Se uită la morcovul lui Colonel.)' },
   { who: 'ionut', x: 1770, en: 'They clapped yesterday. All of them.', ro: 'Ieri aplaudară. Toți.' },
   { who: 'swan', x: 1590, en: '', ro: '' },
 ];
-export const LEEKS = [34, 368, 560, 776, 1132, 1352, 1640];
+export const LEEKS = [34, 368, 560, 776, 1132, 1340, 1640];
 
 function layer(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
 
@@ -281,6 +285,7 @@ export class Town {
     for (const f of FOLK) {
       if (f.who === 'swan') put(SPRITE.swan, 1540 + Math.sin(t / 200) * 40, G - 1 + ((t >> 5) & 1), Math.cos(t / 200) > 0);
       else if (f.who === 'cat') put((t >> 7) % 3 ? SPRITE.catSit : SPRITE.cat, f.x - 5, G + FOOT - 9, this.x > f.x);
+      else if (f.who === 'colonel' || f.who === 'morita') { const left = this.x < f.x; drawHorse((x, y, w, h, c) => { g.fillStyle = colour(c); g.fillRect(x, y, w, h); }, horse(f.who, 'r', -1, -1), Math.round(f.x) - cam, G + 6 - ((t + f.x) >> 6) % 7 % 2, left); }
       else put(SPRITE[f.who], f.x - 5, G + FOOT - 16 - (((t + f.x) >> 5) % 9 === 0 ? 1 : 0), this.x < f.x);
     }
     for (let i = 0; i < 3; i++) put(SPRITE.pigeon, 804 + i * 13 + ((t >> 5) + i * 3) % 4, G + 8 - (((t >> 4) + i) % 7 === 0 ? 1 : 0), i % 2);

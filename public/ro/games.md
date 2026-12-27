@@ -9,6 +9,7 @@ O sală de net din Craiova anului 1999. Jocurile merg în browser, gratis și f�
 - [Garda de noapte](https://www.craiova.dev/ro/games/garda): Liliana și Costin sunt amândoi doctori și amândoi de gardă. Doi pacienți, două inimi, și niciodată nu bat la fel.
 - [Două minute, doctore](https://www.craiova.dev/ro/games/ana): Ana e reprezentant medical și n-are nevoie decât de două minute cu doctorul. Coada stă de la șase și mai ridică ochii.
 - [Aterizează Ionuț](https://www.craiova.dev/ro/games/pilot): Ionuț pleacă din Craiova și se întoarce. Așteaptă să plece oile de pe pistă, decolează, ai grijă la berze și pune-l jos ușor.
+- [Colonel și Morita](https://www.craiova.dev/ro/games/polo): Tea îl călărește pe Colonel, cal de sport unguresc, maro închis. Ana o călărește pe Morita, iapă de polo de la Singureni, aproape albă. Alegi unul, iar celălalt joacă în echipa ta.
 - [Gropi](https://www.craiova.dev/ro/games/gropi): Strada fu reparată săptămâna trecută și e iar plină de gropi. Ai o Dacie, un tort pe bancheta din spate și pe cineva care îl așteaptă.
 - [Bug-uri în producție](https://www.craiova.dev/ro/games/bugs): Ies din servere și le atingi până nu ajung la client. De pisică nu te lega.
 - [Cobilița](https://www.craiova.dev/ro/games/cobilita): Două coșuri la cobiliță și toată grădina pică deodată. Praji, gutui, ardei, prinde ce poți.
