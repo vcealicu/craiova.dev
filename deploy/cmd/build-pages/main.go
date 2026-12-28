@@ -89,6 +89,12 @@ type game struct {
 }
 
 var games = []game{
+	{"colinde", "Here Come the Carolers", "Vin colindătorii",
+		"A dinosaur is running home through Craiova with the shopping, and there's a whole band of carolers after him. They know all the verses.",
+		"Un dinozaur fuge spre casă prin Craiova, cu cumpărăturile, și are după el o ceată întreagă de colindători. Știu toate strofele.",
+		"Tap or Space to jump, and hold for a higher one. Pull down or press the down arrow to duck. A second tap in the air throws a covrig, and that keeps them busy. Tripping doesn't end it, it only lets them get closer.",
+		"Atingi sau apeși Space ca să sari, iar dacă ții apăsat sari mai sus. Tragi în jos sau apeși săgeata în jos ca să te apleci. A doua atingere în aer aruncă un covrig și îi ține ocupați. Dacă te împiedici nu se termină, doar se apropie.",
+		"points", "puncte"},
 	{"suveica", "Suveica", "Suveica",
 		"You're the shuttle on a loom. Make up a pattern, then weave its opposite, row after row. Your pattern is also the tune.",
 		"Ești suveica de la război. Faci un model, apoi îl țeși invers, rând după rând. Modelul tău e și melodia.",
@@ -193,11 +199,11 @@ var games = []game{
 		"Atinge o tejghea ca să trimiți cafeaua pe ea, sau folosește sus, jos și Space. X2 vrea două. Cana pe care n-o prinde nimeni ajunge pe jos.",
 		"coffees", "cafele"},
 	{"monolitul", "Break the Monolith", "Spărsei monolitul",
-		"Somebody wrote it in 2009 and everybody's afraid of it. Take it apart one module at a time.",
-		"Cineva îl scrise în 2009 și toți se tem de el. Desfă-l modul cu modul.",
-		"Mouse, finger or left and right. Catch SPLIT for more balls and SCALE for a wider paddle.",
-		"Mouse, deget sau stânga și dreapta. Prinde SPLIT pentru mai multe mingi și SCALE pentru o paletă mai lată.",
-		"modules", "module"},
+		"Somebody wrote it in 2009 and everybody's afraid of it. It has a heart, and when that goes the rest comes down too.",
+		"Cineva îl scrise în 2009 și toți se tem de el. Are o inimă, iar când cedează cade și restul.",
+		"Mouse, finger or left and right. JARs explode, CRON brings modules back and bugs slow you down. When the bar on top is full, tap or press Space for a git push -f.",
+		"Mouse, deget sau stânga și dreapta. JAR explodează, CRON aduce modulele înapoi, iar bug-urile te încetinesc. Când se umple bara de sus, atingi sau apeși Space pentru un git push -f.",
+		"points", "puncte"},
 	{"blocul", "Block of Flats", "Blocul",
 		"Drop each floor on the one below. Whatever sticks out gets cut off, and the next floor has to fit on what's left.",
 		"Lasă fiecare etaj peste cel de dedesubt. Ce iese în afară se taie, iar următorul trebuie să încapă pe ce rămâne.",
@@ -588,7 +594,7 @@ func build(root, out string) (int, error) {
 
 	home := page{site: s, Path: "/", BodyClass: "home", Script: "home",
 		Title:       "craiova.dev, the developer and AI directory for Craiova || craiova.dev, directorul de programatori și AI din Craiova",
-		Description: "Who builds software in Craiova, Romania, where to learn, meet and sit with a laptop, a bit of history, a chat, twenty games and skills for your AI agent. || Cine face software în Craiova, unde înveți, unde te întâlnești cu alții și unde stai cu laptopul. Plus istorie, chat, 20 de jocuri și skill-uri pentru agentul tău."}
+		Description: "Who builds software in Craiova, Romania, where to learn, meet and sit with a laptop, a bit of history, a chat, twenty-one games and skills for your AI agent. || Cine face software în Craiova, unde înveți, unde te întâlnești cu alții și unde stai cu laptopul. Plus istorie, chat, 21 de jocuri și skill-uri pentru agentul tău."}
 	if err := w.page("home", home, twinHome); err != nil {
 		return 0, err
 	}
@@ -649,8 +655,8 @@ func build(root, out string) (int, error) {
 		}
 	}
 
-	hall := page{site: s, Path: "/games", Title: "Sala de net, twenty browser games and a chat || Sala de net, 20 de jocuri în browser și un chat",
-		Description: "An internet café from Craiova in 1999, with twenty arcade games, leaderboards and the #craiova chat channel. Free, no account. || O sală de net din Craiova anului 1999, cu 20 de jocuri arcade, clasamente și canalul #craiova. Gratis și fără cont.", Script: "games", BodyClass: "arcade"}
+	hall := page{site: s, Path: "/games", Title: "Sala de net, twenty-one browser games and a chat || Sala de net, 21 de jocuri în browser și un chat",
+		Description: "An internet café from Craiova in 1999, with twenty-one arcade games, leaderboards and the #craiova chat channel. Free, no account. || O sală de net din Craiova anului 1999, cu 21 de jocuri arcade, clasamente și canalul #craiova. Gratis și fără cont.", Script: "games", BodyClass: "arcade"}
 	hall.JSONLD = ld("CollectionPage")
 	if err := w.page("games", hall, twinGames); err != nil {
 		return 0, err

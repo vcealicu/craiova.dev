@@ -33,6 +33,17 @@
   ],
   "games": [
     {
+      "id": "colinde",
+      "en": "Here Come the Carolers",
+      "ro": "Vin colindătorii",
+      "blurb_en": "A dinosaur is running home through Craiova with the shopping, and there's a whole band of carolers after him. They know all the verses.",
+      "blurb_ro": "Un dinozaur fuge spre casă prin Craiova, cu cumpărăturile, și are după el o ceată întreagă de colindători. Știu toate strofele.",
+      "how_en": "Tap or Space to jump, and hold for a higher one. Pull down or press the down arrow to duck. A second tap in the air throws a covrig, and that keeps them busy. Tripping doesn't end it, it only lets them get closer.",
+      "how_ro": "Atingi sau apeși Space ca să sari, iar dacă ții apăsat sari mai sus. Tragi în jos sau apeși săgeata în jos ca să te apleci. A doua atingere în aer aruncă un covrig și îi ține ocupați. Dacă te împiedici nu se termină, doar se apropie.",
+      "unit_en": "points",
+      "unit_ro": "puncte"
+    },
+    {
       "id": "suveica",
       "en": "Suveica",
       "ro": "Suveica",
@@ -223,12 +234,12 @@
       "id": "monolitul",
       "en": "Break the Monolith",
       "ro": "Spărsei monolitul",
-      "blurb_en": "Somebody wrote it in 2009 and everybody's afraid of it. Take it apart one module at a time.",
-      "blurb_ro": "Cineva îl scrise în 2009 și toți se tem de el. Desfă-l modul cu modul.",
-      "how_en": "Mouse, finger or left and right. Catch SPLIT for more balls and SCALE for a wider paddle.",
-      "how_ro": "Mouse, deget sau stânga și dreapta. Prinde SPLIT pentru mai multe mingi și SCALE pentru o paletă mai lată.",
-      "unit_en": "modules",
-      "unit_ro": "module"
+      "blurb_en": "Somebody wrote it in 2009 and everybody's afraid of it. It has a heart, and when that goes the rest comes down too.",
+      "blurb_ro": "Cineva îl scrise în 2009 și toți se tem de el. Are o inimă, iar când cedează cade și restul.",
+      "how_en": "Mouse, finger or left and right. JARs explode, CRON brings modules back and bugs slow you down. When the bar on top is full, tap or press Space for a git push -f.",
+      "how_ro": "Mouse, deget sau stânga și dreapta. JAR explodează, CRON aduce modulele înapoi, iar bug-urile te încetinesc. Când se umple bara de sus, atingi sau apeși Space pentru un git push -f.",
+      "unit_en": "points",
+      "unit_ro": "puncte"
     },
     {
       "id": "blocul",

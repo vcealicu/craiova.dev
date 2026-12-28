@@ -23,6 +23,7 @@ Cine face software în Craiova, unde înveți și unde te întâlnești cu alți
 
 ## Jocuri
 
+- [Vin colindătorii](https://www.craiova.dev/ro/games/colinde): Un dinozaur fuge spre casă prin Craiova, cu cumpărăturile, și are după el o ceată întreagă de colindători. Știu toate strofele.
 - [Suveica](https://www.craiova.dev/ro/games/suveica): Ești suveica de la război. Faci un model, apoi îl țeși invers, rând după rând. Modelul tău e și melodia.
 - [Tiramisarie](https://www.craiova.dev/ro/games/tiramisu): Alin are coadă la tejghea. Înmoaie pișcoturile, întinde crema, dă cu cacao și vezi să nu-ți cadă ceva în cafea.
 - [Cine-i mai ortodox](https://www.craiova.dev/ro/games/ortodox): Robert, Paul și Alin nu cad de acord, așa că o rezolvă ca în 1992. Cafea, câini, torturi și păr din Turcia. La capăt așteaptă bunica.
@@ -40,7 +41,7 @@ Cine face software în Craiova, unde înveți și unde te întâlnești cu alți
 - [Eliberați linia](https://www.craiova.dev/ro/games/tramvaiul): Conduci tramvaiul. Nu poți ocoli o mașină parcată pe șine, dar ai clopoțel.
 - [Făcui!](https://www.craiova.dev/ro/games/facui): Commit-urile coboară pe război în româna de la București. Scrie-le cum zicem noi, până nu ajung jos.
 - [Coadă la Harvest](https://www.craiova.dev/ro/games/harvest): Patru tejghele, mulți programatori și un singur barista. Dă-i fiecăruia o cafea până nu ajunge la capătul barului.
-- [Spărsei monolitul](https://www.craiova.dev/ro/games/monolitul): Cineva îl scrise în 2009 și toți se tem de el. Desfă-l modul cu modul.
+- [Spărsei monolitul](https://www.craiova.dev/ro/games/monolitul): Cineva îl scrise în 2009 și toți se tem de el. Are o inimă, iar când cedează cade și restul.
 - [Blocul](https://www.craiova.dev/ro/games/blocul): Lasă fiecare etaj peste cel de dedesubt. Ce iese în afară se taie, iar următorul trebuie să încapă pe ce rămâne.
 - [Calea București](https://www.craiova.dev/ro/games/pisica): Ești o pisică și mâncarea e peste drum. Când ajungi, mâncarea e pe partea cealaltă.
 

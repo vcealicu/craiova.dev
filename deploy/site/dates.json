@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "7439207928e8",
-  "date": "2026-12-27"
+  "hash": "dc5b5aa7cb6a",
+  "date": "2026-12-28"
  },
  "/chat": {
   "hash": "f3b4acd1ad01",
@@ -64,8 +64,8 @@
   "date": "2026-12-27"
  },
  "/games": {
-  "hash": "92b244aed351",
-  "date": "2026-12-27"
+  "hash": "15eb06861f05",
+  "date": "2026-12-28"
  },
  "/games/ana": {
   "hash": "d4be404447cd",
@@ -82,6 +82,10 @@
  "/games/cobilita": {
   "hash": "868ac48654eb",
   "date": "2026-12-27"
+ },
+ "/games/colinde": {
+  "hash": "c8123ae67a63",
+  "date": "2026-12-28"
  },
  "/games/facui": {
   "hash": "6f070c5de0be",
@@ -100,8 +104,8 @@
   "date": "2026-12-27"
  },
  "/games/monolitul": {
-  "hash": "826cb8e9b48b",
-  "date": "2026-12-27"
+  "hash": "ada26cf1b920",
+  "date": "2026-12-28"
  },
  "/games/ortodox": {
   "hash": "98ff0cec1b59",
@@ -156,8 +160,8 @@
   "date": "2026-12-27"
  },
  "/ro/": {
-  "hash": "729541a7c8da",
-  "date": "2026-12-27"
+  "hash": "2dfcd533e26c",
+  "date": "2026-12-28"
  },
  "/ro/chat": {
   "hash": "df0193c8a481",
@@ -196,8 +200,8 @@
   "date": "2026-12-27"
  },
  "/ro/games": {
-  "hash": "334c61f534c0",
-  "date": "2026-12-27"
+  "hash": "7f1f660150ed",
+  "date": "2026-12-28"
  },
  "/ro/games/ana": {
   "hash": "abf97ec470ef",
@@ -214,6 +218,10 @@
  "/ro/games/cobilita": {
   "hash": "754af173a1c9",
   "date": "2026-12-27"
+ },
+ "/ro/games/colinde": {
+  "hash": "98cd2bad02c6",
+  "date": "2026-12-28"
  },
  "/ro/games/facui": {
   "hash": "dd1781ca41f3",
@@ -232,8 +240,8 @@
   "date": "2026-12-27"
  },
  "/ro/games/monolitul": {
-  "hash": "432abe612f1e",
-  "date": "2026-12-27"
+  "hash": "21e8a96d8dc7",
+  "date": "2026-12-28"
  },
  "/ro/games/ortodox": {
   "hash": "399d2911f026",
