@@ -34,6 +34,7 @@ export const PLACES = [
   { id: 'ana', x: 330, at: 322, top: 26, href: '/games/ana', en: 'Two Minutes, Doctor', ro: 'Două minute, doctore', en2: 'a game, with Ana', ro2: 'un joc, cu Ana' },
   { id: 'ace', x: 392, at: 392, top: 100, href: '/skills', en: 'Skills', ro: 'Skill-uri', en2: 'at ACE, the computing faculty', ro2: 'la ACE' },
   { id: 'stop', x: 512, at: 512, top: 40, href: '/games/tramvaiul', en: 'Clear the Line', ro: 'Eliberați linia', en2: 'a game about the tram', ro2: 'un joc cu tramvaiul' },
+  { id: 'colinde', x: 574, at: 574, top: 62, href: '/games/colinde', en: 'Here Come the Carolers', ro: 'Vin colindătorii', en2: 'a game, with a dinosaur in a hurry', ro2: 'un joc, cu un dinozaur grăbit' },
   { id: 'loom', x: 640, at: 640, top: 82, href: '/loom', en: 'The loom', ro: 'Războiul de țesut', en2: 'in Casa Băniei', ro2: 'la Casa Băniei' },
   { id: 'tiramisarie', x: 810, at: 814, top: 44, href: '/games/tiramisu', en: 'Tiramisarie', ro: 'Tiramisarie', en2: 'a game, at Alin\'s', ro2: 'un joc, la Alin' },
   { id: 'harvest', x: 868, at: 868, top: 86, href: '/directory#harvest', en: 'Harvest Coffee', ro: 'Harvest Coffee', en2: 'the best place to code', ro2: 'cel mai bun loc în care să scrii cod' },
@@ -53,6 +54,7 @@ export const FOLK = [
   { who: 'costin', x: 298, en: "It isn't the draught. It's never the draught.", ro: 'Nu e de la curent. Niciodată nu e de la curent.' },
   { who: 'ana', x: 322, en: 'Two minutes. Three at most.', ro: 'Două minute. Hai, trei.' },
   { who: 'student', x: 350, en: 'It compiled first time. Now I trust it less.', ro: 'Compilă din prima. Acum am și mai puțină încredere.' },
+  { who: 'dino', x: 574, en: "I'm not home. If they ask, I'm not home.", ro: 'Nu sunt acasă. Dacă întreabă, nu sunt acasă.' },
   { who: 'cat', x: 722, en: 'Miau.', ro: 'Miau.' },
   { who: 'alin', x: 792, tell: true, en: 'Alin makes the best cakes in Craiova.', ro: 'Alin face cele mai bune prăjituri din Craiova.' },
   { who: 'robert', x: 893, tell: true, en: 'Robert makes the best coffee in Craiova.', ro: 'Robert face cea mai bună cafea din Craiova.' },
@@ -286,6 +288,7 @@ export class Town {
       if (f.who === 'swan') put(SPRITE.swan, 1540 + Math.sin(t / 200) * 40, G - 1 + ((t >> 5) & 1), Math.cos(t / 200) > 0);
       else if (f.who === 'cat') put((t >> 7) % 3 ? SPRITE.catSit : SPRITE.cat, f.x - 5, G + FOOT - 9, this.x > f.x);
       else if (f.who === 'colonel' || f.who === 'morita') { const left = this.x < f.x; drawHorse((x, y, w, h, c) => { g.fillStyle = colour(c); g.fillRect(x, y, w, h); }, horse(f.who, 'r', -1, -1), Math.round(f.x) - cam, G + 6 - ((t + f.x) >> 6) % 7 % 2, left); }
+      else if (f.who === 'dino') put(SPRITE.dinoStand, f.x - 11, G + FOOT - 24 - (((t + f.x) >> 5) % 9 === 0 ? 1 : 0), this.x < f.x);
       else put(SPRITE[f.who], f.x - 5, G + FOOT - 16 - (((t + f.x) >> 5) % 9 === 0 ? 1 : 0), this.x < f.x);
     }
     for (let i = 0; i < 3; i++) put(SPRITE.pigeon, 804 + i * 13 + ((t >> 5) + i * 3) % 4, G + 8 - (((t >> 4) + i) % 7 === 0 ? 1 : 0), i % 2);
