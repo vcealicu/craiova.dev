@@ -131,7 +131,9 @@
       "where_ro": "La sud de centru",
       "en": "About 90 hectares of hills, woods and paths by Édouard Redont, with a lake, a suspension bridge, a castle, a racecourse and a zoo. If you only have time for one thing, come here.",
       "ro": "Vreo 90 de hectare de dealuri, pădure și alei gândite de Édouard Redont, cu lac, pod suspendat, castel, hipodrom și grădină zoologică. Dacă ai timp de un singur loc, vino aici.",
-      "source": "https://zilesinopti.ro/?p=377091"
+      "source": "https://zilesinopti.ro/?p=377091",
+      "lat": 44.30188,
+      "lon": 23.7992
     },
     {
       "id": "art",
@@ -141,7 +143,9 @@
       "where_ro": "Palatul Jean Mihail, Calea Unirii 15",
       "en": "Paul Gottereau built the palace for the Mihail family between 1898 and 1907. It's been the art museum since 1954, with early Brâncuși in it, The Kiss from 1907 included. The Brâncuși Centre is in the yard.",
       "ro": "Paul Gottereau făcu palatul pentru familia Mihail între 1898 și 1907. Din 1954 e muzeu de artă și are lucrări timpurii de Brâncuși, printre ele Sărutul din 1907. Centrul Brâncuși e în curte.",
-      "source": "https://adevarul.ro/stiri-locale/craiova/cele-10-minuni-din-inima-olteniei-povestile-1715708.html"
+      "source": "https://adevarul.ro/stiri-locale/craiova/cele-10-minuni-din-inima-olteniei-povestile-1715708.html",
+      "lat": 44.31914,
+      "lon": 23.7951
     },
     {
       "id": "bania",
@@ -151,7 +155,9 @@
       "where_ro": "Strada Matei Basarab",
       "en": "The oldest house in Craiova, from the end of the 15th century, rebuilt in 1699. The ethnography museum is inside, so start here if you like the carpets on this site.",
       "ro": "Cea mai veche casă din Craiova, de la sfârșitul secolului al XV-lea, refăcută în 1699. Înăuntru e secția de etnografie, deci începe de aici dacă îți plac scoarțele de pe site.",
-      "source": "https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf"
+      "source": "https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf",
+      "lat": 44.31451,
+      "lon": 23.79228
     },
     {
       "id": "old",
@@ -161,7 +167,9 @@
       "where_ro": "În jurul Căii Unirii",
       "en": "Merchants' houses and streets for walking, done up since 2015. In winter the Christmas market takes over from the end of November to early January.",
       "ro": "Case de negustori și străzi pietonale, refăcute din 2015 încoace. Iarna le ocupă târgul de Crăciun, de la sfârșitul lui noiembrie până la începutul lui ianuarie.",
-      "source": "https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf"
+      "source": "https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf",
+      "lat": 44.3169,
+      "lon": 23.79636
     },
     {
       "id": "dudu",
@@ -171,7 +179,9 @@
       "where_ro": "Strada Madona Dudu",
       "en": "Built between 1750 and 1756, and renovated in 1844 after an earthquake. Tiramisarie is on the same street, if you want cake after.",
       "ro": "Ridicată între 1750 și 1756 și renovată în 1844, după un cutremur. Tiramisarie e pe aceeași stradă, dacă vrei și o prăjitură după.",
-      "source": "https://en.wikipedia.org/wiki/Craiova"
+      "source": "https://en.wikipedia.org/wiki/Craiova",
+      "lat": 44.31706,
+      "lon": 23.79113
     },
     {
       "id": "theatre",
@@ -181,7 +191,9 @@
       "where_ro": "În centru",
       "en": "It goes back to 1850. The Shakespeare festival has been here since 1994, now every second May.",
       "ro": "Există din 1850. Festivalul Shakespeare se ține aici din 1994, acum în luna mai, o dată la doi ani.",
-      "source": "https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf"
+      "source": "https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf",
+      "lat": 44.31918,
+      "lon": 23.79916
     },
     {
       "id": "garden",
@@ -191,21 +203,26 @@
       "where_ro": "La sud-vest de centru",
       "en": "The university's garden, open since 1952. Quiet, with benches, and good for a walk between two meetings.",
       "ro": "Grădina universității, deschisă din 1952. Liniște, bănci și loc de o plimbare între două ședințe.",
-      "source": "https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf"
+      "source": "https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf",
+      "lat": 44.32342,
+      "lon": 23.7883
     },
     {
       "id": "stadium",
       "name": "Ion Oblemenco Stadium",
       "name_ro": "Stadionul Ion Oblemenco",
-      "where": "",
-      "where_ro": "",
+      "where": "By Bulevardul Ilie Balaci",
+      "where_ro": "Lângă Bulevardul Ilie Balaci",
       "en": "Almost 31,000 seats, opened in 2017 and voted fourth among the stadiums built that year. Named after the striker.",
       "ro": "Aproape 31.000 de locuri, deschis în 2017 și votat al patrulea între stadioanele din acel an. Poartă numele atacantului.",
-      "source": "https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf"
+      "source": "https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf",
+      "lat": 44.31404,
+      "lon": 23.78426
     }
   ],
   "quarters": [
     {
+      "id": "centru",
       "name": "Centru",
       "name_ro": "Centru",
       "en": "The old town, Calea Unirii and most of the sights. This is where the town began.",
@@ -213,6 +230,7 @@
       "source": "https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf"
     },
     {
+      "id": "brazda",
       "name": "Brazda lui Novac",
       "name_ro": "Brazda lui Novac",
       "en": "One of the first estates of blocks, from 1967 and 1968.",
@@ -220,6 +238,7 @@
       "source": "https://en.wikipedia.org/wiki/Craiova"
     },
     {
+      "id": "valea-rosie",
       "name": "Valea Roșie",
       "name_ro": "Valea Roșie",
       "en": "The blocks are from 1967 and 1968. A police report from 1868 says gangs of thieves were hiding in dugouts here.",
@@ -227,6 +246,7 @@
       "source": "https://adevarul.ro/economie/valea-rosie-pionierul-rezidentialului-craiovean-714948.html"
     },
     {
+      "id": "craiovita",
       "name": "Craiovița Nouă",
       "name_ro": "Craiovița Nouă",
       "en": "The biggest one, along Calea Severinului. Built in the 1980s.",
@@ -234,6 +254,7 @@
       "source": "https://hotnews.ro/?p=287318"
     },
     {
+      "id": "rovine",
       "name": "Rovine",
       "name_ro": "Rovine",
       "en": "Blocks from the 1980s, named after the battle of 1395, when Mircea the Elder beat Sultan Bayezid. Where that was fought, nobody knows for sure.",
@@ -241,6 +262,7 @@
       "source": "https://en.wikipedia.org/wiki/Craiova"
     },
     {
+      "id": "1-mai",
       "name": "1 Mai",
       "name_ro": "1 Mai",
       "en": "Between the Ciuperca fountain and Romanescu Park. The blocks are from the 1980s too.",
@@ -248,6 +270,7 @@
       "source": "https://primariacraiova.ro/ro/info/67d2d02547bed136903064.pdf"
     },
     {
+      "id": "lapus",
       "name": "Lăpuș-Argeș",
       "name_ro": "Lăpuș-Argeș",
       "en": "The 1980s again.",
@@ -255,6 +278,7 @@
       "source": "https://en.wikipedia.org/wiki/Craiova"
     },
     {
+      "id": "sarari",
       "name": "Sărari",
       "name_ro": "Sărari",
       "en": "Same years, same kind of blocks.",
@@ -262,6 +286,7 @@
       "source": "https://en.wikipedia.org/wiki/Craiova"
     },
     {
+      "id": "sate",
       "name": "Villages in the town",
       "name_ro": "Satele din oraș",
       "en": "Făcăi, Mofleni, Popoveni, Șimnicu de Jos, Cernele, Cernelele de Sus and Izvoru Rece belong to the town too. The last three joined in 1996.",

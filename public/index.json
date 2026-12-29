@@ -44,6 +44,17 @@
       "unit_ro": "puncte"
     },
     {
+      "id": "secole",
+      "en": "Five Centuries in a Hurry",
+      "ro": "Cinci secole în fugă",
+      "blurb_en": "Ten years of Craiova's history on its real streets. Bring bricks for Casa Băniei on horseback, light the first street lamps, stop the first tram where people are waiting.",
+      "blurb_ro": "Zece ani din istoria Craiovei, pe străzile ei adevărate. Aduci cărămizi călare pentru Casa Băniei, aprinzi primele felinare și oprești primul tramvai în stații.",
+      "how_en": "Point with a finger or the mouse button held down, or turn with left and right. Down is the brake. The dots show the way, and going through a side street is allowed. In 1987 you're on rails, so hold to brake.",
+      "how_ro": "Arăți încotro cu degetul sau cu mouse-ul apăsat, ori cotești din stânga și dreapta. În jos e frâna. Punctele îți arată drumul, dar poți s-o iei și pe străduțe. În 1987 mergi pe șine, așa că ții apăsat ca să frânezi.",
+      "unit_en": "points",
+      "unit_ro": "puncte"
+    },
+    {
       "id": "suveica",
       "en": "Suveica",
       "ro": "Suveica",

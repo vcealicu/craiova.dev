@@ -1,6 +1,6 @@
 <img src="public/img/logo-dark.svg" width="320" alt="craiova.dev">
 
-The site at [craiova.dev](https://www.craiova.dev). Who builds software in Craiova, where to learn and where to meet, how the town got here, an internet café with twenty-one games, a chat that looks like 1999, and skills and cookbooks that anyone can add to.
+The site at [craiova.dev](https://www.craiova.dev). Who builds software in Craiova, where to learn and where to meet, how the town got here, an internet café with twenty-two games, a chat that looks like 1999, and skills and cookbooks that anyone can add to.
 
 ## Where things are
 
@@ -101,3 +101,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), or ask your agent, which will find [AGEN
 ## Licence
 
 MIT. The typefaces are [Handjet](https://github.com/rosettatype/handjet) and [Recursive](https://github.com/arrowtype/recursive), both under the SIL Open Font License, with their licences in `public/fonts/`.
+
+The streets in `public/js/streets.js` and the maps in `public/img/map-*.svg` come from [OpenStreetMap](https://www.openstreetmap.org/copyright). They're © OpenStreetMap contributors, under the ODbL and not MIT.

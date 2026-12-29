@@ -24,6 +24,7 @@ Who builds software in Craiova, Romania, where to learn and where to meet, plus 
 ## Games
 
 - [Here Come the Carolers](https://www.craiova.dev/games/colinde): A dinosaur is running home through Craiova with the shopping, and there's a whole band of carolers after him. They know all the verses.
+- [Five Centuries in a Hurry](https://www.craiova.dev/games/secole): Ten years of Craiova's history on its real streets. Bring bricks for Casa Băniei on horseback, light the first street lamps, stop the first tram where people are waiting.
 - [Suveica](https://www.craiova.dev/games/suveica): You're the shuttle on a loom. Make up a pattern, then weave its opposite, row after row. Your pattern is also the tune.
 - [Tiramisarie](https://www.craiova.dev/games/tiramisu): Alin has a queue at the counter. Dunk the biscuits, spread the cream, dust the cocoa, and don't let anything fall into the coffee.
 - [Who's More Orthodox](https://www.craiova.dev/games/ortodox): Robert, Paul and Alin can't agree, so they settle it like in 1992. Coffee, dogs, cakes, and hair from Turkey. Bunica is waiting at the end.

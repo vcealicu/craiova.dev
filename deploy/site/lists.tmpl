@@ -85,6 +85,8 @@
 </main>
 {{template "foot" .}}{{end}}
 
+{{define "osm"}}{{.L "Map data" "Date de hartă"}} <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>.{{end}}
+
 {{define "town"}}{{template "head" .}}
 <main id="main">
 <section class="bg-leek">
@@ -92,22 +94,38 @@
     <div class="title"><h1>{{.Title}}</h1>
     <p>{{.L "It's the biggest town in Oltenia, 227 km from Bucharest, and people have been stubborn here since at least 1475. This is what to see, where everybody lives and how it got here." "E cel mai mare oraș din Oltenia, la 227 km de București, și aici lumea e încăpățânată cel puțin din 1475. Găsești mai jos ce să vezi, unde stă fiecare și cum ajunse așa."}}</p></div>
     <h2 class="part">{{.L "What to see" "Ce vezi"}}</h2>
-    <ul class="listing sights">
-    {{range .Town.Sights}}<li id="{{.ID}}">
-      <canvas class="glyph" data-seed="{{.ID}}" width="15" height="15" aria-hidden="true"></canvas>
+    <div class="tour">
+    <figure class="map">
+      <svg viewBox="{{.CentreBox}}" role="group" aria-label="{{.L "Map of the centre, with a number for each place" "Harta centrului, cu câte un număr pentru fiecare loc"}}">
+        <image href="{{.Asset "/img/map-centre.svg"}}" width="100%" height="100%"/>
+        {{range .StreetNames}}<text class="st" transform="translate({{.X}} {{.Y}}) rotate({{.Turn}})" dy=".32em">{{.Name}}</text>
+        {{end}}{{range .Pins}}<a href="#{{.ID}}" aria-label="{{.N}}, {{.Name}}"><g transform="translate({{.X}} {{.Y}})"><path class="pin" d="M0-100 100 0 0 100-100 0z"/><text dy=".34em">{{.N}}</text></g></a>
+        {{end}}</svg>
+      <figcaption>{{template "osm" .}}</figcaption>
+    </figure>
+    <ol class="sights">
+    {{range $i, $s := .Town.Sights}}<li id="{{.ID}}">
+      <b class="no" aria-hidden="true"><span>{{$.Next $i}}</span></b>
       <div><h3>{{$.L .Name .NameRO}}</h3>{{if .Where}}<p class="where">{{$.L .Where .WhereRO}}</p>{{end}}
-      <p>{{$.L .EN .RO}}</p></div>
-      <p class="checked"><a href="{{.Source}}" aria-label="{{$.L "Source for" "Sursa pentru"}} {{$.L .Name .NameRO}}">{{$.L "Source" "Sursă"}}</a></p>
+      <p>{{$.L .EN .RO}} <a href="{{.Source}}" aria-label="{{$.L "Source for" "Sursa pentru"}} {{$.L .Name .NameRO}}">{{$.L "Source" "Sursă"}}</a></p></div>
     </li>
-    {{end}}</ul>
+    {{end}}</ol>
+    </div>
   </div>
 </section>
 <section class="bg-night">
   <div class="wrap">
     <div class="sect"><h2>{{.L "Neighbourhoods" "Cartierele"}}</h2>
     <p>{{.L "Most of the town went up in blocks between 1967 and the end of the eighties. Ask two people where one neighbourhood stops and you'll get three answers." "Mare parte din oraș se ridică în blocuri între 1967 și sfârșitul anilor '80. Întreabă doi oameni unde se termină un cartier și primești trei răspunsuri."}}</p></div>
+    <figure class="map whole">
+      <svg viewBox="{{.WholeBox}}" role="group" aria-label="{{.L "Map of the town with the names of its neighbourhoods" "Harta orașului cu numele cartierelor"}}">
+        <image href="{{.Asset "/img/map-town.svg"}}" width="100%" height="100%"/>
+        {{range .Areas}}{{if .ID}}<a href="#{{.ID}}"><text class="told" x="{{.X}}" y="{{.Y}}">{{.Name}}</text></a>{{else}}<text x="{{.X}}" y="{{.Y}}">{{.Name}}</text>{{end}}
+        {{end}}</svg>
+      <figcaption>{{.L "The yellow names have a few words below. The red stitches are the tram." "Numele cu galben au câteva cuvinte mai jos. Cusătura roșie e tramvaiul."}} {{template "osm" .}}</figcaption>
+    </figure>
     <ul class="quarters">
-    {{range .Town.Quarters}}<li><h3>{{$.L .Name .NameRO}}</h3><p>{{$.L .EN .RO}} <a href="{{.Source}}" aria-label="{{$.L "Source for" "Sursa pentru"}} {{$.L .Name .NameRO}}">{{$.L "Source" "Sursă"}}</a></p></li>
+    {{range .Town.Quarters}}<li id="{{.ID}}"><h3>{{$.L .Name .NameRO}}</h3><p>{{$.L .EN .RO}} <a href="{{.Source}}" aria-label="{{$.L "Source for" "Sursa pentru"}} {{$.L .Name .NameRO}}">{{$.L "Source" "Sursă"}}</a></p></li>
     {{end}}</ul>
   </div>
 </section>
@@ -129,7 +147,7 @@
   <div class="room"><canvas class="wall" role="img" aria-label="{{.L "A neon sign, a clock and a price list on the wall of an internet café" "O firmă de neon, un ceas și lista de prețuri pe peretele unei săli de net"}}"></canvas><div class="weave" aria-hidden="true"></div></div>
   <div class="wrap">
     <div class="title"><h1>Sala de net</h1>
-    <p>{{.L "Twenty-one machines, all of them switched on. They play by themselves until you sit down. The first ten were made up here, about people from here, and the three after them are the easy ones." "Douăzeci și unu de calculatoare, toate pornite. Se joacă singure până te așezi tu. Primele zece sunt inventate aici, despre oameni de aici, iar următoarele trei sunt cele ușoare."}}</p></div>
+    <p>{{.L "Twenty-two machines, all of them switched on. They play by themselves until you sit down. The first eleven were made up here, about people from here, and the three after them are the easy ones." "Douăzeci și două de calculatoare, toate pornite. Se joacă singure până te așezi tu. Primele unsprezece sunt inventate aici, despre oameni de aici, iar următoarele trei sunt cele ușoare."}}</p></div>
     {{template "crts" .}}
     <section class="chatpart" id="chat"><h2><a href="{{.U "/chat"}}">#craiova</a></h2>
     {{template "chatbox" .}}</section>
