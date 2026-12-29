@@ -13,6 +13,7 @@ Every page linked here has a Markdown copy at the same address with .md on the e
 - [Tech events in Craiova](https://www.craiova.dev/directory/events.md): The hackathon, the school robotics regional and the AI evening. Dates move, so look at the link before you set off.
 - [Where to sit in Craiova](https://www.craiova.dev/directory/places.md): Coffee, cakes, coworking and the office park. Where to sit with a laptop, and where to take a break from it.
 - [Made in Craiova](https://www.craiova.dev/directory/projects.md): From a festival app written in 24 hours to an electric train.
+- [Craiova, in short](https://www.craiova.dev/craiova.md): the town's history from 1475, its neighbourhoods and the main sights, with sources
 
 ## For agents
 

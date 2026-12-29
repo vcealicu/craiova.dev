@@ -72,8 +72,28 @@ func TestHistory(t *testing.T) {
 	if err := json.Unmarshal(b, &d); err != nil {
 		t.Fatal(err)
 	}
+	s, err := load(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ordered(t, d.History)
+	ordered(t, s.Town.History)
+	for _, x := range s.Town.Sights {
+		if x.ID == "" || x.Name == "" || x.NameRO == "" || x.EN == "" || x.RO == "" || (x.Where == "") != (x.WhereRO == "") || !strings.HasPrefix(x.Source, "http") {
+			t.Errorf("%s is missing something", x.ID)
+		}
+	}
+	for _, x := range s.Town.Quarters {
+		if x.Name == "" || x.NameRO == "" || x.EN == "" || x.RO == "" || !strings.HasPrefix(x.Source, "http") {
+			t.Errorf("%s is missing something", x.Name)
+		}
+	}
+}
+
+func ordered(t *testing.T, list []event) {
+	t.Helper()
 	last := 0
-	for _, e := range d.History {
+	for _, e := range list {
 		if e.Year <= last || e.EN == "" || e.RO == "" || !strings.HasPrefix(e.Source, "http") {
 			t.Errorf("%d is out of order or missing something", e.Year)
 		}

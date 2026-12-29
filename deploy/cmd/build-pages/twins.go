@@ -151,6 +151,28 @@ func twinDirectory(p page) string {
 	return b.String()
 }
 
+func twinTown(p page) string {
+	var b strings.Builder
+	src := func(u string) string { return "[" + p.L("source", "sursa") + "](" + u + ")\n" }
+	b.WriteString("# " + p.Title + "\n\n" + p.Description + "\n\n## " + p.L("What to see", "Ce vezi") + "\n\n")
+	for _, s := range p.Town.Sights {
+		b.WriteString("- **" + p.L(s.Name, s.NameRO) + "**")
+		if s.Where != "" {
+			b.WriteString(", " + p.L(s.Where, s.WhereRO))
+		}
+		b.WriteString(". " + p.L(s.EN, s.RO) + " " + src(s.Source))
+	}
+	b.WriteString("\n## " + p.L("Neighbourhoods", "Cartierele") + "\n\n")
+	for _, q := range p.Town.Quarters {
+		b.WriteString("- **" + p.L(q.Name, q.NameRO) + "**. " + p.L(q.EN, q.RO) + " " + src(q.Source))
+	}
+	b.WriteString("\n## " + p.L("Five and a half centuries, in short", "Cinci secole și jumătate, pe scurt") + "\n\n")
+	for _, e := range p.Town.History {
+		fmt.Fprintf(&b, "- %d. %s %s", e.Year, p.L(e.EN, e.RO), src(e.Source))
+	}
+	return b.String()
+}
+
 func twinContribute(p page) string {
 	return "# " + p.Title + "\n\n" + p.L(
 		"Anyone can send in a place, a company, an event, a project, an idea, a correction, a skill or a cookbook, with an agent or without. A person reads every one before it goes on the site.",
@@ -226,7 +248,8 @@ Every page linked here has a Markdown copy at the same address with .md on the e
 
 - [Directory](` + siteURL + `/directory.md): all ` + fmt.Sprint(len(s.Dir.Entries)) + ` entries, with a source and the date each was checked
 - [Directory as JSON](` + siteURL + `/directory.json): the same, for programs, in English and Romanian
-` + kinds + `
+` + kinds + `- [Craiova, in short](` + siteURL + `/craiova.md): the town's history from 1475, its neighbourhoods and the main sights, with sources
+
 ## For agents
 
 - [MCP server](` + siteURL + `/mcp): Streamable HTTP, no sign-in. Search the directory, read any page, send something in, turn a commit message into Oltenian

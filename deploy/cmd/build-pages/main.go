@@ -76,6 +76,33 @@ type directory struct {
 	Gaps    []gap   `json:"gaps"`
 }
 
+// town is directory/town.json, what the page about Craiova itself is made from.
+type town struct {
+	Checked  string    `json:"checked"`
+	History  []event   `json:"history"`
+	Sights   []sight   `json:"sights"`
+	Quarters []quarter `json:"quarters"`
+}
+
+type sight struct {
+	ID      string `json:"id"`
+	Name    string `json:"name"`
+	NameRO  string `json:"name_ro"`
+	Where   string `json:"where"`
+	WhereRO string `json:"where_ro"`
+	EN      string `json:"en"`
+	RO      string `json:"ro"`
+	Source  string `json:"source"`
+}
+
+type quarter struct {
+	Name   string `json:"name"`
+	NameRO string `json:"name_ro"`
+	EN     string `json:"en"`
+	RO     string `json:"ro"`
+	Source string `json:"source"`
+}
+
 type game struct {
 	ID      string `json:"id"`
 	EN      string `json:"en"`
@@ -223,6 +250,7 @@ type site struct {
 	Dir               directory
 	Games             []game
 	AssetV            string
+	Town              town
 }
 
 type page struct {
@@ -454,6 +482,14 @@ func load(root string) (*site, error) {
 	if err := s.Dir.check(); err != nil {
 		return nil, fmt.Errorf("directory.json: %w", err)
 	}
+	if b, err = os.ReadFile(filepath.Join(root, "directory", "town.json")); err != nil {
+		return nil, err
+	}
+	dec = json.NewDecoder(bytes.NewReader(b))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(&s.Town); err != nil {
+		return nil, fmt.Errorf("town.json: %w", err)
+	}
 	s.AssetV, err = assetHash(filepath.Join(root, "public"))
 	return s, err
 }
@@ -653,6 +689,21 @@ func build(root, out string) (int, error) {
 		if err := w.page("kind", p, twinKind); err != nil {
 			return 0, err
 		}
+	}
+
+	about := page{site: s, Path: "/craiova", Title: "Craiova, in short || Craiova, pe scurt", Head: "Craiova, a short history, its neighbourhoods and what to see || Craiova, istorie pe scurt, cartiere și obiective turistice",
+		Description: "Craiova from its first mention in 1475 to today, its neighbourhoods and the sights to see first. In short, with a source for each thing. || Craiova de la prima atestare din 1475 până azi, cartierele și obiectivele turistice de văzut întâi. Pe scurt, cu sursă la fiecare."}
+	place := func(sc sight) map[string]any {
+		return map[string]any{"@type": "TouristAttraction", "name": sc.NameRO, "address": map[string]any{"@type": "PostalAddress", "addressLocality": "Craiova", "addressCountry": "RO"}}
+	}
+	about.JSONLD = ld("WebPage")
+	see := []any{}
+	for _, x := range s.Town.Sights {
+		see = append(see, place(x))
+	}
+	about.JSONLD["mainEntity"] = map[string]any{"@type": "TouristDestination", "name": "Craiova", "includesAttraction": see}
+	if err := w.page("town", about, twinTown); err != nil {
+		return 0, err
 	}
 
 	hall := page{site: s, Path: "/games", Title: "Sala de net, twenty-one browser games and a chat || Sala de net, 21 de jocuri în browser și un chat",

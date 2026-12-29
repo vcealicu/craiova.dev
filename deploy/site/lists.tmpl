@@ -85,6 +85,45 @@
 </main>
 {{template "foot" .}}{{end}}
 
+{{define "town"}}{{template "head" .}}
+<main id="main">
+<section class="bg-leek">
+  <div class="wrap">
+    <div class="title"><h1>{{.Title}}</h1>
+    <p>{{.L "It's the biggest town in Oltenia, 227 km from Bucharest, and people have been stubborn here since at least 1475. This is what to see, where everybody lives and how it got here." "E cel mai mare oraș din Oltenia, la 227 km de București, și aici lumea e încăpățânată cel puțin din 1475. Găsești mai jos ce să vezi, unde stă fiecare și cum ajunse așa."}}</p></div>
+    <h2 class="part">{{.L "What to see" "Ce vezi"}}</h2>
+    <ul class="listing sights">
+    {{range .Town.Sights}}<li id="{{.ID}}">
+      <canvas class="glyph" data-seed="{{.ID}}" width="15" height="15" aria-hidden="true"></canvas>
+      <div><h3>{{$.L .Name .NameRO}}</h3>{{if .Where}}<p class="where">{{$.L .Where .WhereRO}}</p>{{end}}
+      <p>{{$.L .EN .RO}}</p></div>
+      <p class="checked"><a href="{{.Source}}" aria-label="{{$.L "Source for" "Sursa pentru"}} {{$.L .Name .NameRO}}">{{$.L "Source" "Sursă"}}</a></p>
+    </li>
+    {{end}}</ul>
+  </div>
+</section>
+<section class="bg-night">
+  <div class="wrap">
+    <div class="sect"><h2>{{.L "Neighbourhoods" "Cartierele"}}</h2>
+    <p>{{.L "Most of the town went up in blocks between 1967 and the end of the eighties. Ask two people where one neighbourhood stops and you'll get three answers." "Mare parte din oraș se ridică în blocuri între 1967 și sfârșitul anilor '80. Întreabă doi oameni unde se termină un cartier și primești trei răspunsuri."}}</p></div>
+    <ul class="quarters">
+    {{range .Town.Quarters}}<li><h3>{{$.L .Name .NameRO}}</h3><p>{{$.L .EN .RO}} <a href="{{.Source}}" aria-label="{{$.L "Source for" "Sursa pentru"}} {{$.L .Name .NameRO}}">{{$.L "Source" "Sursă"}}</a></p></li>
+    {{end}}</ul>
+  </div>
+</section>
+<section class="bg-wool">
+  <div class="wrap">
+    <div class="sect"><h2>{{.L "Five and a half centuries, in short" "Cinci secole și jumătate, pe scurt"}}</h2>
+    <p>{{.L "The trains, the planes and the software have" "Trenurile, avioanele și softul au"}} <a href="{{.U "/"}}#years">{{.L "a list of their own" "lista lor"}}</a>.</p></div>
+    <ol class="years long">
+{{range .Town.History}}      <li><time datetime="{{.Year}}">{{.Year}}</time><p>{{$.L .EN .RO}} <a href="{{.Source}}" aria-label="{{$.L "Source for" "Sursa pentru"}} {{.Year}}">{{$.L "Source" "Sursă"}}</a></p></li>
+{{end}}    </ol>
+    <p class="more"><a class="btn" href="{{.U "/directory/places"}}">{{.L "Where to sit with a laptop" "Unde stai cu laptopul"}}</a> <a class="btn quiet" href="{{.U "/contribute"}}">{{.L "Something wrong or missing?" "Ceva greșit sau lipsă?"}}</a></p>
+  </div>
+</section>
+</main>
+{{template "foot" .}}{{end}}
+
 {{define "games"}}{{template "head" .}}
 <main id="main" class="bg-room">
   <div class="room"><canvas class="wall" role="img" aria-label="{{.L "A neon sign, a clock and a price list on the wall of an internet café" "O firmă de neon, un ceas și lista de prețuri pe peretele unei săli de net"}}"></canvas><div class="weave" aria-hidden="true"></div></div>
