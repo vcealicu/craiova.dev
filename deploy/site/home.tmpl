@@ -46,9 +46,10 @@
   <div class="wrap">
     <div class="sect"><h2>{{.L "Trains, planes, then software" "Trenuri, avioane, apoi software"}}</h2>
     <p>{{.L "The town was making things with a lot of wires in them long before anyone here had a repository." "Aici se făceau lucruri cu multe fire în ele cu mult înainte să aibă cineva un repo."}}</p></div>
-    <ol class="years">
+    <ol class="years" id="years">
 {{range .Dir.History}}      <li><time datetime="{{.Year}}">{{.Year}}</time><p>{{$.L .EN .RO}} <a href="{{.Source}}" aria-label="{{$.L "Source for" "Sursa pentru"}} {{.Year}}">{{$.L "Source" "Sursă"}}</a></p></li>
 {{end}}    </ol>
+    <p class="more"><a class="btn" href="{{.U "/craiova"}}">{{.L "The town itself, since 1475" "Orașul, din 1475 încoace"}}</a></p>
   </div>
 </section>
 

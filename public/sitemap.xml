@@ -205,6 +205,22 @@
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-directory-projects.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.craiova.dev/craiova</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/craiova"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/craiova"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/craiova"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/craiova.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/craiova</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/craiova"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/craiova"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/craiova"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-craiova.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.craiova.dev/games</loc>
     <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games"/>
