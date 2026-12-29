@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "dc5b5aa7cb6a",
-  "date": "2026-12-28"
+  "hash": "8235ad184edc",
+  "date": "2026-12-29"
  },
  "/chat": {
   "hash": "f3b4acd1ad01",
@@ -40,7 +40,7 @@
   "date": "2026-12-27"
  },
  "/craiova": {
-  "hash": "590180ae345d",
+  "hash": "bdc4aa4f47a8",
   "date": "2026-12-29"
  },
  "/directory": {
@@ -68,8 +68,8 @@
   "date": "2026-12-27"
  },
  "/games": {
-  "hash": "15eb06861f05",
-  "date": "2026-12-28"
+  "hash": "d5978ac3f7c7",
+  "date": "2026-12-29"
  },
  "/games/ana": {
   "hash": "d4be404447cd",
@@ -139,6 +139,10 @@
   "hash": "3fad08108dbc",
   "date": "2026-12-27"
  },
+ "/games/secole": {
+  "hash": "8df2bbe33342",
+  "date": "2026-12-29"
+ },
  "/games/suveica": {
   "hash": "654e91b6b0d3",
   "date": "2026-12-27"
@@ -164,8 +168,8 @@
   "date": "2026-12-27"
  },
  "/ro/": {
-  "hash": "2dfcd533e26c",
-  "date": "2026-12-28"
+  "hash": "722d2aebaece",
+  "date": "2026-12-29"
  },
  "/ro/chat": {
   "hash": "df0193c8a481",
@@ -180,7 +184,7 @@
   "date": "2026-12-27"
  },
  "/ro/craiova": {
-  "hash": "8da63496bd20",
+  "hash": "b15d1f06ffad",
   "date": "2026-12-29"
  },
  "/ro/directory": {
@@ -208,8 +212,8 @@
   "date": "2026-12-27"
  },
  "/ro/games": {
-  "hash": "7f1f660150ed",
-  "date": "2026-12-28"
+  "hash": "27a13422cdc0",
+  "date": "2026-12-29"
  },
  "/ro/games/ana": {
   "hash": "abf97ec470ef",
@@ -278,6 +282,10 @@
  "/ro/games/prazul": {
   "hash": "a472701c616e",
   "date": "2026-12-27"
+ },
+ "/ro/games/secole": {
+  "hash": "60d6c75107ee",
+  "date": "2026-12-29"
  },
  "/ro/games/suveica": {
   "hash": "03385ebeae22",

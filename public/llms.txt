@@ -43,7 +43,7 @@ Every page linked here has a Markdown copy at the same address with .md on the e
 
 ## For people
 
-- [Games](https://www.craiova.dev/games.md): 21 of them, in the browser
+- [Games](https://www.craiova.dev/games.md): 22 of them, in the browser
 - [Chat](https://www.craiova.dev/chat.md): the town's chat room, with channels anyone can make
 - [The loom](https://www.craiova.dev/loom.md): an Oltenian carpet from any words
 - [Repository](https://github.com/vcealicu/craiova.dev): add an entry with a pull request

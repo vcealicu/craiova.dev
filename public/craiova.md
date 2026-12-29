@@ -11,7 +11,7 @@ Craiova from its first mention in 1475 to today, its neighbourhoods and the sigh
 - **Madona Dudu Church**, Strada Madona Dudu. Built between 1750 and 1756, and renovated in 1844 after an earthquake. Tiramisarie is on the same street, if you want cake after. [source](https://en.wikipedia.org/wiki/Craiova)
 - **Marin Sorescu National Theatre**, City centre. It goes back to 1850. The Shakespeare festival has been here since 1994, now every second May. [source](https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf)
 - **Alexandru Buia Botanical Garden**, South-west of the centre. The university's garden, open since 1952. Quiet, with benches, and good for a walk between two meetings. [source](https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf)
-- **Ion Oblemenco Stadium**. Almost 31,000 seats, opened in 2017 and voted fourth among the stadiums built that year. Named after the striker. [source](https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf)
+- **Ion Oblemenco Stadium**, By Bulevardul Ilie Balaci. Almost 31,000 seats, opened in 2017 and voted fourth among the stadiums built that year. Named after the striker. [source](https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf)
 
 ## Neighbourhoods
 

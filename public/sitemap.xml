@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.craiova.dev/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/"/>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/"/>
@@ -222,7 +222,7 @@
   </url>
   <url>
     <loc>https://www.craiova.dev/games</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games"/>
@@ -230,7 +230,7 @@
   </url>
   <url>
     <loc>https://www.craiova.dev/ro/games</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games"/>
@@ -251,6 +251,22 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/colinde"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/colinde"/>
     <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-colinde.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/games/secole</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/secole"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/secole"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/secole"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/games-secole.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.craiova.dev/ro/games/secole</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.craiova.dev/games/secole"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.craiova.dev/ro/games/secole"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.craiova.dev/games/secole"/>
+    <image:image><image:loc>https://www.craiova.dev/img/og/ro-games-secole.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.craiova.dev/games/suveica</loc>

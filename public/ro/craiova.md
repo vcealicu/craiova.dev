@@ -11,7 +11,7 @@ Craiova de la prima atestare din 1475 până azi, cartierele și obiectivele tur
 - **Biserica Madona Dudu**, Strada Madona Dudu. Ridicată între 1750 și 1756 și renovată în 1844, după un cutremur. Tiramisarie e pe aceeași stradă, dacă vrei și o prăjitură după. [sursa](https://en.wikipedia.org/wiki/Craiova)
 - **Teatrul Național Marin Sorescu**, În centru. Există din 1850. Festivalul Shakespeare se ține aici din 1994, acum în luna mai, o dată la doi ani. [sursa](https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf)
 - **Grădina Botanică Alexandru Buia**, La sud-vest de centru. Grădina universității, deschisă din 1952. Liniște, bănci și loc de o plimbare între două ședințe. [sursa](https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf)
-- **Stadionul Ion Oblemenco**. Aproape 31.000 de locuri, deschis în 2017 și votat al patrulea între stadioanele din acel an. Poartă numele atacantului. [sursa](https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf)
+- **Stadionul Ion Oblemenco**, Lângă Bulevardul Ilie Balaci. Aproape 31.000 de locuri, deschis în 2017 și votat al patrulea între stadioanele din acel an. Poartă numele atacantului. [sursa](https://www.primariacraiova.ro/ro/info/6139ff9c7c916602388858.pdf)
 
 ## Cartierele
 

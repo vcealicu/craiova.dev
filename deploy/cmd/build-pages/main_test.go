@@ -259,3 +259,28 @@ func TestDirectoryChecks(t *testing.T) {
 		}
 	}
 }
+
+// Every sight has a pin on the map of the centre, and every neighbourhood but the villages has its name on the other.
+func TestMaps(t *testing.T) {
+	s, err := load(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := page{site: s, Lang: "ro"}
+	pins, err := p.StreetNames()
+	if err != nil || len(pins) < 6 {
+		t.Errorf("%d street names, %v", len(pins), err)
+	}
+	found := map[string]bool{}
+	for _, a := range p.Areas() {
+		found[a.ID] = true
+	}
+	for _, q := range s.Town.Quarters {
+		if q.ID != "sate" && !found[q.ID] {
+			t.Errorf("%s isn't on the map", q.NameRO)
+		}
+	}
+	if svg := s.Map.picture(centreMap, 1); !strings.Contains(svg, "OpenStreetMap") || len(svg) > 200<<10 {
+		t.Errorf("the map of the centre is %d bytes, or doesn't say whose data it is", len(svg))
+	}
+}

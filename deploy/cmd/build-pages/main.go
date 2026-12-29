@@ -93,9 +93,13 @@ type sight struct {
 	EN      string `json:"en"`
 	RO      string `json:"ro"`
 	Source  string `json:"source"`
+
+	Lat float64 `json:"lat"`
+	Lon float64 `json:"lon"`
 }
 
 type quarter struct {
+	ID     string `json:"id"`
 	Name   string `json:"name"`
 	NameRO string `json:"name_ro"`
 	EN     string `json:"en"`
@@ -121,6 +125,12 @@ var games = []game{
 		"Un dinozaur fuge spre casă prin Craiova, cu cumpărăturile, și are după el o ceată întreagă de colindători. Știu toate strofele.",
 		"Tap or Space to jump, and hold for a higher one. Pull down or press the down arrow to duck. A second tap in the air throws a covrig, and that keeps them busy. Tripping doesn't end it, it only lets them get closer.",
 		"Atingi sau apeși Space ca să sari, iar dacă ții apăsat sari mai sus. Tragi în jos sau apeși săgeata în jos ca să te apleci. A doua atingere în aer aruncă un covrig și îi ține ocupați. Dacă te împiedici nu se termină, doar se apropie.",
+		"points", "puncte"},
+	{"secole", "Five Centuries in a Hurry", "Cinci secole în fugă",
+		"Ten years of Craiova's history on its real streets. Bring bricks for Casa Băniei on horseback, light the first street lamps, stop the first tram where people are waiting.",
+		"Zece ani din istoria Craiovei, pe străzile ei adevărate. Aduci cărămizi călare pentru Casa Băniei, aprinzi primele felinare și oprești primul tramvai în stații.",
+		"Point with a finger or the mouse button held down, or turn with left and right. Down is the brake. The dots show the way, and going through a side street is allowed. In 1987 you're on rails, so hold to brake.",
+		"Arăți încotro cu degetul sau cu mouse-ul apăsat, ori cotești din stânga și dreapta. În jos e frâna. Punctele îți arată drumul, dar poți s-o iei și pe străduțe. În 1987 mergi pe șine, așa că ții apăsat ca să frânezi.",
 		"points", "puncte"},
 	{"suveica", "Suveica", "Suveica",
 		"You're the shuttle on a loom. Make up a pattern, then weave its opposite, row after row. Your pattern is also the tune.",
@@ -251,6 +261,7 @@ type site struct {
 	Games             []game
 	AssetV            string
 	Town              town
+	Map               *streets
 }
 
 type page struct {
@@ -288,6 +299,21 @@ func (p page) L(en, ro string) string {
 	}
 	return en
 }
+
+// Pins, StreetNames and Areas are what's written on the maps.
+func (p page) Pins() ([]mark, error) {
+	return p.Map.pins(p.Town.Sights, func(s sight) string { return p.L(s.Name, s.NameRO) })
+}
+
+func (p page) StreetNames() ([]mark, error) {
+	pins, err := p.Pins()
+	return p.Map.labels(centreMap, pins), err
+}
+
+func (p page) Areas() []mark     { return p.Map.quarters(wholeMap, p.Town.Quarters) }
+func (p page) CentreBox() string { return centreMap.Box() }
+func (p page) WholeBox() string  { return wholeMap.Box() }
+func (p page) Next(i int) int    { return i + 1 }
 
 // U is a link to a page in the same language.
 func (p page) U(path string) string {
@@ -490,6 +516,9 @@ func load(root string) (*site, error) {
 	if err := dec.Decode(&s.Town); err != nil {
 		return nil, fmt.Errorf("town.json: %w", err)
 	}
+	if s.Map, err = readStreets(root); err != nil {
+		return nil, err
+	}
 	s.AssetV, err = assetHash(filepath.Join(root, "public"))
 	return s, err
 }
@@ -630,7 +659,7 @@ func build(root, out string) (int, error) {
 
 	home := page{site: s, Path: "/", BodyClass: "home", Script: "home",
 		Title:       "craiova.dev, the developer and AI directory for Craiova || craiova.dev, directorul de programatori și AI din Craiova",
-		Description: "Who builds software in Craiova, Romania, where to learn, meet and sit with a laptop, a bit of history, a chat, twenty-one games and skills for your AI agent. || Cine face software în Craiova, unde înveți, unde te întâlnești cu alții și unde stai cu laptopul. Plus istorie, chat, 21 de jocuri și skill-uri pentru agentul tău."}
+		Description: "Who builds software in Craiova, Romania, where to learn, meet and sit with a laptop, a bit of history, a chat, twenty-two games and skills for your AI agent. || Cine face software în Craiova, unde înveți, unde te întâlnești cu alții și unde stai cu laptopul. Plus istorie, chat, 22 de jocuri și skill-uri pentru agentul tău."}
 	if err := w.page("home", home, twinHome); err != nil {
 		return 0, err
 	}
@@ -694,7 +723,7 @@ func build(root, out string) (int, error) {
 	about := page{site: s, Path: "/craiova", Title: "Craiova, in short || Craiova, pe scurt", Head: "Craiova, a short history, its neighbourhoods and what to see || Craiova, istorie pe scurt, cartiere și obiective turistice",
 		Description: "Craiova from its first mention in 1475 to today, its neighbourhoods and the sights to see first. In short, with a source for each thing. || Craiova de la prima atestare din 1475 până azi, cartierele și obiectivele turistice de văzut întâi. Pe scurt, cu sursă la fiecare."}
 	place := func(sc sight) map[string]any {
-		return map[string]any{"@type": "TouristAttraction", "name": sc.NameRO, "address": map[string]any{"@type": "PostalAddress", "addressLocality": "Craiova", "addressCountry": "RO"}}
+		return map[string]any{"@type": "TouristAttraction", "name": sc.NameRO, "geo": map[string]any{"@type": "GeoCoordinates", "latitude": sc.Lat, "longitude": sc.Lon}, "address": map[string]any{"@type": "PostalAddress", "addressLocality": "Craiova", "addressCountry": "RO"}}
 	}
 	about.JSONLD = ld("WebPage")
 	see := []any{}
@@ -702,12 +731,17 @@ func build(root, out string) (int, error) {
 		see = append(see, place(x))
 	}
 	about.JSONLD["mainEntity"] = map[string]any{"@type": "TouristDestination", "name": "Craiova", "includesAttraction": see}
+	for name, svg := range map[string]string{"centre": s.Map.picture(centreMap, 1), "town": s.Map.picture(wholeMap, 2.1)} {
+		if err := w.file("img/map-"+name+".svg", svg); err != nil {
+			return 0, err
+		}
+	}
 	if err := w.page("town", about, twinTown); err != nil {
 		return 0, err
 	}
 
-	hall := page{site: s, Path: "/games", Title: "Sala de net, twenty-one browser games and a chat || Sala de net, 21 de jocuri în browser și un chat",
-		Description: "An internet café from Craiova in 1999, with twenty-one arcade games, leaderboards and the #craiova chat channel. Free, no account. || O sală de net din Craiova anului 1999, cu 21 de jocuri arcade, clasamente și canalul #craiova. Gratis și fără cont.", Script: "games", BodyClass: "arcade"}
+	hall := page{site: s, Path: "/games", Title: "Sala de net, twenty-two browser games and a chat || Sala de net, 22 de jocuri în browser și un chat",
+		Description: "An internet café from Craiova in 1999, with twenty-two arcade games, leaderboards and the #craiova chat channel. Free, no account. || O sală de net din Craiova anului 1999, cu 22 de jocuri arcade, clasamente și canalul #craiova. Gratis și fără cont.", Script: "games", BodyClass: "arcade"}
 	hall.JSONLD = ld("CollectionPage")
 	if err := w.page("games", hall, twinGames); err != nil {
 		return 0, err
